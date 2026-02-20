@@ -89,6 +89,5 @@ HSL provides a statement, [break](../Reference/Statements.htm#Break statement), 
 ```csharp
 for (index = 0; index < length; index++)
     if (nullString.Compare(barcode.Mid(index, 1)) != 0)
+    break;
 ```
-
-`break;`
