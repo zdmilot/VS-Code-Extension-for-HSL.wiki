@@ -2,11 +2,11 @@
 
 An HSL Library consits of three groups of files:
 
- - [HSL source file(s)](How_to_Write_an_HSL_Library.htm#HSL Source File(s)) (mandatory; file extensions hsl, hs\_)
+ - [HSL source file(s)](https://example.com)) (mandatory; file extensions hsl, hs\_)
 
- - [Help files](How_to_Write_an_HSL_Library.htm#Help Files) (optional; file extensions cnt, hlp)
+ - [Help files](https://example.com) (optional; file extensions cnt, hlp)
 
- - [Bitmap files](How_to_Write_an_HSL_Library.htm#Bitmap files) (optional; file extension bmp)
+ - [Bitmap files](https://example.com) (optional; file extension bmp)
 
 ### HSL Source File(s)
 
@@ -160,11 +160,11 @@ namespace MyNamespace            // This will prevent clashing of variable and f
 
 To provide help for an HSL Library, create the following files:
 
- - a [topic file](How_to_Write_an_HSL_Library.htm#Topic File) using Microsoft Word for example (file extension rtf)
+ - a [topic file](https://example.com) using Microsoft Word for example (file extension rtf)
 
- - a [project file](How_to_Write_an_HSL_Library.htm#Project File) using Microsoft Help Workshop (file extension hpj)
+ - a [project file](https://example.com) using Microsoft Help Workshop (file extension hpj)
 
- - a [contents file](How_to_Write_an_HSL_Library.htm#Contents File) using Microsoft Help Workshop (file extension cnt)
+ - a [contents file](https://example.com) using Microsoft Help Workshop (file extension cnt)
 
 Note: The name of all language-dependent files should end
 with a three-letter laguage string:
@@ -187,13 +187,13 @@ Topic file template:
 
 # $ K
 
-![](../../../../HSLArrLib.bmp)
+![](../image/HSLArrLib.bmp)
 
 MyLibrary
 
 MyLibrary, in the namespace MyNamespace, provides the following functions:
 
-[[MyFunction|Libraries/How_to_Write_an_HSL_Library#MyFunction]]
+[[MyFunction|Libraries/How to Write an HSL Library#MyFunction]]
 
 | Function | Description |
 | MyFunction(   device& ML\_STAR,   sequence& aSequence,   variable& aVariable) | MyFunction does ...      Parameter:  ML\_STAR  The pipetting device (a Microlab STAR).    aSequence  A sequence.    aSequence  A variable (integer, string, or float).    Return:  MyFunction returns ... |
@@ -266,7 +266,7 @@ Even each individual function inside a library can have its own bitmap (width = 
 
 Bitmap file template:
 
-![](../../../../HSLArrLib.bmp)
+![](../image/HSLArrLib.bmp)
 
 Release files
 

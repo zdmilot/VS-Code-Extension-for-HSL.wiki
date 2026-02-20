@@ -14,7 +14,7 @@ Special Built-in Functions
 
 The HSL language includes several built-in functions. Some of them enable the handling of expressions and special characters, and convert strings to numeric values. For example, IStr() and FStr() are used to convert numbers to strings.
 
-Consult the [library functions](../Reference/Library_functions.htm) and [element functions](../Reference/Element_functions.htm) for more information about these and other built-in functions.
+Consult the [library functions](https://example.com) and [element functions](https://example.com) for more information about these and other built-in functions.
 
 Creating Own Functions
 

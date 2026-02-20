@@ -9,7 +9,7 @@ To use Automation in HSL:
 
 1. refer to the components object library.
 2. Create an instance of a class that defines an object in the components
-   object library by using its [`CreateObject()`](../Reference/Element_functions.htm#CreateObject) function
+   object library by using its [`CreateObject()`](https://example.com) function
    and assign it to an object variable.
 
    Example:
@@ -38,7 +38,7 @@ To use Automation in HSL:
    mail.Send();
    ```
 4. Release the memory that was allocated to the object variable by
-   using its [`ReleaseObject()`](../Reference/Element_functions.htm#ReleaseObject) function.  
+   using its [`ReleaseObject()`](https://example.com) function.  
    (only needed in special situations, see notes below)
 
    Example:
@@ -51,10 +51,10 @@ To use Automation in HSL:
 
 Notes:
 
-* HSL supports the automation types listed in [Automation Types](../Reference/Automation_types.htm).
+* HSL supports the automation types listed in [Automation Types](https://example.com).
 * To intercept the events launched by an Automation
   component in HSL (go to [[Working with
-  Events|Essentials/Working_with_Events]] for more information).
+  Events|Essentials/Essentials - Working with Events]] for more information).
 * The created objects are automatically released
   in HSL when the last object reference runs out of scope. Explicit release
-  is only needed in special situations (see [`ReleaseObject()`](../Reference/Element_functions.htm#ReleaseObject) function).
+  is only needed in special situations (see [`ReleaseObject()`](https://example.com) function).

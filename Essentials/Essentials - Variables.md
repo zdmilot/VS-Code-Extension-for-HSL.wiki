@@ -20,13 +20,13 @@ factor = 2.71;      // The value stored in factor is numeric type
 
 ### Naming Variables
 
-HSL is a case-sensitive language, so naming a variable Counter is different from naming it counter. In addition, variable names are restricted to a length of 255 characters (including any [namespace](../Reference/Scope.htm#Namespaces) qualifiers) and must follow these rules:
+HSL is a case-sensitive language, so naming a variable Counter is different from naming it counter. In addition, variable names are restricted to a length of 255 characters (including any [namespace](https://example.com) qualifiers) and must follow these rules:
 
 The first character must be a letter (either uppercase or lowercase) or an underscore (\_).
 
 Subsequent characters can be letters, numbers, underscores.
 
-The variable name can't be a [[keyword|Essentials/Keywords]].
+The variable name can't be a [[keyword|Essentials/Essentials - Keywords]].
 
 Some examples of valid variable names:
 

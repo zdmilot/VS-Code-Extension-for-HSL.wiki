@@ -23,4 +23,4 @@ This wiki is the comprehensive reference for HSL syntax, grammar, usage patterns
 
 ## Additional Resources
 
-- [[How-to-create-a-VS-Code-Extension-(for-HSL)]] — Technical notes on how this extension was built.
+- [[How to Create a VS Code Extension (for HSL)]] — Technical notes on how this extension was built.

@@ -8,7 +8,7 @@ When working with dynamic arrays, use loops (together with some special function
 
 ### Creating Arrays
 
-Two types of arrays can be created in HSL: [fixed-size arrays](../Reference/Declaration_of_objects.htm#Vector declaration) (vectors) and [dynamic arrays](../Reference/Declaration_of_objects.htm). A fixed-size array has a fixed number of elements, and is useful only when the exact number of elements in the array is known when the code is written. Since this is a rare occasion, most of the time dynamic arrays are created.
+Two types of arrays can be created in HSL: [fixed-size arrays](https://example.com) (vectors) and [dynamic arrays](https://example.com). A fixed-size array has a fixed number of elements, and is useful only when the exact number of elements in the array is known when the code is written. Since this is a rare occasion, most of the time dynamic arrays are created.
 
 Fixed-size arrays can be of data type `char`, `short`, `long`, `float` and dynamic arrays can be of data type `variable`, `sequence`, `string`, `dialog`, `object`, `timer`, `event` and `file`. The data type for an array specifies the data type for each element of the array; e.g., each element of an array of type `string` can contain a `string` value. The following code fragment declares a dynamic array variable of the type `string`:
 
@@ -16,7 +16,7 @@ Fixed-size arrays can be of data type `char`, `short`, `long`, `float` and dynam
 string barcodes[];
 ```
 
-Once a dynamic array has been declared, the array can be resized by using the [SetSize()](../Reference/Element_functions.htm#SetSize) element function. To resize the dynamic array, a value for the upper bound must be provided. The upper bound of an array refers to the ending index for the array.
+Once a dynamic array has been declared, the array can be resized by using the [SetSize()](https://example.com) element function. To resize the dynamic array, a value for the upper bound must be provided. The upper bound of an array refers to the ending index for the array.
 
 ```csharp
 barcodes.SetSize(10);
@@ -58,7 +58,7 @@ point = Get3DPoint();
 
 Passing an Array to a Function:
 
-An array can be declared in one function and then passed along to another function to be modified. The function that modifies the array does not necessarily need to return an array. Arrays are always passed [[by reference|Essentials/Passing_formal_parameters]]. When the second function modifies the array, it modifies the original array. Therefore, when the execution returns to the first procedure, the array variable refers to the modified array.
+An array can be declared in one function and then passed along to another function to be modified. The function that modifies the array does not necessarily need to return an array. Arrays are always passed [[by reference|Essentials/Essentials - Passing Formal Parameters]]. When the second function modifies the array, it modifies the original array. Therefore, when the execution returns to the first procedure, the array variable refers to the modified array.
 
 ```csharp
 function Trace3DPoint(variable point[])
@@ -76,9 +76,9 @@ Trace3DPoint(point);
 Remarks:
 
 * Arrays of type `device` cannot be created.
-* Array elements created by the function [SetSize()](../Reference/Element_functions.htm#SetSize) are owned by the array.
-* Array elements of type `variable`, `string`, or `sequence`, which are set or added by one of the functions [SetAt()](../Reference/Element_functions.htm#SetAt) or [AddAsLast()](../Reference/Element_functions.htm#AddAsLast), are passed [[by value|Essentials/Passing_formal_parameters]]. The same is true when assigning one array of these types to another.
-* Array elements of type `variable`, `string` or `sequence`, which are retrieved by one of the functions [GetAt()](../Reference/Element_functions.htm#GetAt) or [Operator[ ]()](../Reference/Element_functions.htm#Array subscript), are returned [[by value|Essentials/Passing_formal_parameters]]. If the subscript operator is used to get a target object for a call to an element function, the object is returned by reference, i.e., the expression stringArr[i] is equivalent to stringArr.GetAt(i), and the expression stringArr[i].MakeUpper() is equivalent to stringArr.ElementAt(i).MakeUpper(). Where the first expression returns a copy of the element at the desired index, the second returns a temporary reference to the element pointer within the array. For example:
+* Array elements created by the function [SetSize()](https://example.com) are owned by the array.
+* Array elements of type `variable`, `string`, or `sequence`, which are set or added by one of the functions [SetAt()](https://example.com) or [AddAsLast()](https://example.com), are passed [[by value|Essentials/Essentials - Passing Formal Parameters]]. The same is true when assigning one array of these types to another.
+* Array elements of type `variable`, `string` or `sequence`, which are retrieved by one of the functions [GetAt()](https://example.com) or [Operator[ ]()](https://example.com), are returned [[by value|Essentials/Essentials - Passing Formal Parameters]]. If the subscript operator is used to get a target object for a call to an element function, the object is returned by reference, i.e., the expression stringArr[i] is equivalent to stringArr.GetAt(i), and the expression stringArr[i].MakeUpper() is equivalent to stringArr.ElementAt(i).MakeUpper(). Where the first expression returns a copy of the element at the desired index, the second returns a temporary reference to the element pointer within the array. For example:
 
   This will work as expected:
 
@@ -86,10 +86,10 @@ Remarks:
   sequence sequenceArr[]; sequenceArr.SetSize(10); // the following line adds a labware item to the ssequence sequenceArr[0]
   sequenceArr[0].Add("nunc_96_flat_l1", "1");
   ```
-* Array elements of the types `dialog`, `object`, `timer`, `event` or `file`, which are set or added by one of the functions [SetAt()](../Reference/Element_functions.htm#SetAt) or [AddAsLast()](../Reference/Element_functions.htm#AddAsLast), are passed [[by reference|Essentials/Passing_formal_parameters]]. The same is true when assigning one array to another.
-* Array elements of the types `dialog`, `object`, `timer`, `event` or `file`, which are retrieved by one of the functions [GetAt()](../Reference/Element_functions.htm#GetAt) or [Operator[ ]()](../Reference/Element_functions.htm#Array subscript), are returned [[by reference|Essentials/Passing_formal_parameters]]. The same is true when assigning one array to another.
-* Array elements of the type `device`, which are set or added by one of the functions [SetAt()](../Reference/Element_functions.htm#SetAt) or [AddAsLast()](../Reference/Element_functions.htm#AddAsLast), are rejected. The same is true when assigning one array of these types to another.
-* When passing an array as parameter to a function, the array is always passed [[by reference|Essentials/Passing_formal_parameters]]. The same is true when passing objects of the types `device`, `dialog`, `object`, `timer`, `event` or `file`.
+* Array elements of the types `dialog`, `object`, `timer`, `event` or `file`, which are set or added by one of the functions [SetAt()](https://example.com) or [AddAsLast()](https://example.com), are passed [[by reference|Essentials/Essentials - Passing Formal Parameters]]. The same is true when assigning one array to another.
+* Array elements of the types `dialog`, `object`, `timer`, `event` or `file`, which are retrieved by one of the functions [GetAt()](https://example.com) or [Operator[ ]()](https://example.com), are returned [[by reference|Essentials/Essentials - Passing Formal Parameters]]. The same is true when assigning one array to another.
+* Array elements of the type `device`, which are set or added by one of the functions [SetAt()](https://example.com) or [AddAsLast()](https://example.com), are rejected. The same is true when assigning one array of these types to another.
+* When passing an array as parameter to a function, the array is always passed [[by reference|Essentials/Essentials - Passing Formal Parameters]]. The same is true when passing objects of the types `device`, `dialog`, `object`, `timer`, `event` or `file`.
 * When returning an array containing references to local objects from a function (`dialog`, `object`, `timer`, `event`, `file``)`, and later accessing the array elements form outside of the function, a runtime error is reported. For example:
 
   This will not work:

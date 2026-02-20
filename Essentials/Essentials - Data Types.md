@@ -6,7 +6,7 @@ The main types are variables (`variable`), sequences (`sequence`), strings (`str
 
 ### String Data Type
 
-Strings are delineated by double quotation marks. A string is an object, with special [element functions](../Reference/Element_functions.htm). The following are examples of strings:
+Strings are delineated by double quotation marks. A string is an object, with special [element functions](https://example.com). The following are examples of strings:
 
 valid:
 
@@ -68,4 +68,4 @@ Some example numbers:
 
 In a comparison, any expression that evaluates to 0 is considered false, and any statement that evaluates to a number other than 0 is considered true.
 
-For more information on comparisons, go to [[controlling program flow|Essentials/Controlling_program_flow]].
+For more information on comparisons, go to [[controlling program flow|Essentials/Essentials - Controlling Program Flow]].

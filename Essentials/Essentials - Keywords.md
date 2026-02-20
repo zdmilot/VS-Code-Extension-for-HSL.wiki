@@ -4,8 +4,8 @@ The following words are reserved words and can only be used with their pre-defin
 
 | Keywords |
 
-| [`abort`](../Reference/Statements.htm#Abort statement) | ``` goto ``` | ``` resume ``` |
-| [`break`](../Reference/Statements.htm#Break statement) | ``` if ``` | ``` sequence ``` |
+| [`abort`](https://example.com) | ``` goto ``` | ``` resume ``` |
+| [`break`](https://example.com) | ``` if ``` | ``` sequence ``` |
 | ``` char ``` | ``` ifdef ``` | ``` short ``` |
 | ``` const ``` | ``` ifndef ``` | ``` static ``` |
 | ``` device ``` | ``` include ``` | ``` struct ``` |

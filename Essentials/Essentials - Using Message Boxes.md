@@ -4,7 +4,7 @@
 
 The message box function has two required arguments: the text string to display to the user and the title of the message box. By default, the message box displays an OK button, and it is modal. Select OK to close the box and continue.
 
-An optional third parameter enables the specification of any combination of predefined icons and buttons (go to [MessageBox](../Reference/Library_functions.htm#MessageBox) for more information).
+An optional third parameter enables the specification of any combination of predefined icons and buttons (go to [MessageBox](https://example.com) for more information).
 
 ```csharp
 variable type, answer;

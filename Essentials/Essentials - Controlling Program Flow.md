@@ -8,7 +8,7 @@ HSL provides control structures for a range of possibilities. The simplest contr
 
 ### Using Conditional Statements
 
-HSL supports [if](../Reference/Statements.htm#If else statement) and [if...else](../Reference/Statements.htm#If else statement) conditional statements. if statements test a condition, and if the condition meets the test, some HSL code written by the programmer is executed. (In the if...else statement, different code is executed if the condition fails the test.) The simplest form of an if statement can be written entirely on one line, but multi-line if and if...else statements are much more common.
+HSL supports [if](https://example.com) and [if...else](https://example.com) conditional statements. if statements test a condition, and if the condition meets the test, some HSL code written by the programmer is executed. (In the if...else statement, different code is executed if the condition fails the test.) The simplest form of an if statement can be written entirely on one line, but multi-line if and if...else statements are much more common.
 
 The following examples demonstrate the syntax that can be used with if and if...else statements. The first example shows the simplest kind of Boolean test. If (and only if) the item between the parentheses evaluates to true, the statement or block of statements after the if is executed.
 
@@ -28,7 +28,7 @@ if ((first() == 0) || (second() == 0))
 
 ### Using Repetition, or Loops
 
-There are several ways to execute a statement or block of statements repeatedly. In general, repetitive execution is called looping. It is typically controlled by a test of some variable whose value is changed each time the loop is executed. HSL supports many types of loops: [for](../Reference/Statements.htm#Iteration statement) loops, [while](../Reference/Statements.htm#Iteration statement) loops, and the [loop](../Reference/Statements.htm#Iteration statement) statement.
+There are several ways to execute a statement or block of statements repeatedly. In general, repetitive execution is called looping. It is typically controlled by a test of some variable whose value is changed each time the loop is executed. HSL supports many types of loops: [for](https://example.com) loops, [while](https://example.com) loops, and the [loop](https://example.com) statement.
 
 Using for Loops
 
@@ -84,7 +84,7 @@ Ml_Star.StandardTips++;
 
 ### Using break Statements
 
-HSL provides a statement, [break](../Reference/Statements.htm#Break statement), which can be used to stop the execution of a loop if some condition (presumably special) is met.
+HSL provides a statement, [break](https://example.com), which can be used to stop the execution of a loop if some condition (presumably special) is met.
 
 ```csharp
 for (index = 0; index < length; index++)

@@ -6,7 +6,7 @@ To intercept the events launched by an Automation component in HSL, perform thes
 
 1.) Consult the components object library.
 
-2.) Create an instance of a class that defines an object in the components object library by using its [`CreateObject()`](../Reference/Element_functions.htm#CreateObject) function and assign it to an object variable. Set the value of the parameter `withEvents` to `hslTrue`.
+2.) Create an instance of a class that defines an object in the components object library by using its [`CreateObject()`](https://example.com) function and assign it to an object variable. Set the value of the parameter `withEvents` to `hslTrue`.
 
 ```csharp
 // declare objects
@@ -30,6 +30,6 @@ function outlook_ItemSend(object item, variable cancel)
 
 ### Remarks
 
-HSL supports the automation types listed in [Automation Types](../Reference/Automation_types.htm).
+HSL supports the automation types listed in [Automation Types](https://example.com).
 
 HSL does not support events having in/out or out parameters (event will be ignored).

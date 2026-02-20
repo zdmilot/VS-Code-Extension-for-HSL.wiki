@@ -1,10 +1,10 @@
 # Returning a Value
 
-Use the [`return`](../Reference/Statements.htm#Return statement) statement to stop the
+Use the [`return`](https://example.com) statement to stop the
 execution of a function and to return an optional scalar or aggregate
 value to the calling context of the function. The type of an optional
-scalar return value can be [`variable`](../Reference/Declaration_of_objects.htm), [`string`](../Reference/Declaration_of_objects.htm), or [`sequence`](../Reference/Declaration_of_objects.htm), and the type of optional
-aggregate return value can be one of the following : [`variable`](../Reference/Declaration_of_objects.htm), [`string`](../Reference/Declaration_of_objects.htm), [`sequence`](../Reference/Declaration_of_objects.htm), [`dialog`](../Reference/Declaration_of_objects.htm), [`object`](../Reference/Declaration_of_objects.htm), [`timer`](../Reference/Declaration_of_objects.htm), [`event`](../Reference/Declaration_of_objects.htm), or [`file`](../Reference/Declaration_of_objects.htm).
+scalar return value can be [`variable`](https://example.com), [`string`](https://example.com), or [`sequence`](https://example.com), and the type of optional
+aggregate return value can be one of the following : [`variable`](https://example.com), [`string`](https://example.com), [`sequence`](https://example.com), [`dialog`](https://example.com), [`object`](https://example.com), [`timer`](https://example.com), [`event`](https://example.com), or [`file`](https://example.com).
 
 The following example illustrates the use
 of the return statement:

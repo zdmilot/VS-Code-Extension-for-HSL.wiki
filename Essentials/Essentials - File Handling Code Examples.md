@@ -15,6 +15,7 @@ Three. A column with unique row identifiers (key field) should be built into the
 Input: Excel file test.xls, table Table1
 
 | FName | LName | PNumber |
+|---|---|---|
 | Beni | Andenmatten | 255 |
 | Rene | Keller | 256 |
 | Thomas | Benz | 257 |
@@ -106,6 +107,7 @@ method Main()
 Output: Excel file test.xls, table Table1
 
 | FName | Lname | PNumber |
+|---|---|---|
 | Beni | Andenmatten | 255 |
 | Rene | Keller | 256 |
 | Thomas | Benz | 257 |
@@ -116,12 +118,13 @@ Output: Excel file test.xls, table Table1
 ### Example 2: Text File
 
 Input: Text file test.txt:
-
-| "FName", | "LName", | "PNumber" |
-| "Beni", | "Andematten", | 255 |
-| "Rene", | "Keller", | 256 |
-| "Thomas", | "Benz", | 257 |
-| "Joerg", | "Jenal", | 257 |
+```
+"FName","LName","PNumber"
+"Beni","Andematten",255
+"Rene","Keller",256
+"Thomas","Benz",257
+"Joerg","Jenal",257
+```
 
 ```csharp
 method Main()
@@ -208,12 +211,14 @@ method Main()
 
 Output: Text file test.txt
 
-| "FName", | "LName", | "PNumber" |
-| "Beni", | "Andematten", | 255 |
-| "Rene", | "Keller", | 256 |
-| "Thomas", | "Benz", | 257 |
-| "Joerg", | "Jenal", | 257 |
-| "Stephan", | "Gieriet", | 300 |
+```
+"FName","LName",PNumber"
+"Beni","Andematten",255
+"Rene","Keller",256
+"Thomas","Benz",257
+"Joerg","Jenal",257
+"Stephan","Gieriet",300
+```
 
 ### Example 3: Microsoft Jet Database
 
@@ -222,6 +227,7 @@ Input: Microsoft Access data source Nordwind.mdb
 Table: Employees
 
 | Employee ID | Last Name | First Name | Title | Birth Date |
+|---|---|---|---|---|
 | 1 | Davolio | Nancy | Sales Representative | 08.12.48 |
 | 2 | Fuller | Andrew | Vice President, Sales | 19.02.52 |
 | 3 | Leverling | Janet | Sales Representative | 30.08.63 |
@@ -274,6 +280,7 @@ method Main()
 Output: Table: Employees
 
 | Employee ID | Last Name | First Name | Title | Birth Date |
+|---|---|---|---|---|
 | 1 | Davolio | Nancy | Sales Representative | 08.12.48 |
 | 2 | Fuller | Andrew | Vice President, Sales | 19.02.52 |
 | 3 | Leverling | Janet | Sales Representative | 30.08.63 |
@@ -306,9 +313,8 @@ This table is stored in an ASCII text file, a Microsoft Excel file and a Microso
 
 Input: Text file FundamentalSQL.txt or Excel file FundamentalSQL.xls, table PipettingData
 
-|  |  |  |  |  |
-| --- | --- | --- | --- | --- |
 | Labware ID | Position ID | Barcode | OD | Volume |
+| --- | --- | --- | --- | --- |
 | Plate\_1 | 1 | B0003 | 1.2 | 0 |
 | Plate\_1 | 2 | A0003 | 0.8 | 0 |
 | Plate\_1 | 3 | C0002 | 0.9 | 0 |
@@ -668,9 +674,8 @@ method Main()
 
 Output: Excel file FundamentalSQL.xls, table PipettingData
 
-|  |  |  |  |  |
-| --- | --- | --- | --- | --- |
 | Labware ID | Position ID | Barcode | OD | Volume |
+| --- | --- | --- | --- | --- |
 | Plate\_1 | 1 | B0003 | 1.2 | 100 |
 | Plate\_1 | 2 | A0003 | 0.8 | 100 |
 | Plate\_1 | 3 | C0002 | 0.9 | 100 |
