@@ -33,6 +33,7 @@ function AddSequence(
 | Overview of returning values from a function |
 
 | Type`(type)` | By value | By reference |
+| --- | --- | --- |
 | ``` variable ``` | always | NA |
 | ``` sequence ``` | always | NA |
 | ``` string ``` | always | NA |
