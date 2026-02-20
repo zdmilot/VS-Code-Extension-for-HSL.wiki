@@ -3,6 +3,7 @@
 Since the following constants are built into HSL, i.e., it is not necessary to explicitly define them before use. These constants can be used anywhere in the code to represent the values shown.
 
 | Name | Value | Meaning |
+| --- | --- | --- |
 | hslTrue | 1 | True |
 | hslFalse | 0 | False |
 | hslInfinite |  | Infinite time-out value. |
