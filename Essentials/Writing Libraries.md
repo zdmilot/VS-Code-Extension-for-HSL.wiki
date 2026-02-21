@@ -2,13 +2,11 @@
 
 An HSL Library consits of three groups of files:
 
- - [HSL source file(s)](https://example.com)) (mandatory; file extensions hsl, hs\_)
+ - [HSL source file(s)](#hsl-source-files) (mandatory; file extensions hsl, hs\_)
 
- - [Help files](https://example.com) (optional; file extensions cnt, hlp)
+ - [Help files](#help-files) (optional; file extensions cnt, hlp)
 
- - [Bitmap files](https://example.com) (optional; file extension bmp)
-
-### HSL Source File(s)
+ - [Bitmap files](#bitmap-files) (optional; file extension bmp)
 
 The structure of an HSL source file, for example MyLibrary.hsl, should look like this:
 ```csharp
@@ -149,13 +147,11 @@ namespace MyNamespace            // This will prevent clashing of variable and f
 
 To provide help for an HSL Library, create the following files:
 
- - a [topic file](https://example.com) using Microsoft Word for example (file extension rtf)
+ - a [topic file](#topic-file) using Microsoft Word for example (file extension rtf)
 
- - a [project file](https://example.com) using Microsoft Help Workshop (file extension hpj)
+ - a [project file](#project-file) using Microsoft Help Workshop (file extension hpj)
 
- - a [contents file](https://example.com) using Microsoft Help Workshop (file extension cnt)
-
-Note: The name of all language-dependent files should end
+ - a [contents file](#contents-file) using Microsoft Help Workshop (file extension cnt)
 with a three-letter laguage string:
 
  - Deu  German
@@ -182,7 +178,7 @@ MyLibrary
 ```
 MyLibrary, in the namespace MyNamespace, provides the following functions:
 
-[[MyFunction|Libraries/How to Write an HSL Library#MyFunction]]
+`[[MyFunction|Libraries/How to Write an HSL Library#MyFunction]]`
 
 | Function | Description |
 | MyFunction(   device& ML\_STAR,   sequence& aSequence,   variable& aVariable) | MyFunction does ...      Parameter:  ML\_STAR  The pipetting device (a Microlab STAR).    aSequence  A sequence.    aSequence  A variable (integer, string, or float).    Return:  MyFunction returns ... |

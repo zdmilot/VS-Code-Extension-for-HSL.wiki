@@ -67,6 +67,18 @@ This dictionary provides definitions for acronyms, technical terms, and abbrevia
 | **Task Graph** | (Data structure) | Graph where nodes represent tasks and arcs represent precedence relations. |
 | **Activity Graph** | (Data structure) | Graph where nodes represent activities and arcs represent precedence. |
 | **RGB** | Red, Green, Blue | Color space used for defining activity colors in the scheduler. |
+| **Processing Specification** | (Scheduler term) | The timing/resource metadata attached to an activity (duration, required resources, constraints). |
+| **scheduleronly** | (HSL statement) | Block processed for scheduling/planning logic, but not executed as normal runtime code by the Executor. |
+| **executoronly** | (HSL statement) | Block processed for execution logic, separated from scheduler-only planning logic. |
+| **actionblock** | (HSL statement) | Scheduler-aware timed block that represents elapsed time without requiring resources. |
+| **oncancelaction** | (HSL statement) | Cancel-handler block associated with an `actionblock`. |
+| **ControlPolicy** | (Scheduler setting) | Controls whether activities may start earlier than originally planned. |
+| **ErrorPolicy** | (Scheduler setting) | Controls scheduler behavior after unhandled errors (e.g., cancel-handler execution behavior). |
+| **BranchingMode** | (Scheduler setting) | Controls branching strategy for scheduler optimization (depth-first vs breadth-first). |
+| **ControlCycleTime** | (Scheduler setting) | Millisecond interval between scheduler control cycles. |
+| **taskPreActivationTime** | (Scheduler setting) | Lead time before task activation, used by scheduler control flow. |
+| **MaxActivityDurationFactor** | (Scheduler setting) | Multiplier used to compute default maximum planned activity duration. |
+| **SearchingIntervalFactor** | (Scheduler setting) | Multiplier controlling incremental time interval used while searching schedules. |
 
 ---
 
@@ -156,6 +168,9 @@ This dictionary provides definitions for acronyms, technical terms, and abbrevia
 | **HSL Method Editor** | (Tool name) | The editor/analyzer environment where include guards + `HSL_RUNTIME` patterns help speed edit-time parsing. |
 | **Preprocessor** | (Compiler stage) | "Macro" stage before compilation; used for `#include` and include-guards in HSL libraries. |
 | **`#include`** | (Preprocessor directive) | Includes another HSL file/library into the source (commonly at the top). |
+| **`__filename__`** | (Preprocessor token) | Expands to the current file name, used with `#include __filename__ <ext>` patterns. |
+| **`#pragma once`** | (Preprocessor directive) | Includes a file only once per namespace during analysis/parse/execute flow. |
+| **`#pragma global`** | (Preprocessor directive) | Includes a file once globally (outside namespaces), enabling shared/global library behavior. |
 | **Include Guard** | (Pattern) | Prevents including the same library multiple times (avoids redefinition errors). |
 | **`#ifndef / #define / #endif`** | (Preprocessor directives) | Common include-guard syntax used in HSL libraries. |
 | **HSL_RUNTIME** | (Parser constant) | Defined at **run-time** (not edit-time); used to split "header/stub" vs "runtime implementation" blocks for libraries. |
@@ -164,6 +179,11 @@ This dictionary provides definitions for acronyms, technical terms, and abbrevia
 | **Lexer** | (Compiler stage) | Tokenizer that breaks source code into tokens. |
 | **Parser** | (Compiler stage) | Syntax analyzer that builds a parse tree from tokens. |
 | **Analyzer** | (Tool) | Code analysis tool that checks for errors and provides diagnostics. |
+| **Symbol Table** | (Compiler/runtime structure) | Internal table that stores identifiers (variables, functions, members) and their bindings. |
+| **Block Marker** | (Control directive) | Special source marker (for generated code regions/light parse behavior) used by Analyzer tooling. |
+| **Light Parse** | (Analyzer mode) | Faster partial analysis mode where some marked blocks may be skipped or forced for analysis. |
+| **HxRun / HXRUN.EXE** | (Runtime executable) | Hamilton runtime executable used to execute HSL methods from file paths. |
+| **IHxExecute::SetInput()** | (Execution API) | Interface call used to provide input file context to the Executor. |
 | **L-value** | Left-value | Expression that can appear on the left-hand side of an assignment (assignable location). |
 | **R-value** | Right-value | Expression that can appear on the right-hand side of an assignment (value). |
 
@@ -182,7 +202,9 @@ This dictionary provides definitions for acronyms, technical terms, and abbrevia
 | **Join** | Waits for a parallel thread to complete. |
 | **Trace** | Debug output function for logging. |
 | **onerror** | Error handler directive for catching errors. |
+| **resume next** | (Error handling statement) | Continues execution after an error (either directly or from within an error handler flow). |
 | **oncanceltask** | Task cancel handler directive. |
+| **lock / unlock** | (Synchronization statements) | Enter/leave critical execution regions to avoid interruption during sensitive operations. |
 | **abort** | Statement to terminate execution immediately. |
 
 ---
@@ -201,6 +223,11 @@ This dictionary provides definitions for acronyms, technical terms, and abbrevia
 | **HSL_ACTION_METHOD** | Auto-defined constant for methods with actions. |
 | **hslSynchronous / hslAsynchronous** | Execution concurrency mode constants. |
 | **hslInteger / hslFloat / hslString** | Type identifier constants. |
+| **hslRead / hslWrite / hslAppend** | File open-mode constants (read, write, append). |
+| **hslCSVDelimited / hslTabDelimited / hslFixedLength / hslAsciiText** | File delimiter constants for parsing text/record data sources. |
+| **hslOKOnly / hslOKCancel / hslAbortRetryIgnore / hslYesNo / hslYesNoCancel / hslRetryCancel** | Message box button-layout constants. |
+| **hslError / hslQuestion / hslExclamation / hslInformation** | Message box icon-style constants. |
+| **hslDefButton1 / hslDefButton2 / hslDefButton3** | Message box default-button selection constants. |
 
 ---
 

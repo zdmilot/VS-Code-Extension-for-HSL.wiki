@@ -1,6 +1,49 @@
 # Syntax
 
-This page covers practical HSL syntax: program structure, variable placement rules, comments, special characters, and statement types. For the formal BNF grammar, see [[Grammar|Essentials/Grammar]].
+This page covers practical HSL syntax: program structure, variable placement rules, comments, special characters, and statement types. For data types and their modifiers, see [[Data Types|Essentials/Data Types]]. For function definitions, see [[Functions|Essentials/Functions]].
+
+---
+
+## HSL Language Overview
+
+HSL (Hamilton Standard Language) is a statically-typed, procedural language designed for laboratory automation. Key characteristics:
+
+| Feature | Description |
+|---------|-------------|
+| **File extension** | `.hsl` (methods) and `.hs_` (libraries) |
+| **Entry point** | `method Main()` - where execution begins |
+| **Case sensitivity** | Identifiers are case-sensitive (`myVar` ≠ `MyVar`) |
+| **Statement terminator** | Semicolon `;` required after every statement |
+| **Code blocks** | Curly braces `{ }` define blocks |
+| **Declaration order** | Variables must be declared at the top of their scope |
+
+### Basic Structure
+
+Every HSL program follows this general pattern:
+
+```csharp
+// 1. Include directives (import libraries)
+#include "HSLExtensions.hsl"
+
+// 2. Global declarations
+variable globalCounter;
+device ML_STAR("SystemLayout.lay", "ML_STAR", hslTrue);
+
+// 3. Functions and methods
+function DoSomething() variable
+{
+    variable result;
+    result = 42;
+    return(result);
+}
+
+method Main()
+{
+    variable x;
+    x = DoSomething();
+    // Your automation code here
+}
+```
 
 ---
 

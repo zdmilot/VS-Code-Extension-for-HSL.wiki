@@ -4,8 +4,8 @@ Below is a **from-scratch, working VS Code extension plan** for **HSL (Hamilton 
 * enforces **“declarations must be at the top”** (custom diagnostics / lint)
 * recognizes **HSL keywords / types / comments / preprocessor-ish directives**
 * opens **.hsl**, **.hs_**, **.sub** as HSL
-* adds **Run Current Method** that executes
-  `"C:\Program Files (x86)\Hamilton\Bin\HxRun.exe" "<full path to current .hsl>"`
+* adds **Run Current Method** (command name) that executes the **currently active HSL file**:
+  `"C:\Program Files (x86)\Hamilton\Bin\HxRun.exe" "<full path to active .hsl/.hs_/.sub file>"`
 
   <details>
   <summary>Why "New Extension" over "New Language Support"?</summary>
@@ -69,11 +69,10 @@ Pick:
 **New Extension (TypeScript)**
 * Name: `hsl-language-tools`
 * Identifier: `hsl-language-tools`
-* Description: `HSL syntax + diagnostics + run with HxRun`\
+* Description: `HSL syntax + diagnostics + run with HxRun`
 * Bundler: 'esbuild'
 * Package Manager: 'npm'
-*  Do you want to open the new folder with Visual
- Studio Code?: 'Open with `code`'
+* Do you want to open the new folder with Visual Studio Code?: 'Open with `code`'
 
 <details>
   <summary><b>Click to expand: Yeoman setup screenshots</b></summary>
@@ -342,78 +341,39 @@ Why these keywords/types?
 Edit `.vscode/tasks.json`:
 
 ```json
-// See https://go.microsoft.com/fwlink/?LinkId=733558
-// for the documentation about the tasks.json format
 {
 	"version": "2.0.0",
 	"tasks": [
 		{
-            "label": "watch",
-            "dependsOn": [
-                "npm: watch:tsc",
-                "npm: watch:esbuild"
-            ],
-            "presentation": {
-                "reveal": "never"
-            },
-            "group": {
-                "kind": "build",
-                "isDefault": true
-            }
-        },
-        {
-            "type": "npm",
-            "script": "watch:esbuild",
-            "group": "build",
-            "problemMatcher": "$tsc-watch",
-            "isBackground": true,
-            "label": "npm: watch:esbuild",
-            "presentation": {
-                "group": "watch",
-                "reveal": "never"
-            }
-        },
-		{
-            "type": "npm",
-            "script": "watch:tsc",
-            "group": "build",
-            "problemMatcher": "$tsc-watch",
-            "isBackground": true,
-            "label": "npm: watch:tsc",
-            "presentation": {
-                "group": "watch",
-                "reveal": "never"
-            }
-        },
-		{
-			"type": "npm",
-			"script": "watch-tests",
-			"problemMatcher": "$tsc-watch",
-			"isBackground": true,
-			"presentation": {
-				"reveal": "never",
-				"group": "watchers"
-			},
-			"group": "build"
-		},
-		{
-			"label": "tasks: watch-tests",
-			"dependsOn": [
-				"npm: watch",
-				"npm: watch-tests"
-			],
-			"problemMatcher": []
-		}
+      "label": "npm: watch",
+      "type": "npm",
+      "script": "watch",
+      "isBackground": true,
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      },
+      "presentation": {
+        "reveal": "never"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "npm: compile",
+      "type": "npm",
+      "script": "compile",
+      "group": "build"
+    }
 	]
 }
 
 ```
 
-Most importantly the ```problemMatcher: $esbuild-watch```  needs to be replaced with the standard TypeScript matcher: ```problemMatcher: $tsc-watch```
+This tasks file matches the `scripts` block shown earlier (`watch` + `compile`) and avoids mismatched script names.
 
 
 
-### 3.4 Snippets (Trace, method skeleton, include)
+### 3.5 Snippets (Trace, method skeleton, include)
 
 Create `snippets/hsl.json`:
 
@@ -455,23 +415,21 @@ HSL can shell out to run HxRun.exe (docs show HXRUN.EXE usage) . You want the fi
 ### 4.1 Implement the command in `src/extension.ts`
 
   <details>
-  <summary>Handling '''src/test/extensions.test.ts'''</summary>
+  <summary>Handling `src/test/extension.test.ts`</summary>
   
  Eventually this will need to be changed, but leave it for now. This file is for automated testing (ensuring your code doesn't break later):
 *Short term: Ignore it. It won't stop your extension from working.
 *Long term: Don't delete it. If you decide to write tests (e.g., "does my linter correctly catch a declaration in the middle of a block?"), you'll want this file.
   </details>
 
-Replace your generated `activate()` with this (or merge carefully):
+Replace your generated `activate()` with this (or merge carefully). Note: the command is named **Run Current Method**, but it runs the **active HSL file**:
 
 ```ts
 import * as vscode from "vscode";
-import * as cp from "child_process";
-import * as path from "path";
 
 const LANGUAGE_ID = "hsl";
 
-// HSL declaration keywords (docs list these as types) :contentReference[oaicite:8]{index=8}
+// HSL declaration keywords
 const DECL_KEYWORDS = new Set([
   "variable", "string", "sequence", "device", "dialog", "object", "timer", "event", "file", "error",
   "char", "short", "long", "float", "const", "struct"
@@ -534,7 +492,7 @@ function lintDocument(doc: vscode.TextDocument, diag: vscode.DiagnosticCollectio
   const text = doc.getText();
   const diagnostics: vscode.Diagnostic[] = [];
 
-  // 1) Exactly one method, no args (HSL requires exactly one, and method cannot have args) :contentReference[oaicite:9]{index=9}
+  // 1) Exactly one method, no args (HSL requires exactly one, and method cannot have args)
   const methodRegex = /\bmethod\s+([A-Za-z_][A-Za-z0-9_]*)\s*\(([^)]*)\)/g;
   let methodCount = 0;
   let m: RegExpExecArray | null;
@@ -574,7 +532,7 @@ function lintDocument(doc: vscode.TextDocument, diag: vscode.DiagnosticCollectio
   }
 
   // 2) Declarations must be at top of blocks + no global decls after function/method
-  //    (matches your rule + typical structure: includes/globals/functions/method) :contentReference[oaicite:10]{index=10}
+  //    (matches your rule + typical structure: includes/globals/functions/method)
   lintDeclarationPlacement(doc, diagnostics);
 
   // 3) Optional heuristic: Trace concatenation should prefer Translate(...) for non-string
@@ -658,7 +616,7 @@ function lintTraceTranslateHeuristic(doc: vscode.TextDocument, diagnostics: vsco
     if (idx < 0) continue;
 
     // Heuristic: if Trace has commas or '+' with bare identifiers, suggest Translate/IStr
-    // Example from docs shows string building uses IStr() conversions :contentReference[oaicite:11]{index=11}
+    // Example from docs shows string building uses IStr() conversions
     const suspicious =
       /Trace\s*\(\s*[^"]*[A-Za-z_][A-Za-z0-9_]*\s*(\+|,)/.test(line) &&
       !/Translate\s*\(/.test(line) &&
@@ -734,7 +692,8 @@ hsl-language-tools/
 ---
 
 ## 5) How to Save, Package, and Install (The Workflow)
-To Test Locally (Development Mode)
+
+### 5.1 Test locally (Development Mode)
 You don't "install" it while you are building it. You use the Extension Development Host:
 
 In your project folder, press **F5** in VS Code (Run Extension) or go to the "Run and Debug" tab and click the Play button.
@@ -760,12 +719,12 @@ The "Extension Development Host" window will refresh with your new code. Note: I
   </details>
 ---
 
-## 6) To Package (.vsix)
+## 6) Package a `.vsix`
 If you want to use the extension in VS Code without running the debugger:
 
 1. Open your terminal in the project root.
 
-2. Run: '''npx vsce package'''
+2. Run: `npx vsce package`
 *This creates a file named hsl-language-tools-0.0.1.vsix.
 
 3. To install it: Open VS Code -> Extensions Tab -> Click the ... (top right) -> Install from VSIX...
@@ -787,6 +746,7 @@ Once MVP feels good, the next big win is a **real parser** + symbol table:
 3. Type inference:
 
    * `string`, `sequence`, etc. (core HSL data types) 
+4. Cross-file validation for include resolution and duplicate symbol conflicts
 5. Make your `Translate(x)` rule type-aware:
 
    * warn when non-string is passed where a localized string is expected

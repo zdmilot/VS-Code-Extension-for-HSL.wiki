@@ -1,12 +1,36 @@
 # Data Element Functions
 
-Objects in HSL can have **data elements** (values) and **element functions** (methods). This page describes how to access and call them.
+In HSL, many values are **objects** (such as `string`, `file`, `device`, `sequence`, and `resource`).
+Those objects expose two kinds of members:
+
+- **Data elements**: named values you read from the object (for example, a sequence that belongs to a `device` layout)
+- **Element functions**: operations you call on the object (for example, `GetLength()`, `Open()`, `ReadRecord()`)
+
+If you are coming from C#/Java/Python, element functions are similar to object methods (`obj.Method()`), but in HSL they are strongly tied to built-in runtime object types.
+
+### Why this matters
+
+- You use **data elements** when you need to reference object-owned data
+- You use **element functions** when you need the object to perform an action or return computed information
+- Both use dot notation, but they are not interchangeable
+
+### Quick comparison
+
+| Concept | Looks like | Purpose | Example |
+|---|---|---|---|
+| Data element access | `object.member` | Read object-owned data | `Ml_Star.Plate1` |
+| Element function call | `object.member(...)` | Execute behavior on object | `port.ReadRecord()` |
+
+This page explains **what they are**, **why they differ from regular functions**, **when to use each**, and **how to write them correctly**.
 
 ---
 
 ## Data Elements
 
-Objects of the type `device` have data elements in addition to pre-defined element functions.
+Data elements are object members that behave like values, not function calls.
+
+In practice, the most common HSL case is `device` objects exposing layout-defined sequences as data elements.
+These sequence names come from the loaded layout and are resolved at runtime.
 
 | Type | Data Element | Description |
 |------|--------------|-------------|
@@ -24,7 +48,12 @@ sequenceid :
     deviceid '.' id
 ```
 
-The access consists of the device object name, followed by a period (`.`), followed by the sequence name.
+The access consists of:
+1. The object name (`deviceid`)
+2. A period (`.`)
+3. The data element name (`id`)
+
+No parentheses are used, because you are reading a member value.
 
 **Rules:**
 - The second name must be a data element of the first object's type
@@ -37,9 +66,20 @@ sequence s;
 s = Ml_Star.Plate1;    // access Plate1 sequence from device
 ```
 
+Use data elements when the object already contains the value you need (for example, a known layout sequence), rather than computing or requesting it through a function call.
+
 ---
 
 ## Element Function Calls
+
+Element functions are callable operations that belong to an object type.
+
+They are different from regular global/user-defined functions because:
+- They are invoked **on an object instance** (`obj.Function(...)`)
+- The available functions depend on the object type
+- They can operate on object state directly
+
+Use element functions when you need behavior: open a port, read data, transform text, query metadata, control resources, etc.
 
 To call an element function on an object, use dot notation with the function name and arguments:
 
@@ -64,6 +104,7 @@ Where `typeid` can be any of:
 **Rules:**
 - The function name must be an element function of that object type
 - An element function can only be called if the object declaration is accessible within the current scope
+- Parentheses are required, even when no arguments are passed
 
 **Example:**
 ```csharp
@@ -72,6 +113,17 @@ s = "Hello World";
 variable len;
 len = s.GetLength();   // call GetLength() element function on string
 ```
+
+### When to use normal functions vs element functions
+
+| Use this | When |
+|---|---|
+| User-defined/global function | Logic is not tied to a specific object type; reusable business/process logic |
+| Element function | Operation belongs to an object type and needs that object context/state |
+
+Example:
+- `TrimLeadingZeros(barcode)` is a normal function (your reusable logic)
+- `barcode.GetLength()` is an element function (built into `string` behavior)
 
 ---
 

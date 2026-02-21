@@ -1,6 +1,6 @@
 # Writing Methods
 
-The Hamilton Standard Language is written in text format, and is organized into [statements](https://example.com), [blocks](https://example.com) consisting of related sets of statements, [[functions|Essentials/Functions]], one [method](https://example.com), and [comments](https://example.com). Within a statement, use [[variables|Essentials/Variables]], immediate data such as strings and numbers, and expressions.
+The Hamilton Standard Language is written in text format, and is organized into [[statements|Essentials/Syntax#statements]], [[blocks|Essentials/Syntax#translation-units]] consisting of related sets of statements, [[functions|Essentials/Functions]], one [[method|#method]], and [[comments|Essentials/Syntax#comments]]. Within a statement, use [[variables|Essentials/Data Types#declaring-variables]], immediate data such as strings and numbers, and expressions.
 
 The following diagram shows the general structure of an HSL program:
 
@@ -84,9 +84,9 @@ method myMethod                 // Method keyword followed by method name
 
 ### Functions
 
-A function is a collection of HSL statements. Functions can take any number of arguments and return a scalar value of type [`variable`](https://example.com), [`string`](https://example.com) or [`sequence`](https://example.com) or an aggregate value of type [`variable`](https://example.com), [`string`](https://example.com), [`sequence`](https://example.com), [`dialog`](https://example.com), [`object`](https://example.com), [`timer`](https://example.com), [`event`](https://example.com) or [`file`](https://example.com) (go to [[Returning a value|Essentials/Returning a Value]] for more information).
+A function is a collection of HSL statements. Functions can take any number of arguments and return a scalar value of type [[variable|Essentials/Data Types#type-descriptions]], [[string|Essentials/Data Types#type-descriptions]] or [[sequence|Essentials/Data Types#type-descriptions]] or an aggregate value of type [[variable|Essentials/Data Types#type-descriptions]], [[string|Essentials/Data Types#type-descriptions]], [[sequence|Essentials/Data Types#type-descriptions]], [[dialog|Essentials/Data Types#type-descriptions]], [[object|Essentials/Data Types#type-descriptions]], [[timer|Essentials/Data Types#type-descriptions]], [[event|Essentials/Data Types#type-descriptions]] or [[file|Essentials/Data Types#type-descriptions]] (go to [[Returning a value|Essentials/Functions#returning-a-value]] for more information).
 
-The following example shows the [definition of a function](https://example.com), which consists of a block of six statements.
+The following example shows the [[definition of a function|Essentials/Functions#creating-own-functions]], which consists of a block of six statements.
 
 ```csharp
 function TrimLeadingZeros    // Function keyword followed by function name
@@ -146,7 +146,7 @@ Most comments should be traced to the log file, especially those that separate d
 
 ### Statements
 
-A [statement](https://example.com) consists of one or more items and symbols on a line. A semicolon terminates a statement.
+A [[statement|Essentials/Syntax#statements]] consists of one or more items and symbols on a line. A semicolon terminates a statement.
 
 ```csharp
 count = 5;
@@ -157,7 +157,7 @@ A group of statements that is surrounded by braces { } is called a block. Blocks
 
 ### Comments
 
-An HSL [comment](https://example.com) is written in one of the following ways:
+An HSL [[comment|Essentials/Syntax#comments]] is written in one of the following ways:
 
 The `//` (slash, asterisk) characters, followed by any sequence of characters (including new lines), followed by the characters.
 
@@ -181,3 +181,64 @@ The equals sign (=) is used to indicate the action of assigning a value. For exa
 An expression is something that a person can read as a Boolean or numeric expression. Expressions contain symbol characters like "+" rather than words like "added to". Any valid combination of values, variables, operators, and expressions constitutes an expression.
 
 `index = index + 1;`
+
+---
+
+## Method Organization Best Practices
+
+### Comments
+
+Using comments is a basic requirement for organization and clarity. Use comments to separate and explain each section in a method so a non-programmer can follow the flow.
+
+- Make major section comments visually distinct when possible (for example separators or framing characters).
+- Trace most section-level comments to the log file.
+- Keep explanatory programmer-only comments (for complex math, sequence manipulation, and file logic) untraced when appropriate.
+- Add a header comment at the beginning of a method or sub-method library with a short description and version history.
+- Write comments in English for international distribution (local-language duplicates can be added if needed).
+
+### Grouping
+
+Grouping helps organize large methods by collapsing related blocks (for example variable declarations or barcode logic).
+
+- Use grouping for long or complex sections.
+- Differentiate groups consistently (for example by icon conventions used by your team).
+- Treat grouping as complementary to comments, not a replacement.
+
+### Naming Labware, Sequences, and System Decks
+
+Default deck names are often unclear. Rename assets so method steps and logs remain readable.
+
+- Prefer descriptive labware names such as `SourcePlate96_01` over auto-generated names.
+- Remove unused sequences to reduce clutter.
+- For custom sequences and variables, follow [[Data Types - Naming Conventions|Essentials/Data Types#naming-conventions]].
+- If a system deck belongs to one method, use the method name plus `_layout`.
+- If a system deck supports multiple methods, name it after the process plus `_layout`.
+
+### Sub-Methods and Libraries
+
+Break long workflows into sub-methods to improve readability and maintenance.
+
+- Keep top-level workflow readable by extracting repeated or complex blocks.
+- Use libraries for reusable capabilities across methods.
+- Follow detailed limits and conventions in [[Writing Libraries - Design Guidelines|Essentials/Writing Libraries#design-guidelines]].
+
+### User Dialogs
+
+User dialogs strongly influence runtime usability.
+
+- Start from standard templates and keep text/icons clear.
+- Size dialogs and fonts for readability at the operating station.
+- Group related inputs/outputs visually.
+- When dialogs are chained, provide a back-navigation option where feasible.
+- Consider ASW standard dialogs when required functionality is unavailable in custom dialogs, or when high standardization is required.
+- For long methods, use status-style dialogs to expose progress to operators.
+
+### File Handling
+
+Use defensive file handling to prevent runtime interruptions and data loss.
+
+- Copy input files and process the copy rather than the original.
+- Write outputs first to a local reliable path (for example Hamilton LogFiles path), then copy to network/final destinations.
+- Ensure output directories have confirmed read/write permissions.
+- For file command failures, implement user-facing recovery paths with clear retry/cancel messaging.
+- Integrate explicit runtime handling patterns from [[Understanding User-Defined Error Handling|Essentials/Understanding User-Defined Error Handling]].

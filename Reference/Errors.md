@@ -102,7 +102,7 @@
 | --- | --- | --- |
 | Array reference out of bound | The executor detected at the specified line an invalid index value to refer to an element of an array. | ```csharp<br>method main()<br>{<br>    variable i;<br>    long a[2];<br>    for (i = 0; i <= 2; i++)<br>        a[i] = i;    /* error 0xa1230019: array reference out of bound */<br>}<br>``` |
 | Array size is not an integer | The executor detected at the specified line an error in the size of an array. | ```csharp<br>struct<br>{<br>    long a[1.5]; /* error 0xa2230026: array size not an integer */<br>} s;<br>``` |
-| Automation type not supported | The executor detected at the specified line a reference of an automation function having a parameter whose automation type is not supported (go to [[Automation types\|Reference/Automation Types]] for more information). |  |
+| Automation type not supported | The executor detected at the specified line a reference of an automation function having a parameter whose automation type is not supported (go to [[Automation types\|Essentials/Using Automation#automation-types]] for more information). |  |
 | Bad argument | The executor detected at the specified line an error in the function argument. | ```csharp<br>s.SetCurrentPosition(1.5); /* error 0xa1230034: bad argument */<br>``` |
 | Bad argument parameter | The executor detected at the specified line an error in the specified function argument. | ```csharp<br>ActivateDelay(-5, hslSchedulingStart, methodHandle, "Plate 1", taskHandle, hslFlase);<br>/* error 0xa1230046: bad argument parameter 1 */<br>``` |
 | Bad array identifier type | The executor detected at the specified line an unrecognized storage type for an array identifier. |  |

@@ -114,11 +114,20 @@ An HSL program can have, at most, one workflow (i.e., one function specified wit
 
 ### Workflow definition syntax
 
+HSL has three callable unit types, each with a specific purpose:
+
+| Keyword | Purpose | Can be entry point? |
+|---------|---------|---------------------|
+| `workflow` | Orchestrates multiple methods with scheduling | Yes (automatic) |
+| `method` | Standalone executable unit | Yes (`Main`) |
+| `function` | Reusable code block | No |
+
+**Basic workflow syntax:**
 ```csharp
-function_definition :
-    opt_decl_specifier workflow id '(' opt_formals ')' opt_return_type block
-    opt_decl_specifier method id '(' opt_formals ')' opt_return_type block
-    opt_decl_specifier function id '(' opt_formals ')' opt_return_type block
+workflow MyWorkflow()
+{
+    // Register and activate methods here
+}
 ```
 
 ### Workflow Functions
@@ -321,14 +330,14 @@ A [resource](#resource) represents something that can perform some [activity](#a
 
 ### Resource definition syntax
 
+Declare resources at global scope for scheduling:
+
 ```csharp
-translation_unit :
-    translation_unit resource resourceid '(' expression ', ' expression ',' expression ')' ';'
-locals :
-    locals resource resourceid '(' expression ',' expression ',' expression ')' ';'
+// Syntax: resource name(maxCount, color, "viewName");
+resource ML_STARRes(1, hslBlack, "Microlab STAR");
 ```
 
-Initializers can specify the initial values for resources. Two expressions that evaluate to an integer number and one expression that evaluates to a string are accepted as initializers.
+Resources can also be declared locally within functions, but global scope is required for scheduling across multiple methods.
 
 ### Resource initializers
 
@@ -432,18 +441,24 @@ An HSL block with an associated [processing specification](#processing-specifica
 
 ### Activity definition syntax
 
-```csharp
-statement :
-    activity_statement
-    activity_statement :
-    activity '(' bindings ')' block oncanceltask block
-    activity '(' bindings ')' block
+Activities are HSL blocks with scheduling metadata. They define what work needs to be done and what resources are required:
 
-bindings :
-    binding_list
-    binding_list :
-    binding_list ',' simple_statement
-    simple_statement
+```csharp
+// Basic activity block
+activity (duration, requiredResource, count, dedicatedUnit, color, "name") 
+{
+    // Activity code here
+}
+
+// Activity with cancellation handler
+activity (duration, resArray, countArray, unitArray, color, "name", minDur, maxPlanDur, maxExecDur)
+{
+    // Activity code
+}
+oncanceltask
+{
+    // Cleanup if task is cancelled
+}
 ```
 
 ### Activity Parameters (bindings)
@@ -523,20 +538,11 @@ oncanceltask
 
 ## Action Relevant Data
 
-Actions are similar to activities. The only difference from the schedulers point of view is that they dont require resources. They are useful to represent something that takes some time.
+Actions are similar to activities, but don't require resources. They represent something that takes time without needing exclusive access to equipment.
 
 ```csharp
-action_statement :
-    actionblock '(' bindings ')' block oncancelaction block
-    actionblock '(' bindings ')' block
-
-    bindings :
-    binding_list
-
-binding_list :
-    binding_list ',' simple_statement
-    simple_statement
-```
+// Basic action block
+actionblock (duration, color, \"name\")\n{\n    // Action code here\n}\n\n// Action with cancellation handler\nactionblock (duration, color, \"name\", statisticIndex, \"actionGUID\")\n{\n    // Action code\n}\noncancelaction\n{\n    // Cleanup if action is cancelled\n}\n```
 
 ### Action Parameters (bindings)
 
@@ -616,23 +622,23 @@ An important use of the [activity graph](#activity-graph) - built by the Schedul
 
 An HSL Application program must be able to either include the user at runtime to create an interactive [workflow](#workflow) or operate without a user in an automated environment.
 
-A scheduling statement of the form
+### Schedule Statement
+
+Activate the Scheduler at runtime to schedule a sub-workflow:
 
 ```csharp
-sched_statement :
-    schedule block
+schedule
+{
+    // Sub-workflow code to be scheduled
+    ActivateDelay(delay, hslSchedulingStart, methodId, "000", taskId);
+}
 ```
 
-activates the Scheduler at runtime and schedules the sub-workflow specified in the HSL code [block](#block) in the current context. This is especially useful to activate the Scheduler in an automated environment at runtime at any time to reschedule newly requested workflows. Scheduling and unscheduling (go to [UnscheduleTask](#unscheduletask) for more information) are serialized by the system (i.e., no parallel unscheduling and scheduling).
-
-A scheduling statement of the form
+Or schedule all unscheduled tasks:
 
 ```csharp
-sched_statement :
-    schedule ';'
+schedule;  // Schedules all tasks in state notScheduled or unscheduled
 ```
-
-Activates the Scheduler at runtime and schedules all [tasks](#task) being currently in state notScheduled or unscheduled (i.e., all tasks that previously have been unscheduled). Go to [Task States](#task-states) for more information.
 
 ### Remark
 
@@ -679,23 +685,19 @@ method M()
 }
 ```
 
-A scheduling statement of the form
+### Reschedule Statement
 
 ```csharp
-sched_statement :
-    reschedule ';'
+reschedule;  // Reschedule all unschedulable tasks based on current resource availability
 ```
 
-activates the Scheduler at runtime and reschedules all currently unschedulable tasks (go to [Task States](#task-states) for more information) in the workflow based on the current resource availability. This is especially useful to activate the Scheduler in an automated environment at runtime at any time to reschedule a running workflow after a resource breakdown. This statement is ignored in [scheduling phase I](#scheduling-phases) (planning). Rescheduling and unscheduling (go to [UnscheduleTask](#unscheduletask) for more information) are serialized by the system (i.e., no parallel unscheduling and scheduling).
-
-A scheduling statement of the form
+This activates the Scheduler at runtime and reschedules all currently unschedulable tasks (go to [Task States](#task-states) for more information) in the workflow based on the current resource availability. This is especially useful to activate the Scheduler in an automated environment at runtime at any time to reschedule a running workflow after a resource breakdown. This statement is ignored in [scheduling phase I](#scheduling-phases) (planning). Rescheduling and unscheduling (go to [UnscheduleTask](#unscheduletask) for more information) are serialized by the system (i.e., no parallel unscheduling and scheduling).
 
 ```csharp
-sched_statement :
-    reschedule '(' expression ')' ';'
+reschedule(taskId);  // Reschedule remaining activities of a specific running task
 ```
 
-activates the Scheduler at runtime and reschedules all activities of the specified running task (go to [Task States](#task-states) for more information) that have not yet been started. This is especially useful to activate the Scheduler in an automated environment at runtime at any time to reschedule a running task after an activity completed earlier than planned. This statement is ignored in [scheduling phase I](#scheduling-phases) (planning) and for tasks that are not running (go to [Task States](#task-states) for more information). Rescheduling and unscheduling (go to [UnscheduleTask](#unscheduletask) for more information) are serialized by the system (i.e., no parallel unscheduling and scheduling).
+This activates the Scheduler at runtime and reschedules all activities of the specified running task (go to [Task States](#task-states) for more information) that have not yet been started. This is especially useful to activate the Scheduler in an automated environment at runtime at any time to reschedule a running task after an activity completed earlier than planned. This statement is ignored in [scheduling phase I](#scheduling-phases) (planning) and for tasks that are not running (go to [Task States](#task-states) for more information). Rescheduling and unscheduling (go to [UnscheduleTask](#unscheduletask) for more information) are serialized by the system (i.e., no parallel unscheduling and scheduling).
 
 ### Scheduling Control Example 2
 
@@ -750,8 +752,7 @@ method M()
 Control directives are used to control the scheduler.
 
 ```csharp
-control_line :
-    schedulerprompt '=' number ';'
+schedulerprompt = 0;  // 0, 1, or 2
 ```
 
 | Directive | Description |
@@ -768,13 +769,20 @@ In non-scheduled methods (i.e., methods not involved in a workflow), executoronl
 
 ### Flow control syntax
 
-```csharp
-statement :
-    sched_statement
+Use `executoronly` and `scheduleronly` blocks to separate code for the Scheduler vs the Executor:
 
-sched_statement :
-    executoronly block
-    scheduleronly block
+```csharp
+scheduleonly
+{
+    // Only processed during scheduling phase (planning)
+    // NOT executed at runtime
+}
+
+executoronly
+{
+    // Only processed during execution phase
+    // Skipped during scheduling
+}
 ```
 
 ---
@@ -968,3 +976,15 @@ A scheduling error is an error, that occurs, when an HSL program is scheduled. S
 | Task cancelled | The specified task has been cancelled by the scheduler / executor. | ```csharp method M() {     //...      activity (10, requiredResources, requiredCounts, dedicatedUnits, hslRed, "Activity 1")     {         //...         CancelTask(GetCurrentTaskId()); // error 0xa2230040 : task 'Task 1' has been cancelled     } } ``` |
 | Task graph contains cycle | The scheduler detected a directed cycle in the task graph. ![](../image/TaskGraphContainsCycle.bmp) | ```csharp workflow W() {     variable methodHandle(0);     variable taskHandle1(0);     variable taskHandle2(0);     variable taskHandle3(0);      //...     ActivateDelay(0, hslSchedulingStart, methodHandle, "Task 1", taskHandle1);     ActivateDelay(10, taskHandle1, methodHandle, "Task 2", taskHandle2);     ActivateDelay(10, taskHandle2, methodHandle, "Task 3", taskHandle3);     ActivateDelay(10, taskHandle3, taskHandle1, "Task 1", taskHandle1); } ``` |
 | Unable to register method | The scheduler / executor failed at the specified line to register the given method. |  |
+
+---
+
+## Timer Best Practices
+
+When developing methods that include timer-driven waits, use development-safe settings to reduce operator error and test time.
+
+- Avoid enabling stoppable timer options during development unless explicitly required for a test case.
+- In development or simulation, use very short timer values (for example 1 second) to validate logic quickly.
+- Assign timer durations conditionally using variables so development/simulation and production timing can share the same method structure.
+- Validate both timer set and timer wait behavior under simulation before full runtime testing.
+- If simulation scaling is used, coordinate with [[GetTimeScaleFactor() / SetTimeScaleFactor()|Reference/Built-In Library Functions#gettimescalefactor]] and simulation mode checks.

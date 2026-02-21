@@ -13,7 +13,7 @@ HSL supports two kinds of functions: those that are built into the language, and
 
 The HSL language includes several built-in functions. Some of them enable the handling of expressions and special characters, and convert strings to numeric values. For example, IStr() and FStr() are used to convert numbers to strings.
 
-Consult the [library functions](https://example.com) and [element functions](https://example.com) for more information about these and other built-in functions.
+Consult the [[library functions|Reference/Built-In Library Functions]] and [[element functions|Reference/Built-In Element Functions]] for more information about these and other built-in functions.
 
 ## Creating Own Functions
 
@@ -99,44 +99,29 @@ The `private` declarator controls the export of named objects and functions from
 
 The `const` keyword can be used to specify that an object or variable can't be modified.
 
-Use the `global` keyword if a named object should be shared with the entire system, particularly to share a named object among processes in a method or among [[Tasks|Scheduler/Definition And Acronyms#Task]] in a [[Workflow|Scheduler/Definition And Acronyms#Workflow]]. The `global` keyword declares a named object outside of any namespace. If a named global object is declared repeatedly, for example a device as the Microlab Star, all declarations are used as aliases for one and the same instance of the object.
+Use the `global` keyword if a named object should be shared with the entire system, particularly to share a named object among processes in a method or among [[Tasks|Essentials/Scheduler#definition-and-acronyms]] in a [[Workflow|Essentials/Scheduler#definition-and-acronyms]]. The `global` keyword declares a named object outside of any namespace. If a named global object is declared repeatedly, for example a device as the Microlab Star, all declarations are used as aliases for one and the same instance of the object.
 
+### Function Definition Summary
+
+**Basic syntax:**
 ```csharp
-function_definition :
-    opt_decl_specifier function id '(' opt_formals ')' opt_return_type
-    block
-    opt_decl_specifier function protoid '(' opt_formals ')' opt_return_type
-    block
-    opt_decl_specifier method id '(' opt_formals ')' opt_return_type
-    block
-
-opt_decl_specifier :
-    opt_decl_specifier decl_specifier
-
-decl_specifier :
-    synchronized
-    private
-    static
-    global
-    const
-
-opt_return_type :
-    type
-    type '[' ']'
-    void
-
-type :
-    variable
-    sequence
-    string
-    device
-    resource
-    dialog
-    object
-    timer
-    event
-    file
+[modifiers] function FunctionName(parameters) ReturnType
+{
+    // body
+}
 ```
+
+**Available modifiers:**
+
+| Modifier | Effect |
+|----------|--------|
+| `synchronized` | Thread-safe execution (only one caller at a time) |
+| `private` | Hidden from external files unless in the main source file |
+| `static` | Hidden from external files (file-local) |
+| `global` | Shared across processes/tasks in workflows |
+| `const` | Object cannot be modified after initialization |
+
+**Return types:** `variable`, `sequence`, `string`, `device`, `resource`, `dialog`, `object`, `timer`, `event`, `file`, or `void` (no return). Use `type[]` (e.g., `variable[]`) to return arrays.
 
 ### Formal Parameters
 
@@ -222,18 +207,18 @@ method Main()
 }
 ```
 
-#### Grammar Reference
+#### Parameter Syntax Summary
+
+Parameters are declared as `type name` or `type& name` for by-reference:
 
 ```csharp
-opt_formals :
-    formal_list
-
-formal_list :
-    formal_list ',' opt_formal_type '&' typeid
-    formal_list ',' opt_formal_type typeid
-    opt_formal_type '&' typeid
-    opt_formal_type typeid
-
-opt_formal_type :
-    type
+function Example(
+    variable count,         // by value
+    string& message,        // by reference (note the &)
+    sequence targetSeq)     // by value
+{
+    // ...
+}
 ```
+
+Use `&` after the type to pass by reference, allowing the function to modify the original value.

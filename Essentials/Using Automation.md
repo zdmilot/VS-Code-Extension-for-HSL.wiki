@@ -9,7 +9,7 @@ To use Automation in HSL:
 
 1. refer to the components object library.
 2. Create an instance of a class that defines an object in the components
-   object library by using its [`CreateObject()`](https://example.com) function
+   object library by using its [[CreateObject()|Reference/Built-In Element Functions#createobject]] function
    and assign it to an object variable.
 
    Example:
@@ -38,7 +38,7 @@ To use Automation in HSL:
    mail.Send();
    ```
 4. Release the memory that was allocated to the object variable by
-   using its [`ReleaseObject()`](https://example.com) function.  
+   using its [[ReleaseObject()|Reference/Built-In Element Functions#releaseobject]] function.  
    (only needed in special situations, see notes below)
 
    Example:
@@ -53,7 +53,7 @@ Notes:
 
 * HSL supports the automation types listed in [Automation Types](#automation-types) below.
 * To intercept the events launched by an Automation component in HSL (see [Working with Events](#working-with-events) below).
-* The created objects are automatically released in HSL when the last object reference runs out of scope. Explicit release is only needed in special situations (see [`ReleaseObject()`](https://example.com) function).
+* The created objects are automatically released in HSL when the last object reference runs out of scope. Explicit release is only needed in special situations (see [[ReleaseObject()|Reference/Built-In Element Functions#releaseobject]] function).
 
 ---
 
@@ -65,7 +65,7 @@ To intercept the events launched by an Automation component in HSL, perform thes
 
 1.) Consult the components object library.
 
-2.) Create an instance of a class that defines an object in the components object library by using its [`CreateObject()`](https://example.com) function and assign it to an object variable. Set the value of the parameter `withEvents` to `hslTrue`.
+2.) Create an instance of a class that defines an object in the components object library by using its [[CreateObject()|Reference/Built-In Element Functions#createobject]] function and assign it to an object variable. Set the value of the parameter `withEvents` to `hslTrue`.
 
 ```csharp
 // declare objects
@@ -151,3 +151,25 @@ HSL supports the following subset of the automation types for COM interop:
 | `object[]` | VT_ARRAY \| VT_DISPATCH | SAFEARRAY* of VT_DISPATCH |
 | `variable[]`, `object[]` | VT_ARRAY \| VT_VARIANT | SAFEARRAY* of VT_VARIANT |
 | `variable[]`, `object[]` | VT_ARRAY \| VT_BYREF | SAFEARRAY**, pointer to array |
+
+---
+
+## GUIs and Visual Libraries
+
+VENUS editors can be hard for routine users to navigate directly. For production-facing workflows, consider a GUI layer to simplify operation and standardize launch behavior.
+
+### GUI Options
+
+- **Hamilton Dashboard**: Desktop GUI for organizing/launching methods, managing logs, and tracking runtime and maintenance.
+- **Application Launcher**: Shortcut-style launcher for STAR/NIMBUS/VANTAGE methods with configurable icons and command-line options.
+- **Method Manager**: Touch-friendly method selection/organization with icon and color mapping.
+
+### Selection Guidance
+
+- For formal products, use formally released and version-controlled GUI software.
+- Prefer solutions that minimize operator navigation complexity.
+- Ensure installers and deployment prerequisites are documented with the method package.
+
+### Visual Libraries
+
+When workflows use NTRs, plate stacking, or specialized plate/tip mapping, visual libraries can improve both runtime visibility and advanced sequence/labware control.
