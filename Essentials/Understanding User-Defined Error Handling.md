@@ -1,4 +1,4 @@
-# Understanding Error Handling
+# Understanding User-Defined Error Handling
 
 The error handling mechanism is based on the `onerror goto` statement and a global object `err` of type `error`. The `onerror goto` statement enables or disables a user-defined error handler. If an error handler is enabled, the program execution is continued with the error handler if an error occurs. However, if no error handler is enabled, then the program execution is aborted if an error occurs. There are three types of the `onerror goto` statement: `onerror goto` `id`, `onerror goto` `0` and `onerror resume next`.
 

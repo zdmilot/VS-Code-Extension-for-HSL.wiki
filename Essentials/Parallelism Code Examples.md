@@ -11,7 +11,7 @@
 ### Example
 
 Using functions as entry points to new threads:
-
+```csharp
 device swap("SystemDeckLayout.lay", "ML\_SWAP", hslTrue);
 
 device star("SystemDeckLayout.lay", "ML\_STAR", hslTrue);
@@ -91,3 +91,4 @@ resume next;
 }
 
 }
+```

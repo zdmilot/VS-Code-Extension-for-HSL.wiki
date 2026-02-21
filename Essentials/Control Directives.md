@@ -54,3 +54,69 @@ block\_marker :
 | --- | --- |
 | ``` '/* {{' number cstring cstring '*/' ``` | The `/* {{` directive, with the `/* }}` directive, groups the lines immediately following the `/* {{` directive up to the following `/* }}` directive within the same source file. Each `/* {{` directive within the same source file must be followed by a closing `/* }}` directive. `/* {{` directives can't be nested within the same source file. |
 | ``` '/* }}' cstring '*/' ``` | The `/* }}` directive closes a `/* {{` directive. |
+
+---
+
+## Conditional Compilation
+
+Use conditional directives to include or exclude blocks of code from a source file based on the definition of a single identifier. Conditional compilation is useful for:
+
+- Selectively including or excluding a source file
+- Placing a unique include guard around the contents of an included file
+- Creating debug-only code sections
+
+### Include Guards
+
+Include guards prevent a file from being processed multiple times. There are two approaches:
+
+#### Method 1: Manual Include Guard with `#ifndef`
+
+**MyMethod.hsl:**
+```csharp
+#ifndef __utils_hsl__      // Check if not already defined
+#include "utils.hsl"       // Include the file
+#endif                     // End conditional
+```
+
+```csharp
+method MyMethod()
+{
+    //...
+}
+```
+
+**Utils.hsl:**
+```csharp
+#ifndef __utils_hsl__      // Include guard - start
+#define __utils_hsl__ 1    // Define the guard symbol
+
+function f()
+{
+    //...
+}
+
+#endif                     // Include guard - end
+```
+
+#### Method 2: Using `#pragma once`
+
+A simpler alternative is to use `#pragma once` at the top of the file:
+
+**Utils.hsl:**
+```csharp
+#pragma once               // File will only be included once per namespace
+
+function f()
+{
+    //...
+}
+```
+
+### Comparison: `#pragma once` vs Include Guards
+
+| Feature | `#pragma once` | `#ifndef` Guard |
+|---------|----------------|-----------------|
+| Simplicity | Single line | Requires matching `#endif` |
+| Scope | Per namespace | Global symbol |
+| Sharing between tasks | Use `#pragma global` | Requires careful naming |
+| Compatibility | HSL-specific | C-style, portable |

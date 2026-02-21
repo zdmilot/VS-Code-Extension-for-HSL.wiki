@@ -30,6 +30,6 @@ function outlook_ItemSend(object item, variable cancel)
 
 ### Remarks
 
-HSL supports the automation types listed in [Automation Types](https://example.com).
+HSL supports the automation types listed in [[Automation Types|Essentials/Using Automation#automation-types]].
 
 HSL does not support events having in/out or out parameters (event will be ignored).

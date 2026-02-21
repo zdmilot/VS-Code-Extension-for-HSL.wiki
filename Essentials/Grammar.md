@@ -1,44 +1,12 @@
 # Grammar
 
-### Keywords
+This page contains the formal BNF (Backus-Naur Form) grammar for HSL. For practical syntax guidance with examples, see [[Syntax|Essentials/Syntax]]. For reserved keywords, see [[Data Types - Reserved Keywords|Essentials/Data Types#reserved-keywords]].
 
-| General keywords |
+---
 
-| [`abort`](Statements.htm#Abort statement) | ``` goto ``` | ``` resume ``` |
-| --- | --- | --- |
-| [`break`](Statements.htm#Break statement) | ``` if ``` | ``` sequence ``` |
-| ``` char ``` | ``` ifdef ``` | ``` short ``` |
-| ``` const ``` | ``` ifndef ``` | ``` static ``` |
-| ``` device ``` | ``` include ``` | ``` struct ``` |
-| ``` debug ``` | ``` lock ``` | ``` string ``` |
-| ``` define ``` | ``` long ``` | ``` synchronized ``` |
-| ``` dialog ``` | ``` loop ``` | ``` timer ``` |
-| ``` echo ``` | ``` method ``` | ``` unlock ``` |
-| ``` else ``` | ``` namespace ``` | ``` variable ``` |
-| ``` endif ``` | ``` next ``` | ``` void ``` |
-| ``` error ``` | ``` object ``` | ``` while ``` |
-| ``` event ``` | ``` once ``` | ``` __filename__ ``` |
-| ``` file ``` | ``` onerror ``` |  |
-| ``` float ``` | ``` pause ``` |  |
-| ``` for ``` | ``` pragma ``` |  |
-| ``` function ``` | ``` private ``` |  |
-| ``` global ``` | ``` return ``` |  |
+## Productions
 
-| Scheduling keywords |
-| --- |
-| ``` activity ``` |
-| ``` executoronly ``` |
-| ``` actionblock ``` |
-| ``` oncancelaction ``` |
-| ``` oncanceltask ``` |
-| ``` resource ``` |
-| ``` reschedule ``` |
-| ``` schedule ``` |
-| ``` scheduleronly ``` |
-| ``` schedulerprompt ``` |
-| ``` workflow ``` |
-
-### Productions
+### Translation Unit
 
 ```csharp
 translation_unit :

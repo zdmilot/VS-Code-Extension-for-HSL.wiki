@@ -51,10 +51,70 @@ To use Automation in HSL:
 
 Notes:
 
-* HSL supports the automation types listed in [Automation Types](https://example.com).
+* HSL supports the automation types listed in [Automation Types](#automation-types) below.
 * To intercept the events launched by an Automation
   component in HSL (go to [[Working with
   Events|Essentials/Working with Events]] for more information).
 * The created objects are automatically released
   in HSL when the last object reference runs out of scope. Explicit release
   is only needed in special situations (see [`ReleaseObject()`](https://example.com) function).
+
+---
+
+## Automation Types
+
+HSL supports the following subset of the automation types for COM interop:
+
+### Basic Types
+
+| HSL Data Type | Automation Type | Description |
+|---------------|-----------------|-------------|
+| `variable` | VT_UI1 | Unsigned char (Byte) |
+| `variable` | VT_I2 | Signed 8-bit integer |
+| `variable` | VT_I4 | Signed 32-bit integer |
+| `variable` | VT_R4 | 4-byte floating point |
+| `variable` | VT_R8 | 8-byte floating point |
+| `variable` | VT_INT | Signed machine integer |
+| `variable` | VT_DATE | Date and time (double-precision; midnight Jan 1, 1900 = 2.0) |
+| `variable` | VT_BOOL | Boolean (True=-1, False=0) |
+| `variable`, `string` | VT_BSTR | Binary string |
+| `variable` | VT_DECIMAL | 16-byte fixed point (converts to VT_R8) |
+| `object` | VT_DISPATCH | IDispatch*, pointer to an object |
+| `object` | VT_UNKNOWN | IUnknown*, pointer to IUnknown interface |
+| `variable` | VT_USERDEFINED | User-defined type (enums only) |
+
+### By-Reference Types (VT_BYREF)
+
+| HSL Data Type | Automation Type | Description |
+|---------------|-----------------|-------------|
+| `variable` | VT_BYREF \| VT_UI1 | Pointer to unsigned char |
+| `variable` | VT_BYREF \| VT_I2 | Pointer to signed 8-bit integer |
+| `variable` | VT_BYREF \| VT_I4 | Pointer to signed 32-bit integer |
+| `variable` | VT_BYREF \| VT_R4 | Pointer to 4-byte float |
+| `variable` | VT_BYREF \| VT_R8 | Pointer to 8-byte float |
+| `variable` | VT_BYREF \| VT_INT | Pointer to signed machine integer |
+| `variable` | VT_BYREF \| VT_DATE | Pointer to date/time value |
+| `variable` | VT_BYREF \| VT_BOOL | Pointer to boolean |
+| `variable`, `string` | VT_BYREF \| VT_BSTR | Pointer to binary string |
+| `variable` | VT_BYREF \| VT_DECIMAL | Pointer to 16-byte fixed point |
+| `object` | VT_BYREF \| VT_DISPATCH | IDispatch**, pointer to object pointer |
+| `object` | VT_BYREF \| VT_UNKNOWN | IUnknown**, pointer to IUnknown pointer |
+| `variable` | VT_BYREF \| VT_VARIANT | VARIANT*, pointer to another VARIANT |
+
+### Array Types (VT_ARRAY)
+
+| HSL Data Type | Automation Type | Description |
+|---------------|-----------------|-------------|
+| `variable[]` | VT_ARRAY \| VT_UI1 | SAFEARRAY* of VT_UI1 |
+| `variable[]` | VT_ARRAY \| VT_I2 | SAFEARRAY* of VT_I2 |
+| `variable[]` | VT_ARRAY \| VT_I4 | SAFEARRAY* of VT_I4 |
+| `variable[]` | VT_ARRAY \| VT_R4 | SAFEARRAY* of VT_R4 |
+| `variable[]` | VT_ARRAY \| VT_R8 | SAFEARRAY* of VT_R8 |
+| `variable[]` | VT_ARRAY \| VT_INT | SAFEARRAY* of VT_INT |
+| `variable[]` | VT_ARRAY \| VT_DATE | SAFEARRAY* of VT_DATE |
+| `variable[]` | VT_ARRAY \| VT_BOOL | SAFEARRAY* of VT_BOOL |
+| `variable[]`, `string[]` | VT_ARRAY \| VT_BSTR | SAFEARRAY* of VT_BSTR |
+| `variable[]` | VT_ARRAY \| VT_DECIMAL | SAFEARRAY* of VT_DECIMAL |
+| `object[]` | VT_ARRAY \| VT_DISPATCH | SAFEARRAY* of VT_DISPATCH |
+| `variable[]`, `object[]` | VT_ARRAY \| VT_VARIANT | SAFEARRAY* of VT_VARIANT |
+| `variable[]`, `object[]` | VT_ARRAY \| VT_BYREF | SAFEARRAY**, pointer to array |

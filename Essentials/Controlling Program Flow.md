@@ -1,6 +1,6 @@
 # Controlling Program Flow
 
-Why Control the Flow of Execution?
+### Why Control the Flow of Execution?
 
 Often, a program is required to do different things under different conditions. There are several types of conditions that can be tested. All conditional tests in HSL are Boolean, so the result of any test is either true or false. Boolean or numeric type values can be freely tested.
 
@@ -30,7 +30,7 @@ if ((first() == 0) || (second() == 0))
 
 There are several ways to execute a statement or block of statements repeatedly. In general, repetitive execution is called looping. It is typically controlled by a test of some variable whose value is changed each time the loop is executed. HSL supports many types of loops: [for](https://example.com) loops, [while](https://example.com) loops, and the [loop](https://example.com) statement.
 
-Using for Loops
+#### Using for Loops
 
 The for loop specifies a counter variable, a test condition, and an action that updates the counter. Just before each time the loop is executed (this is called one pass or one iteration of the loop), the condition is tested. After the loop is executed, the counter variable is updated before the next iteration begins.
 
@@ -59,7 +59,7 @@ TipEject();
 Ml_Star.StandardTips++;
 ```
 
-### Using while Loops
+#### Using while Loops
 
 The while loop is very similar to a for loop. The difference is that a while loop does not have a built-in counter variable or an update expression. If there are already a changing condition that is reflected in the value assigned to a variable, and if this condition is used to control repetitive execution of a statement or block of statements, use a while loop.
 
@@ -82,7 +82,7 @@ TipEject();
 Ml_Star.StandardTips++;
 ```
 
-### Using break Statements
+#### Using break Statements
 
 HSL provides a statement, [break](https://example.com), which can be used to stop the execution of a loop if some condition (presumably special) is met.
 

@@ -42,9 +42,23 @@ method myMethod()        // "main" program
 
 ### Method
 
-The method marks the beginning and end of program execution. Every HSL program must have exactly one method. The method can call other functions. The method does not take any arguments and does not return a value.
+The method marks the beginning and end of program execution. Every HSL program must have exactly one method (a function characterized with the keyword `method`). The method:
 
-The following example shows the [definition of a method](https://example.com).
+- Can call other functions
+- Does not take any arguments
+- Does not return a value
+- Cannot be called from within the program
+- A `return` statement in the method terminates the program
+
+```csharp
+method myMethod()    // program start
+{
+    //...
+    return;          // program end
+}
+```
+
+The following example shows a complete method definition:
 
 ```csharp
 device Ml_Star("SystemDeckLayout.lay", "ML_STAR", hslTrue);  // Global variable declarations

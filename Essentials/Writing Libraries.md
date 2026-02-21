@@ -184,20 +184,20 @@ with a three-letter laguage string:
 The topic file (MyLibraryEnu.rtf in the example), written in a word processor or text editor that can handle rich text format, should resemble the template below. Each function exported from the HSL source file should have a topic ID (# footnote) and an index (K footnote) in the topic file. The topic ID and the index must be the (unqualified) name of the function exported from the HSL source file.
 
 Topic file template:
-
+```
 # $ K
-
+```
 ![](../image/HSLArrLib.bmp)
-
+```
 MyLibrary
-
+```
 MyLibrary, in the namespace MyNamespace, provides the following functions:
 
 [[MyFunction|Libraries/How to Write an HSL Library#MyFunction]]
 
 | Function | Description |
 | MyFunction(   device& ML\_STAR,   sequence& aSequence,   variable& aVariable) | MyFunction does ...      Parameter:  ML\_STAR  The pipetting device (a Microlab STAR).    aSequence  A sequence.    aSequence  A variable (integer, string, or float).    Return:  MyFunction returns ... |
-
+```
 # MyLibrary
 
 $ MyLibrary
@@ -207,13 +207,13 @@ K MyLibrary
 # MyFunction
 
 K MyFunction
-
+```
 ### Project File
 
 The project file (MyLibraryEnu.hpj in the example), written in the Microsoft Help Workshop or a text editor, should resemble the template below.
 
 Project file template:
-
+```
 [OPTIONS]
 
 LCID=0x409 0x0 0x0 ; English (United States)
@@ -239,13 +239,13 @@ Main="",,28676,,,f2
 [CONFIG]
 
 BrowseButtons()
-
+```
 ### Contents File
 
 The contents file (MyLibraryEnu.cnt in the example), written in the Microsoft Help Workshop or a text editor, should resemble the template below.
 
 Contents file template:
-
+```
 :Base MyLibraryEnu.hlp
 
 1 My Library
@@ -253,7 +253,7 @@ Contents file template:
 2 Functions
 
 3 MyFunction= MyFunction
-
+```
 Compiling the Help File
 
 To get the help file MyLibraryEnu.hlp, the project file must be compiled in the Microsoft Help Workshop (refer to the Appendix).
@@ -282,6 +282,6 @@ To use the library in the Method Editor, the following release files should be l
 
  - MyLibrary.MyFunction.bmp
 
-Appendix
+### Appendix
 
 To create library help files, go to the  [Microsoft Technical Support web site](http://support.microsoft.com/download/support/mslfiles/hcwsetup.exe) and download and install Microsoft Help Workshop.

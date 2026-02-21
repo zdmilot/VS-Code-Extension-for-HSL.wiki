@@ -1,71 +1,1040 @@
 # Data Types
 
-What Are the HSL Data Types?
+HSL provides elementary data types for declaring variables and working with data. This page covers all built-in types, their usage, and how they differ from automation types used in COM interop.
 
-The main types are variables (`variable`), sequences (`sequence`), strings (`string`), devices (`device`), dialogs (`dialog`), automation objects (`object`), timers (`timer`), events (`event`), files (`file`), and errors (`error`).
+---
 
-### String Data Type
+## Scope
 
-Strings are delineated by double quotation marks. A string is an object, with special [element functions](https://example.com). The following are examples of strings:
+Understanding scope is fundamental to HSL programming. Scope determines where a variable can be accessed and how long it exists.
 
-valid:
+### Types of Scope
+
+| Scope | Description | Example |
+|-------|-------------|---------|
+| **Local** | Defined within a block; accessible only within that block and enclosed blocks | Variables inside `{ }` |
+| **Global** | Defined outside all blocks; accessible anywhere in the file after declaration | Variables at file level |
+| **Structure** | Member of a structure; accessible only via `.` operator on structure instance | `struct.member` |
+
+### Local Scope
+
+Variables declared inside a block are local to that block:
 
 ```csharp
-"This is a \n multi-line text "
-"\"This is a text in double quotes""
-"42"
+{
+    variable v;
+    v = 5;      // v is only accessible here
+}
+// v is not accessible here
 ```
 
-invalid:
+### Global Scope
 
+Variables declared outside all functions are global:
+
+```csharp
+variable v;      // global
+
+method myMethod()
+{
+    v = 5;       // accessible in any function
+}
+```
+
+A local variable can have the same name as a global variable, but they are entirely distinct. Changing one has no effect on the other. Inside the function, only the local version is used.
+
+### Structure Scope
+
+Structure member names are local to their structure:
+
+```csharp
+struct s
+{
+    long i;
+};
+s.i = 5;        // accessed via . operator
+```
+
+### Namespaces
+
+HSL provides a single global namespace, which can cause name clashes. Namespaces solve this by attaching an identifier to names declared inside them.
+
+**Problem - Global name clash:**
+```csharp
+/* one.hsl */
+variable path;
+
+/* two.hsl */
+variable path;     // ERROR: clashes with one.hsl
+```
+
+**Solution - Using namespaces:**
+```csharp
+/* one.hsl */
+namespace One
+{
+    variable path;    // becomes One::path
+}
+
+/* two.hsl */
+namespace Two
+{
+    variable path;    // becomes Two::path
+}
+```
+
+Now both files can be used together because `One::path` and `Two::path` are distinct.
+
+> **Note:** Declarations at file scope, outside all namespaces, are members of the global namespace.
+
+#### Nested Namespaces
+
+Namespaces can be nested within other namespaces. Every namespace must appear at file scope or within another namespace:
+
+```csharp
+namespace Outer
+{
+    variable j(6);
+    
+    namespace Inner
+    {
+        variable f(9.993);
+    }
+}
+
+method main()
+{
+    namespace local { }  // ERROR: not at global scope
+}
+```
+
+#### Extending Namespaces
+
+A namespace can be split across multiple parts of a translation unit:
+
+```csharp
+namespace A
+{
+    variable i;
+    variable j;
+}
+
+namespace B
+{
+    // other declarations
+}
+
+namespace A
+{
+    // extension - adds to namespace A
+    function f1();
+    function f2(variable i);
+}
+```
+
+#### Defining Members Outside Namespace
+
+Members can be defined outside their namespace using explicit qualification, but must be declared first:
+
+```csharp
+namespace Q
+{
+    namespace V
+    {
+        function f();
+    }
+
+    function V::f() { }    // OK - f() was declared
+    function V::g() { }    // ERROR - g() not yet declared
+
+    namespace V
+    {
+        function g();
+    }
+}
+```
+
+---
+
+## Naming Rules
+
+Names consist of letters and digits. The first character must be a letter. The underscore (`_`) is considered a letter. HSL is **case-sensitive** (`Counter` ≠ `counter`).
+
+| Rule | Description |
+|------|-------------|
+| First character | Must be a letter (A-Z, a-z) or underscore (`_`) |
+| Subsequent characters | Letters, digits, or underscores |
+| Maximum length | 255 characters (including namespace qualifiers) |
+| Reserved names | Cannot use keywords or predefined constants |
+
+**Valid names:**
+```csharp
+var_1
+tempVar
+_count
+Part9
+Number_Of_Items
+```
+
+**Invalid names:**
+```csharp
+variable      // ERROR: reserved keyword
+1var          // ERROR: starts with a digit
+96_nunc_flat  // ERROR: starts with a digit
+S&W           // ERROR: & is not a valid character
+```
+
+### Undefined Variables
+
+A declared variable without an assigned value is undefined:
+
+```csharp
+variable index;
+index = index + 1;  // ERROR: index is undefined
+```
+
+---
+
+## Data Types vs Automation Types
+
+HSL has two distinct type systems that serve different purposes:
+
+| Concept | Purpose | Description |
+|---------|---------|-------------|
+| **Data Types** | HSL's native type system | Built-in types like `variable`, `sequence`, `device`, `timer`, etc. used for declaring variables and objects in HSL code |
+| **Automation Types** | COM/OLE interoperability | VT_* types (VT_BSTR, VT_DISPATCH, etc.) that define how HSL maps to external COM objects. See [[Automation Types|Essentials/Using Automation#automation-types]] for the full mapping table |
+
+---
+
+## Elementary Data Types
+
+The following elementary data types are available: `variable`, `sequence`, `string`, `device`, `dialog`, `object`, `timer`, `event`, `file`, `error`, `char`, `short`, `long`, and `float`.
+
+The elementary data types are divided in two groups:
+
+| Group | Types | Usage |
+|-------|-------|-------|
+| **type** | `variable`, `sequence`, `string`, `device`, `dialog`, `object`, `timer`, `event`, `file` | Can only be defined directly, not in vectors and structures |
+| **storage** | `char`, `short`, `long`, `float` | Can only be defined in user-defined vectors and structures, not directly |
+
+```csharp
+type :
+    variable
+    sequence
+    string
+    device
+    dialog
+    object
+    timer
+    event
+    file
+
+storage :
+    char
+    short
+    long
+    float
+```
+
+---
+
+## Type Descriptions
+
+| Type | Description |
+|------|-------------|
+| `variable` | A loosely-typed variable that can hold integers, floats, strings, or booleans. The type is determined by the value assigned. |
+| `sequence` | A collection of labware positions used for pipetting operations. Has special [[element functions|Reference/Element Functions]] for iteration. |
+| `string` | A sequence of characters enclosed in double quotes. Supports [[element functions|Reference/Element Functions]]. |
+| `device` | Represents an instrument (e.g., ML_STAR) and its deck layout. Provides access to sequences and instrument commands. |
+| `dialog` | Used for creating input/output dialog boxes to interact with users. |
+| `object` | An automation object (COM object) for interacting with external applications and libraries. |
+| `timer` | Used to create time delays and schedule events. |
+| `event` | Used for thread synchronization between parallel tasks. |
+| `file` | Used for reading/writing files (text, CSV, Excel, databases) and serial communications. |
+| `error` | Represents runtime error information. |
+
+---
+
+## Objects
+
+In HSL, objects are collections of [[data elements|Reference/Data Element Functions#data-elements]] and [[element functions|Reference/Element Functions]]. An element function is a function that is a member of an object (e.g., `device.GetSequence("SomeSequence")`), and a data element is a value that is a member of an object (e.g., `device.SomeSequence`).
+
+---
+
+## Declaring Variables
+
+Variables must be declared before using them. Use the type keywords (`variable`, `sequence`, `string`, `device`, `dialog`, `object`, `timer`, `event`, or `file`) to declare.
+
+```csharp
+variable count, less, factor;
+string barcode;
+barcode = "12345";  // string type
+count = 5;          // numeric type
+less = count < 10;  // Boolean type
+factor = 2.71;      // numeric type
+```
+
+### Declaration Examples
+
+Elementary types:
+
+```csharp
+variable v1, v2, v3[];
+sequence q1, q2[];
+string s1, s2[];
+device d1("SystemDeckLayout.lay", "ML_STAR", hslTrue), d2("SystemDeckLayout.lay", "ML_STAR_2", hslTrue);
+dialog g1, g2[];
+object o1, o2[];
+timer t1, t2[];
+event e1, e2[];
+file f1, f2[];
+```
+
+### Initializers
+
+Initializers specify the initial value for objects using function-style syntax:
+
+| Type | Initializer Description |
+|------|------------------------|
+| `variable` | One expression resulting in integer, float, or string value |
+| `sequence` | No initializer accepted |
+| `string` | One expression resulting in a string value |
+| `device` | See [Device Initialization](#device-initialization) below |
+| `dialog` | One string expression for the dialog title |
+| `object` | No initializer accepted |
+| `timer` | Two optional strings: timer name and view name |
+| `event` | One string expression for the event name (named event) |
+| `file` | One string expression for the connection string to data source |
+| `type id[]` | One integer expression for the initial array size |
+
+#### Device Initialization
+
+The `device` type has three initialization forms:
+
+**1. No initializer** - Uses deck template from registry:
+```csharp
+device ML_STAR;
+```
+
+**2. One initializer** - Deck layout file or registry key:
+```csharp
+device ML_STAR("OldStyleLayout.lay");           // Old style (obsolete)
+device decklessInstrument("A_DECKLESS_INSTR");  // Registry key
+```
+
+**3. Three initializers** (recommended) - System deck layout:
+```csharp
+device ML_STAR("SystemLayout.lay", "ML_STAR", hslTrue);
+device ML_STAR_Ref("", "", hslTrue);  // Reference, assign later
+ML_STAR_Ref = ML_STAR;                // Now references ML_STAR
+```
+
+> **Note:** Always use the three-initializer form in new methods!
+
+The deck layout file is searched in:
+1. Directory of the file containing the declaration
+2. Directory under registry key `Methods`
+3. Directory under registry key `Library`
+4. Directories in the PATH environment variable
+
+### Declaration Modifiers
+
+| Modifier | Description |
+|----------|-------------|
+| `static` | Name not exported by Analyzer (file-local) |
+| `private` | Name not exported unless in the source file supplied to Analyzer |
+| `const` | Object cannot be modified after initialization |
+| `global` | Object shared system-wide (across processes/tasks in workflows) |
+
+```csharp
+static variable internalCounter;
+const variable MAX_WELLS(96);
+global device ML_STAR("SystemLayout.lay", "ML_STAR", hslTrue);
+```
+
+> **Note:** When a global object (like a device) is declared repeatedly, all declarations become aliases for the same instance.
+
+### Structures
+
+A structure defines an object with named components of different types:
+
+```csharp
+struct point
+{
+    long x;
+    long y;
+};
+```
+
+Structure members use storage types (`char`, `short`, `long`, `float`) and can include fixed-size arrays:
+
+```csharp
+struct sample
+{
+    long id;
+    float concentration;
+    char name[32];
+};
+```
+
+### Vectors (Fixed-Size Arrays)
+
+A vector is an object with a fixed number of items of the same storage type:
+
+```csharp
+long arr[10];
+float values[100];
+```
+
+---
+
+## Arrays
+
+HSL supports two types of arrays: **fixed-size arrays** (vectors) and **dynamic arrays**.
+
+### Fixed-Size Arrays
+
+Fixed-size arrays have a predetermined number of elements and use storage types:
+
+| Storage Type | Description |
+|--------------|-------------|
+| `char` | Array of single characters |
+| `short` | Array of 16-bit integers |
+| `long` | Array of 32-bit integers |
+| `float` | Array of floating-point numbers |
+
+```csharp
+long arr[10];        // Fixed array of 10 longs
+char buffer[256];    // Fixed array of 256 chars
+```
+
+### Dynamic Arrays
+
+Dynamic arrays can grow or shrink at runtime and use the main data types:
+
+| Type | Dynamic Array Support |
+|------|----------------------|
+| `variable` | Yes |
+| `sequence` | Yes |
+| `string` | Yes |
+| `dialog` | Yes |
+| `object` | Yes |
+| `timer` | Yes |
+| `event` | Yes |
+| `file` | Yes |
+| `device` | **No** — cannot create device arrays |
+
+**Declaring a dynamic array:**
+```csharp
+string barcodes[];       // Empty dynamic array of strings
+variable values[];       // Empty dynamic array of variables
+```
+
+**Resizing a dynamic array:**
+```csharp
+barcodes.SetSize(10);    // Resize to 10 elements
+```
+
+### Array Element Functions
+
+| Function | Description |
+|----------|-------------|
+| `SetSize(n)` | Set array size to n elements |
+| `GetSize()` | Get current number of elements |
+| `SetAt(index, value)` | Set element at index |
+| `GetAt(index)` | Get element at index |
+| `AddAsLast(value)` | Add element to end of array |
+| `operator[]` | Access element by index |
+
+### Assigning Arrays
+
+Arrays of the same type can be assigned to each other, copying all elements:
+
+```csharp
+string barcodes_1[], barcodes_2[];
+barcodes_1 = ML_STAR.LoadCarrier();
+barcodes_2 = barcodes_1;    // Copy all elements
+```
+
+**Note:** Both arrays must be the exact same type. To copy between different types, loop through elements individually.
+
+### Passing Arrays to Functions
+
+Arrays are **always passed by reference**. When a function modifies an array parameter, it modifies the original array:
+
+```csharp
+function Trace3DPoint(variable point[])
+{
+    variable index;
+    for (index = 0; index < point.GetSize(); index++)
+        Trace("x", IStr(index), " = ", point[index]);
+}
+
+variable point[];
+point = Get3DPoint();
+Trace3DPoint(point);    // Original array can be modified
+```
+
+### Returning Arrays from Functions
+
+Functions can return dynamic arrays:
+
+```csharp
+function Get3DPoint()
+{
+    string prompt;
+    variable index, point[];
+    prompt = "Enter x";
+    for (index = 1; index <= 3; index++)
+        point.AddAsLast(InputBox(prompt + IStr(index), "Get Input", "i"));
+    return point;
+}
+
+variable point[];
+point = Get3DPoint();
+```
+
+### Array Pass-by-Value vs Pass-by-Reference
+
+| Type | Set/Get Elements | Pass to Function |
+|------|------------------|------------------|
+| `variable` | By value | By reference |
+| `sequence` | By value | By reference |
+| `string` | By value | By reference |
+| `device` | Not allowed | By reference |
+| `dialog` | By reference | By reference |
+| `object` | By reference | By reference |
+| `timer` | By reference | By reference |
+| `event` | By reference | By reference |
+| `file` | By reference | By reference |
+
+### Array Examples
+
+**Array of strings:**
+```csharp
+method Main()
+{
+    variable index, upperBound;
+    string barcodes[];
+
+    ML_STAR.Initialize("9f2777b5_cdb5_11d3_809708005ad23dc7");
+    barcodes = ML_STAR.LoadCarrier("a41b01f4_d22c_11d3_809b08005ad23dc7");
+
+    upperBound = barcodes.GetSize() - 1;
+    for (index = 0; index <= upperBound; index++)
+    {
+        Trace("barcodes[", index, "] = ", barcodes[index]);
+    }
+}
+```
+
+**Array of timers:**
+```csharp
+function WaitForMultipleTimers(timer ta[])
+{
+    variable index;
+    for (index = 0; index < ta.GetSize(); index++)
+    {
+        ta[index].WaitTimer();
+        Trace("timer[", IStr(index), "] expired");
+    }
+}
+
+function SetMultipleTimers(timer timers[], variable timeouts[])
+{
+    variable index;
+    if (timers.GetSize() != timeouts.GetSize())
+        return(0);
+    for (index = 0; index < timers.GetSize(); index++)
+        timers[index].SetTimer(timeouts[index]);
+    return(1);
+}
+
+method Main()
+{
+    variable index, timeouts[];
+    timer timers[];
+
+    timers.SetSize(10);
+    timeouts.SetSize(timers.GetSize());
+
+    for (index = 0; index < timeouts.GetSize(); index++)
+        timeouts[index] = 2 * index;
+
+    SetMultipleTimers(timers, timeouts);
+    WaitForMultipleTimers(timers);
+}
+```
+
+### Array Caveats
+
+**Reference types and local scope:** When returning arrays containing references to local objects (`dialog`, `object`, `timer`, `event`, `file`), accessing elements outside the function causes a runtime error:
+
+**This will NOT work:**
+```csharp
+function f()
+{
+    timer t;
+    timer timerArr[];
+    timerArr.AddAsLast(t);    // t is local, will be destroyed
+    return(timerArr);
+}
+
+method m()
+{
+    timer timerArr[];
+    timerArr = f();
+    timerArr[0].SetTimer(10);  // ERROR: timer was destroyed
+}
+```
+
+**This WILL work:**
+```csharp
+function f()
+{
+    timer timerArr[];
+    timerArr.SetSize(1);       // Array owns the timer
+    return(timerArr);
+}
+
+method m()
+{
+    timer timerArr[];
+    timerArr = f();
+    timerArr[0].SetTimer(10);  // OK: timer owned by array
+}
+```
+
+**Key point:** Array elements created by `SetSize()` are owned by the array and persist. Elements added via `AddAsLast()` with local variables reference objects that may be destroyed.
+
+---
+
+## Type Conversion
+
+Since HSL is loosely-typed, `variable` objects have no fixed type—their type matches their current value. Use these functions to convert between types:
+
+| Function | Description |
+|----------|-------------|
+| `IStr(value)` | Convert integer to string |
+| `FStr(value)` | Convert float to string |
+| `IVal(string)` | Convert string to integer |
+| `FVal(string)` | Convert string to float |
+
+```csharp
+variable start, end;
+string text;
+start = 1;
+end = 10;
+text = "Count from " + IStr(start) + " to " + IStr(end);
+// Result: "Count from 1 to 10"
+```
+
+---
+
+## String Data Type
+
+Strings are delineated by double quotation marks. A string is an object with special [[element functions|Reference/Element Functions]].
+
+**Valid strings:**
+```csharp
+"This is a \n multi-line text "
+"\"This is a text in double quotes\""
+"42"
+""    // zero-length string
+```
+
+**Invalid strings:**
 ```csharp
 ""Text"" // error: double quotes in character string
 ```
 
-A string can contain zero or more characters. When it contains zero, it is called a zero-length string "".
+---
 
-### Number Data Type
+## Number Data Type
 
-HSL supports both integer and floating-point numbers. Integers can be positive, 0, or negative; a floating-point number can contain either a decimal point, an uppercase E, which represents "ten to the power of" in scientific notation, or both. The following are examples of numbers:
+HSL supports both integer and floating-point numbers.
 
-valid:
+### Integers
 
+Can be positive, 0, or negative. Represented in decimal (base 10) or hexadecimal (base 16).
+
+Hexadecimal integers use a leading `0x` (lowercase x) and can contain digits 0-9 and letters A-F (case-insensitive). Hexadecimal numbers can be negative but not fractional.
+
+### Floating-Point
+
+Can contain a decimal point, an uppercase `E` for scientific notation, or both.
+
+**Valid numbers:**
+```csharp
+-1
+0x1A              // hexadecimal = 26
+010               // decimal 10
+172
+1.5
+1.523E-1          // = 0.1523
+0.0001, 1E-4      // equivalent
+0xff              // hexadecimal = 255
+0x37CF            // hexadecimal = 14287
+```
+
+**Invalid numbers:**
+```csharp
+.5                // error: missing integer part
+1.523E-1.5        // error: exponent not an integer
+1.5 E 2           // error: space before/after E
+```
+
+---
+
+## Booleans
+
+HSL does not have a dedicated boolean type. Instead, numeric values are used:
+- `0` is considered **false**
+- Any non-zero value is considered **true**
+
+### Boolean Constants
+
+HSL provides two predefined constants for boolean values:
+
+| Constant | Value | Meaning |
+|----------|-------|---------|
+| `hslTrue` | 1 | True |
+| `hslFalse` | 0 | False |
+
+**Example:**
+```csharp
+variable isValid;
+isValid = hslTrue;           // Set to true
+if (isValid) { /* ... */ }   // Evaluates as true
+
+isValid = hslFalse;          // Set to false
+if (!isValid) { /* ... */ }  // Evaluates as true (not false = true)
+```
+
+For more information on comparisons, see [[Controlling Program Flow|Essentials/Controlling Program Flow]].
+
+---
+
+## Constants
+
+Integer and floating point constants can be used in accordance with the ANSI C standard. Character strings in double quotes and simple quotes are allowed. Unsigned types for constants are not supported.
+
+```csharp
+constant :
+    number
+    cstring
+```
+
+### Integer Constants
+
+An integer constant consists of a sequence of numbers (unsigned). It is interpreted as decimal. If the sequence begins with `0x`, it is interpreted as hexadecimal. An integer constant has the type `long` of the ANSI C standard.
+
+### Floating Point Constants
+
+A floating point constant consists of an integral section, a decimal point, a decimal fraction, the character `E` and an integral exponent with optional sign. Either the digits before the decimal point or the digits after can be omitted, but not both. Either the decimal point or the exponent can be missing, but not both.
+
+### Character Constants
+
+A character constant is a sequence of one or more characters enclosed in single quotes (`'`). The empty sequence is permitted.
+
+### Escape Sequences
+
+To represent special characters in strings and character constants:
+
+| Meaning | Escaped Character |
+|---------|------------------|
+| New line | `\n` |
+| Horizontal tab | `\t` |
+| Backslash | `\\` |
+| Single quote | `\'` |
+| Double quote | `\"` |
+| Bell (alert) | `\a` |
+| Backspace | `\b` |
+| Formfeed | `\f` |
+| Carriage return | `\r` |
+| Vertical tab | `\v` |
+| ASCII (decimal) | `\ddd` |
+| ASCII (hex) | `\xhh` |
+
+### Constant Examples
+
+**Valid:**
 ```csharp
 -1
 0x1A
-010
 172
 1.5
 1.523E-1
+'a'
+'ab'
+"This is a \n multiline text "
+"\"This is a text in double quotes\""
 ```
 
-invalid:
+**Invalid:**
+```csharp
+.5            // error: missing integer part
+1.523E-1.5    // error: exponent not an integer
+1.5 E 2       // error: space before/after E
+""Text""      // error: double quotes in character string
+```
+
+---
+
+## Predefined Constants
+
+The following constants are built into HSL and do not need to be defined before use. These names are **reserved** and cannot be used as variable names.
+
+### Boolean Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslTrue` | 1 | True |
+| `hslFalse` | 0 | False |
+| `hslInfinite` | | Infinite time-out value |
+
+### Dialog Button Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslOKOnly` | 0 | Display OK button only |
+| `hslOKCancel` | 1 | Display OK and Cancel buttons |
+| `hslAbortRetryIgnore` | 2 | Display Abort, Retry and Ignore buttons |
+| `hslYesNoCancel` | 3 | Display Yes, No and Cancel buttons |
+| `hslYesNo` | 4 | Display Yes and No buttons |
+| `hslRetryCancel` | 5 | Display Retry and Cancel buttons |
+
+### Default Button Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslDefButton1` | 0 | First button is default |
+| `hslDefButton2` | 256 | Second button is default |
+| `hslDefButton3` | 512 | Third button is default |
+
+### Dialog Icon Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslError` | 16 | Error Message icon |
+| `hslQuestion` | 32 | Warning Query icon |
+| `hslExclamation` | 48 | Warning Message icon |
+| `hslInformation` | 64 | Information Message icon |
+
+### Dialog Return Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslOK` | 1 | OK button was selected |
+| `hslCancel` | 2 | Cancel button was selected |
+| `hslAbort` | 3 | Abort button was selected |
+| `hslRetry` | 4 | Retry button was selected |
+| `hslIgnore` | 5 | Ignore button was selected |
+| `hslYes` | 6 | Yes button was selected |
+| `hslNo` | 7 | No button was selected |
+
+### Input Type Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslInteger` | "i" | Input value is an integer |
+| `hslFloat` | "f" | Input value is a float |
+| `hslString` | "s" | Input value is a string |
+
+### File Mode Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslRead` | "r" | Open for reading (file must exist) |
+| `hslWrite` | "w" | Open for writing (creates/overwrites) |
+| `hslAppend` | "a" | Open for appending (creates if needed) |
+
+### File Delimiter Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslCSVDelimited` | "," | Comma-delimited (default) |
+| `hslTabDelimited` | "\t" | Tab-delimited |
+| `hslFixedLength` | "" | Fixed width fields |
+| `hslAsciiText` | "\n" | Newline-delimited |
+
+### File Position Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslCurrent` | 0 | Start at current row (default) |
+| `hslFirst` | 1 | Start at first row |
+| `hslLast` | 2 | Start at last row |
+
+### Window Style Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslHide` | 1 | Hide window |
+| `hslShow` | 2 | Show window at current size/position |
+| `hslShowMaximized` | 3 | Show maximized |
+| `hslShowMinimized` | 4 | Show minimized |
+
+### Execution Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslSynchronous` | 1 | Block until program terminates |
+| `hslAsynchronous` | 2 | Do not block |
+
+### Parser Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `HSL_RUNTIME` | | Defined at run-time only, not edit-time |
+
+#### HSL_RUNTIME Usage
+
+The `HSL_RUNTIME` constant enables faster edit-time parsing by providing stub implementations:
 
 ```csharp
-.5        // error: missing integer part
-1.523E-1.5 // error: exponent not an integer
-1.5 E 2    // error: space before(after) character E
+#ifndef __HSLMthLib_hsl__
+#define __HSLMthLib_hsl__ 1
+
+// Interface (empty stubs for edit-time)
+#ifndef HSL_RUNTIME
+function MthMin(variable number1, variable number2) {}
+function MthMax(variable number1, variable number2) {}
+#endif
+
+// Implementation (used at run-time)
+#ifdef HSL_RUNTIME
+#include "HSLMthLibImpl.hsl"
+#endif
+
+#endif
 ```
 
-Integers can be represented in base 10 (decimal), and base 16 (hexadecimal).
+---
 
-Hexadecimal integers are specified by a leading 0x (the x must be lowercase) and can contain digits 0 through 9 and letters A through F (either uppercase or lowercase). The letter E is a permissible digit in hexadecimal notation and does not signify an exponential number. The letters A through F represent, as single digits, the numbers that are 10 through 15 in base 10 (e.g., 0xF is equivalent to 15, and 0x10 is equivalent to 16).
+## Reserved Keywords
 
-Hexadecimal numbers can be negative, but not fractional. A number that begins with a single 0 and contains a decimal point is a decimal floating-point number; a number that begins with 0x and contains a decimal point generates an error.
+The following words are reserved in HSL and cannot be used as variable names. They can only be used with their pre-defined meaning.
 
-Some example numbers:
+### Control Flow Keywords
 
-```csharp
-0.0001, 1E-4, 1.0E-4  // Three floating-point numbers, equivalent to each other
-3.45e2  )              // A floating-point number, equivalent to 345
-42  )                  // An integer number
-0377  )                // An integer number
-0xff                  // A hexadecimal integer, equivalent to 255
-0x37CF                // A hexadecimal integer, equivalent to 14287
+| Keyword | Description |
+|---------|-------------|
+| `if` | Conditional statement |
+| `else` | Alternative branch of conditional |
+| `for` | Loop with counter |
+| `while` | Loop with condition |
+| `loop` | Infinite loop (use with `break`) |
+| `break` | Exit from loop |
+| `next` | Skip to next loop iteration |
+| `return` | Return from function |
+| `goto` | Jump to label |
+| `abort` | Abort execution |
+| `resume` | Resume execution after error |
+| `pause` | Pause execution |
+| `onerror` | Error handling block |
+| `lock` | Acquire mutex lock |
+| `unlock` | Release mutex lock |
+
+### Data Type Keywords
+
+| Keyword | Description |
+|---------|-------------|
+| `variable` | Loosely-typed variable |
+| `string` | Character string |
+| `sequence` | Collection of labware positions |
+| `device` | Instrument and deck layout |
+| `dialog` | User input/output dialogs |
+| `object` | COM/automation object |
+| `timer` | Time delay and scheduling |
+| `event` | Thread synchronization |
+| `file` | File I/O and serial communications |
+| `error` | Runtime error information |
+| `void` | No return value (functions) |
+
+### Storage Types
+
+| Keyword | Description |
+|---------|-------------|
+| `char` | Single character |
+| `short` | 16-bit integer |
+| `long` | 32-bit integer |
+| `float` | Floating-point number |
+
+### Storage Modifiers
+
+| Keyword | Description |
+|---------|-------------|
+| `const` | Constant value (cannot be modified) |
+| `static` | Retains value between function calls |
+| `private` | Private to current file/namespace |
+| `global` | Global scope |
+| `synchronized` | Thread-safe access |
+
+### Declaration Keywords
+
+| Keyword | Description |
+|---------|-------------|
+| `function` | Define a function |
+| `method` | Define a method (entry point) |
+| `namespace` | Define a namespace scope |
+| `struct` | Define a data structure |
+
+### Preprocessor Directives
+
+| Keyword | Usage | Description |
+|---------|-------|-------------|
+| `include` | `#include "file.hsl"` | Include another file |
+| `define` | `#define NAME value` | Define a constant |
+| `ifdef` | `#ifdef NAME` | Compile if defined |
+| `ifndef` | `#ifndef NAME` | Compile if not defined |
+| `endif` | `#endif` | End conditional compilation |
+| `pragma` | `#pragma once` | Parser directive |
+| `once` | `#pragma once` | Include file only once |
+
+See [[Control Directives|Reference/Control Directives]] for detailed usage.
+
+### Scheduler Keywords
+
+| Keyword | Description |
+|---------|-------------|
+| `workflow` | Define a workflow |
+| `activity` | Define a schedulable activity block |
+| `actionblock` | Define an action block within activity |
+| `resource` | Declare a scheduling resource |
+| `schedule` | Schedule a workflow |
+| `reschedule` | Reschedule a running workflow |
+| `scheduleronly` | Code executed only by scheduler |
+| `executoronly` | Code executed only by executor |
+| `oncancelaction` | Handler for cancelled actions |
+| `oncanceltask` | Handler for cancelled tasks |
+| `schedulerprompt` | Control scheduler warning dialogs |
+
+See [[Scheduler|Scheduler/Scheduling]] documentation for details.
+
+### Other Keywords
+
+| Keyword | Description |
+|---------|-------------|
+| `debug` | Control debug output level (obsolete) |
+| `echo` | Control output listing (obsolete) |
+| `__filename__` | Built-in macro for current filename |
+
+### Complete Keyword Reference
+
+All reserved keywords in alphabetical order:
+
 ```
-
-### Booleans
-
-In a comparison, any expression that evaluates to 0 is considered false, and any statement that evaluates to a number other than 0 is considered true.
-
-For more information on comparisons, go to [[controlling program flow|Essentials/Controlling Program Flow]].
+abort          actionblock    activity       break          char
+const          debug          define         device         dialog
+echo           else           endif          error          event
+executoronly   file           float          for            function
+global         goto           if             ifdef          ifndef
+include        lock           long           loop           method
+namespace      next           object         oncancelaction oncanceltask
+onerror        once           pause          pragma         private
+reschedule     resource       resume         return         schedule
+scheduleronly  schedulerprompt sequence      short          static
+string         struct         synchronized   timer          unlock
+variable       void           while          workflow       __filename__
+```

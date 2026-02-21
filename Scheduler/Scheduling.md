@@ -19,3 +19,19 @@ Concept
 HSL provides scheduling objects and functions that method programmers can embed in their application program. The application program can define a scheduling problem (resource and workflow definition) and execute it by using the scheduling objects and functions provided by HSL: [[Workflows|Scheduler/Workflow Relevant Data]], [[Resources|Scheduler/Resource Relevant Data]], [[Activities|Scheduler/Activity Relevant Data]].
 
 The method programmer is responsible to define the resources, the workflow, and the [[processing specification|Scheduler/Definition And Acronyms#Processing_Specification]] of the [[activities|Scheduler/Definition And Acronyms#Activity]] to be scheduled. The activities, an HSL block with an associated processing specification, build the basic scheduling units. An activity may reference zero or more low single steps of the commands involved in the workflow.
+
+---
+
+## Best Practices
+
+Tips for effective scheduling:
+
+- Keep the resource model as simple as possible
+- Proceed from a simple resource model to a more refined resource model
+- Avoid scheduling high capacity resources that never reach their maximum occupation (e.g., a Cytomat Incubator)
+- Always compare the schedule results after a modification
+- Define as few activities as possible — remove succeeding activities requiring identical resources
+- Whenever possible, insert start-start-dependencies between the tasks
+- Try to get a stair of tasks as regular as possible by increasing the delay between succeeding tasks and/or by increasing the duration of some specific activities
+- For a cyclic reschedule at runtime, keep the number of tasks that are scheduled but not yet started as minimal as possible
+- Write tasks (methods) that perform a complete process for one single entity like one probe, one plate, one batch, etc.
