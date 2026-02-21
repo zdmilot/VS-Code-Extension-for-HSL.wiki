@@ -68,4 +68,4 @@ Some example numbers:
 
 In a comparison, any expression that evaluates to 0 is considered false, and any statement that evaluates to a number other than 0 is considered true.
 
-For more information on comparisons, go to [[controlling program flow|Essentials/Essentials - Controlling Program Flow]].
+For more information on comparisons, go to [[controlling program flow|Essentials/Controlling Program Flow]].

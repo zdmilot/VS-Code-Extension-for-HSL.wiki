@@ -54,7 +54,7 @@ Notes:
 * HSL supports the automation types listed in [Automation Types](https://example.com).
 * To intercept the events launched by an Automation
   component in HSL (go to [[Working with
-  Events|Essentials/Essentials - Working with Events]] for more information).
+  Events|Essentials/Working with Events]] for more information).
 * The created objects are automatically released
   in HSL when the last object reference runs out of scope. Explicit release
   is only needed in special situations (see [`ReleaseObject()`](https://example.com) function).

@@ -1,6 +1,6 @@
 # Writing Methods
 
-The Hamilton Standard Language is written in text format, and is organized into [statements](https://example.com), [blocks](https://example.com) consisting of related sets of statements, [[functions|Essentials/Essentials - Functions]], one [method](https://example.com), and [comments](https://example.com). Within a statement, use [[variables|Essentials/Essentials - Variables]], immediate data such as strings and numbers, and expressions.
+The Hamilton Standard Language is written in text format, and is organized into [statements](https://example.com), [blocks](https://example.com) consisting of related sets of statements, [[functions|Essentials/Functions]], one [method](https://example.com), and [comments](https://example.com). Within a statement, use [[variables|Essentials/Variables]], immediate data such as strings and numbers, and expressions.
 
 The following diagram shows the general structure of an HSL program:
 
@@ -70,7 +70,7 @@ method myMethod                 // Method keyword followed by method name
 
 ### Functions
 
-A function is a collection of HSL statements. Functions can take any number of arguments and return a scalar value of type [`variable`](https://example.com), [`string`](https://example.com) or [`sequence`](https://example.com) or an aggregate value of type [`variable`](https://example.com), [`string`](https://example.com), [`sequence`](https://example.com), [`dialog`](https://example.com), [`object`](https://example.com), [`timer`](https://example.com), [`event`](https://example.com) or [`file`](https://example.com) (go to [[Returning a value|Essentials/Essentials - Returning a Value]] for more information).
+A function is a collection of HSL statements. Functions can take any number of arguments and return a scalar value of type [`variable`](https://example.com), [`string`](https://example.com) or [`sequence`](https://example.com) or an aggregate value of type [`variable`](https://example.com), [`string`](https://example.com), [`sequence`](https://example.com), [`dialog`](https://example.com), [`object`](https://example.com), [`timer`](https://example.com), [`event`](https://example.com) or [`file`](https://example.com) (go to [[Returning a value|Essentials/Returning a Value]] for more information).
 
 The following example shows the [definition of a function](https://example.com), which consists of a block of six statements.
 
@@ -119,7 +119,7 @@ The statement assigns a value to the barcodeStr variable. The value, which is co
 
 ### Assignments and Equality
 
-The equals sign (=) is used to indicate the action of assigning a value. For example, a statement could read `count = 5;`, meaning that "Assign the value 5 to the variable `count`," or "`count` takes the value 5." If two values are compared to determine whether they are equal, use a pair of equals signs (==). This is discussed in detail in [[controlling program flow|Essentials/Essentials - Controlling Program Flow]].
+The equals sign (=) is used to indicate the action of assigning a value. For example, a statement could read `count = 5;`, meaning that "Assign the value 5 to the variable `count`," or "`count` takes the value 5." If two values are compared to determine whether they are equal, use a pair of equals signs (==). This is discussed in detail in [[controlling program flow|Essentials/Controlling Program Flow]].
 
 ### Expressions
 

@@ -58,7 +58,7 @@ point = Get3DPoint();
 
 Passing an Array to a Function:
 
-An array can be declared in one function and then passed along to another function to be modified. The function that modifies the array does not necessarily need to return an array. Arrays are always passed [[by reference|Essentials/Essentials - Passing Formal Parameters]]. When the second function modifies the array, it modifies the original array. Therefore, when the execution returns to the first procedure, the array variable refers to the modified array.
+An array can be declared in one function and then passed along to another function to be modified. The function that modifies the array does not necessarily need to return an array. Arrays are always passed [[by reference|Essentials/Passing Formal Parameters]]. When the second function modifies the array, it modifies the original array. Therefore, when the execution returns to the first procedure, the array variable refers to the modified array.
 
 ```csharp
 function Trace3DPoint(variable point[])
@@ -77,8 +77,8 @@ Remarks:
 
 * Arrays of type `device` cannot be created.
 * Array elements created by the function [SetSize()](https://example.com) are owned by the array.
-* Array elements of type `variable`, `string`, or `sequence`, which are set or added by one of the functions [SetAt()](https://example.com) or [AddAsLast()](https://example.com), are passed [[by value|Essentials/Essentials - Passing Formal Parameters]]. The same is true when assigning one array of these types to another.
-* Array elements of type `variable`, `string` or `sequence`, which are retrieved by one of the functions [GetAt()](https://example.com) or [Operator[ ]()](https://example.com), are returned [[by value|Essentials/Essentials - Passing Formal Parameters]]. If the subscript operator is used to get a target object for a call to an element function, the object is returned by reference, i.e., the expression stringArr[i] is equivalent to stringArr.GetAt(i), and the expression stringArr[i].MakeUpper() is equivalent to stringArr.ElementAt(i).MakeUpper(). Where the first expression returns a copy of the element at the desired index, the second returns a temporary reference to the element pointer within the array. For example:
+* Array elements of type `variable`, `string`, or `sequence`, which are set or added by one of the functions [SetAt()](https://example.com) or [AddAsLast()](https://example.com), are passed [[by value|Essentials/Passing Formal Parameters]]. The same is true when assigning one array of these types to another.
+* Array elements of type `variable`, `string` or `sequence`, which are retrieved by one of the functions [GetAt()](https://example.com) or [Operator[ ]()](https://example.com), are returned [[by value|Essentials/Passing Formal Parameters]]. If the subscript operator is used to get a target object for a call to an element function, the object is returned by reference, i.e., the expression stringArr[i] is equivalent to stringArr.GetAt(i), and the expression stringArr[i].MakeUpper() is equivalent to stringArr.ElementAt(i).MakeUpper(). Where the first expression returns a copy of the element at the desired index, the second returns a temporary reference to the element pointer within the array. For example:
 
   This will work as expected:
 
@@ -86,10 +86,10 @@ Remarks:
   sequence sequenceArr[]; sequenceArr.SetSize(10); // the following line adds a labware item to the ssequence sequenceArr[0]
   sequenceArr[0].Add("nunc_96_flat_l1", "1");
   ```
-* Array elements of the types `dialog`, `object`, `timer`, `event` or `file`, which are set or added by one of the functions [SetAt()](https://example.com) or [AddAsLast()](https://example.com), are passed [[by reference|Essentials/Essentials - Passing Formal Parameters]]. The same is true when assigning one array to another.
-* Array elements of the types `dialog`, `object`, `timer`, `event` or `file`, which are retrieved by one of the functions [GetAt()](https://example.com) or [Operator[ ]()](https://example.com), are returned [[by reference|Essentials/Essentials - Passing Formal Parameters]]. The same is true when assigning one array to another.
+* Array elements of the types `dialog`, `object`, `timer`, `event` or `file`, which are set or added by one of the functions [SetAt()](https://example.com) or [AddAsLast()](https://example.com), are passed [[by reference|Essentials/Passing Formal Parameters]]. The same is true when assigning one array to another.
+* Array elements of the types `dialog`, `object`, `timer`, `event` or `file`, which are retrieved by one of the functions [GetAt()](https://example.com) or [Operator[ ]()](https://example.com), are returned [[by reference|Essentials/Passing Formal Parameters]]. The same is true when assigning one array to another.
 * Array elements of the type `device`, which are set or added by one of the functions [SetAt()](https://example.com) or [AddAsLast()](https://example.com), are rejected. The same is true when assigning one array of these types to another.
-* When passing an array as parameter to a function, the array is always passed [[by reference|Essentials/Essentials - Passing Formal Parameters]]. The same is true when passing objects of the types `device`, `dialog`, `object`, `timer`, `event` or `file`.
+* When passing an array as parameter to a function, the array is always passed [[by reference|Essentials/Passing Formal Parameters]]. The same is true when passing objects of the types `device`, `dialog`, `object`, `timer`, `event` or `file`.
 * When returning an array containing references to local objects from a function (`dialog`, `object`, `timer`, `event`, `file``)`, and later accessing the array elements form outside of the function, a runtime error is reported. For example:
 
   This will not work:
