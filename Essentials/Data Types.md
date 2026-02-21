@@ -193,6 +193,61 @@ variable index;
 index = index + 1;  // ERROR: index is undefined
 ```
 
+### Naming Conventions
+
+For consistency and readability, follow this naming format:
+
+```
+[scope]_[type]VariableName
+```
+
+#### Scope Prefixes
+
+| Scope | Prefix | Description |
+|-------|--------|-------------|
+| Task-local | `t_` | Visible in the main method and its sub-methods |
+| Local | `l_` | Visible only within the sub-method where it was defined |
+| Global | `g<Namespace>_` | Visible across methods (use sparingly) |
+| Function input | `i_` | Input parameter for functions |
+| Function output | `o_` | Output parameter for functions |
+| Function in/out | `io_` | Input and output parameter |
+
+#### Type Prefixes
+
+| Type | Prefix |
+|------|--------|
+| Integer | `int` |
+| String | `str` |
+| Float | `flt` |
+| Boolean | `bln` |
+| Object | `obj` |
+| Array | `arr` |
+| Pipetting Sequence | `seq` |
+| Transport Sequence | `trp` |
+| File, timer, device handle | `hdl` |
+| Other variable types | `var` |
+
+#### Examples
+
+```csharp
+t_intProcessedSamples    // Task-local, integer
+l_strFilePath            // Local, string
+i_fltPipettingVolume     // Function input, float
+o_arrSampleBarcodes      // Function output, array
+io_seqTips               // Function input and output, sequence
+gWorkflow_blnSimulateShaker  // Global, Boolean
+l_hdlWorklist            // Local, file handle
+```
+
+#### Best Practices
+
+- Use English for variable names
+- Avoid abbreviations unless very common
+- Avoid numbers unless they clarify the content
+- Prioritize readability and clarity over brevity
+- Avoid all caps except for device names like `ML_STAR`
+- Keep scope as small as possible; avoid global variables except for sub-method libraries and scheduler methods
+
 ---
 
 ## Data Types vs Automation Types

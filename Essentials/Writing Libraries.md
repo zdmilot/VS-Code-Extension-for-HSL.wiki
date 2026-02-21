@@ -274,3 +274,63 @@ To use the library in the Method Editor, the following release files should be l
 ### Appendix
 
 To create library help files, go to the  [Microsoft Technical Support web site](http://support.microsoft.com/download/support/mslfiles/hcwsetup.exe) and download and install Microsoft Help Workshop.
+
+---
+
+## Design Guidelines
+
+### Function and Parameter Limits
+
+- Limit sub-methods to a **maximum of 8 input/output parameters**
+- Limit sub-method libraries to **20 functions maximum**
+- Annotate sub-methods with descriptions including acceptable input ranges and expected output values
+
+### Return Values
+
+Sub-method libraries should include a return value to indicate success/failure:
+- Use a **Boolean** value for simple success/fail indication
+- Use an **error code** value for device command functions
+
+### Naming Sub-Methods
+
+- Use **Pascal case** (no spaces, capitalize each word)
+- Use no more than **four words** to keep names concise
+- Avoid underscores unless needed to control sort order in editors
+
+```csharp
+// Good examples
+TransferSamples
+InitializeDevice
+ValidateBarcode
+
+// Controlling sort order with underscore prefix
+_01_Initialize
+_02_LoadSamples
+_03_Process
+```
+
+### Tracing Function Execution
+
+All sub-methods should trace their start and end. Include this pattern in every sub-method:
+
+**At the start of the sub-method:**
+```csharp
+Trace("========================================");
+Trace("Starting: MyFunctionName");
+Trace("========================================");
+```
+
+**At the end of the sub-method:**
+```csharp
+Trace("========================================");
+Trace("Completed: MyFunctionName");
+Trace("========================================");
+```
+
+### Library Usage Guidelines
+
+- Use default libraries included with the software first
+- Use Application Software (ASW) and Hamilton Standard Language (HSL) Extension libraries when additional functionality is needed
+- Avoid personal or custom libraries; consult colleagues to add missing features to official libraries
+- Avoid libraries that require separate installers when possible (complicates method sharing)
+- Avoid libraries that deviate from Vector development environment (batch files, Python scripts, Excel VBA) unless absolutely necessary; document thoroughly if used

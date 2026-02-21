@@ -103,6 +103,47 @@ function TrimLeadingZeros    // Function keyword followed by function name
 }   // Function body
 ```
 
+---
+
+## Tracing
+
+Tracing is essential for debugging and support. While some instrument functions are traced automatically, many programming tasks require manual tracing.
+
+### What to Trace
+
+Always trace the following:
+
+- **Variables** - especially computed values
+- **Comments** - section separators and milestones
+- **Sequences** - when made or sorted during runtime
+- **Arrays** - contents and modifications
+- **Sub-method names** - entry and exit points
+
+### Tracing Techniques
+
+Make traces more visible by tracing multiple variables in one command and using special characters as separators:
+
+```csharp
+Trace("========================================");
+Trace("Sample Count: ", intSampleCount, " | Volume: ", fltVolume, " | Plate: ", strPlateName);
+Trace("========================================");
+```
+
+### Trace Modes
+
+Use different trace modes for different purposes:
+
+| Mode | Use Case |
+|------|----------|
+| **Standard** | Normal runtime logging |
+| **Debug** | Detailed troubleshooting (produces many log entries) |
+
+Debug mode is helpful for development but should be disabled for routine use to avoid excessive log file entries.
+
+### Comments and Tracing
+
+Most comments should be traced to the log file, especially those that separate different sections in a method. However, comments that explain code to other programmers (math operations, sequence manipulation, complex file handling) do not need to be traced.
+
 ### Statements
 
 A [statement](https://example.com) consists of one or more items and symbols on a line. A semicolon terminates a statement.
