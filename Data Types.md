@@ -270,13 +270,13 @@ HSL has two distinct type systems that serve different purposes:
 
 ## Elementary Data Types
 
-The following elementary data types are available: `variable`, `sequence`, `string`, `device`, `dialog`, `object`, `timer`, `event`, `file`, `error`, `char`, `short`, `long`, and `float`.
+The following elementary data types are available: `variable`, `sequence`, `string`, `device`, `dialog`, `object`, `timer`, `event`, `file`, `resource`, `error`, `char`, `short`, `long`, and `float`.
 
 The elementary data types are divided in two groups:
 
 | Group | Types | Usage |
 |-------|-------|-------|
-| **type** | `variable`, `sequence`, `string`, `device`, `dialog`, `object`, `timer`, `event`, `file` | Can only be defined directly, not in vectors and structures |
+| **type** | `variable`, `sequence`, `string`, `device`, `dialog`, `object`, `timer`, `event`, `file`, `resource` | Can only be defined directly, not in vectors and structures |
 | **storage** | `char`, `short`, `long`, `float` | Can only be defined in user-defined vectors and structures, not directly |
 
 ---
@@ -294,6 +294,7 @@ The elementary data types are divided in two groups:
 | `timer` | Used to create time delays and schedule events. |
 | `event` | Used for thread synchronization between parallel tasks. |
 | `file` | Used for reading/writing files (text, CSV, Excel, databases) and serial communications. |
+| `resource` | Represents a schedulable resource (e.g., an instrument) in the Scheduler. Has [[element functions|Data Element Functions]] for enabling/disabling units and querying availability. See [[Scheduler]] for details. |
 | `error` | Represents runtime error information. |
 
 ---
@@ -306,7 +307,7 @@ In HSL, objects are collections of [[data elements|Data Element Functions#data-e
 
 ## Declaring Variables
 
-Variables must be declared before using them. Use the type keywords (`variable`, `sequence`, `string`, `device`, `dialog`, `object`, `timer`, `event`, or `file`) to declare.
+Variables must be declared before using them. Use the type keywords (`variable`, `sequence`, `string`, `device`, `dialog`, `object`, `timer`, `event`, `file`, or `resource`) to declare.
 
 ```csharp
 variable count, less, factor;

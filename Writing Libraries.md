@@ -1,6 +1,6 @@
 An HSL Library consits of three groups of files:
 
- - [HSL source file(s)](#hsl-source-files) (mandatory; file extensions hsl, hs\_)
+ - [HSL source file(s)](#hsl-source-files) (mandatory; file extensions hsl, hs\_, sub)
 
  - [Help files](#help-files) (optional; file extensions cnt, hlp)
 

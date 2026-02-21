@@ -1,7 +1,8 @@
-HSL has a full range of operators, including arithmetic, logical, bit-wise, and assignment operators.
+HSL has a full range of operators, including arithmetic, logical, bit-wise, assignment, and access operators.
 
 | Symbol | Operator | Associativity |
 |---|---|---|
+| <code>::</code><br><code>.</code> | scope resolution<br>member access | left<br>left |
 | <code>&#124;&#124;</code><br><code>&amp;&amp;</code><br><code>&#124;</code><br><code>&amp;</code> | logical OR<br>logical AND<br>bitwise OR<br>bitwise AND | left<br>left<br>left<br>left |
 | <code>&lt;</code><br><code>&lt;=</code><br><code>==</code><br><code>!=</code><br><code>&gt;=</code><br><code>&gt;</code> | less than<br>less than or equal to<br>equal<br>not equal<br>greater than or equal to<br>greater than | left<br>left<br>left<br>left<br>left<br>left |
 | <code>%</code> | remainder | left |
@@ -12,6 +13,7 @@ HSL has a full range of operators, including arithmetic, logical, bit-wise, and 
 | <code>-</code> | unary minus operator | right |
 | <code>++</code><br><code>--</code> | increment<br>decrement | left<br>left |
 | <code>=</code> | assignment | right |
+| <code>&lt;&lt;</code> | runtime parsing (see [[Control Statements|Syntax#control-statements-runtime-parsing]]) | — |
 
 ## Operator Precedence
 

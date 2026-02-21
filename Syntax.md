@@ -8,7 +8,7 @@ HSL (Hamilton Standard Language) is a statically-typed, procedural language desi
 
 | Feature | Description |
 |---------|-------------|
-| **File extension** | `.hsl` (methods) and `.hs_` (libraries) |
+| **File extension** | `.hsl` (methods), `.hs_` (libraries), and `.sub` (sub-method files) |
 | **Entry point** | `method Main()` - where execution begins |
 | **Case sensitivity** | Identifiers are case-sensitive (`myVar` ≠ `MyVar`) |
 | **Statement terminator** | Semicolon `;` required after every statement |
@@ -439,8 +439,22 @@ Unexpected:
 
 ### Control Statements (Runtime Parsing)
 
-The `<<` operator parses and executes an HSL file at runtime (unlike `#include` which is compile-time):
+The `<<` operator is HSL's **runtime parsing operator**. It instructs the HSL runtime to parse and execute an HSL source file dynamically at the point it is encountered during execution. This is fundamentally different from the `#include` directive, which is processed at compile-time by the parser.
 
+| Aspect | `#include` (compile-time) | `<<` (runtime) |
+|--------|--------------------------|-----------------|
+| **When processed** | During parsing/compilation, before execution begins | During execution, at the exact point the statement is reached |
+| **Effect** | Source text is inserted into the parser's input stream as if it were part of the original file | The referenced file is parsed and its definitions (functions, variables) become available for the remainder of execution |
+| **Use case** | Libraries, shared headers, include guards | Dynamically loading method logic, conditional imports, late binding of utility files |
+| **File resolution** | Searched relative to the including file, then Methods, Library, and PATH directories | Same search order as `#include` |
+
+**Syntax:**
+```csharp
+<< cstring;
+```
+Where `cstring` is a string literal or expression that evaluates to the path of an HSL file.
+
+**Example:**
 ```csharp
 method Main()
 {
@@ -448,6 +462,8 @@ method Main()
     f1();  // Function from utils.hsl now available
 }
 ```
+
+> **Note:** Because the file is parsed at runtime, syntax errors in the referenced file will only be caught when execution reaches the `<<` statement, not during initial compilation.
 
 ## Syntax Errors
 
