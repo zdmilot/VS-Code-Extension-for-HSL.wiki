@@ -1,5 +1,3 @@
-# Hamilton Standard Language (HSL) — VS Code Extension Wiki
-
 Welcome to the wiki for the **VS Code Extension for HSL**. This extension brings full grammar and syntax support for [Hamilton Standard Language (HSL)](https://www.hamiltoncompany.com/) into Visual Studio Code, enabling modern editor features such as syntax highlighting, syntax error detection, and seamless integration with AI-powered code editors.
 
 ---
@@ -23,7 +21,7 @@ This wiki is the comprehensive reference for HSL syntax, grammar, usage patterns
 
 ## Additional Resources
 
-- [[How to Create a VS Code Extension (for HSL)]] — Technical notes on how this extension was built.
+- [[Creating a VS Code Extension (for HSL)]] — Technical notes on how this extension was built.
 - [[A Quick Guide to Getting Started]] — End-to-end process guide for method development.
 - [[Saving and Exporting]] — Standalone best practices for versioning, backups, and package export.
-- [[VENUS Programing Best Practices v4]] — Mapping/index page to canonical guidance locations.
+- [[A Quick Guide to Getting Started]] — Mapping/index page to canonical guidance locations.

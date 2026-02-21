@@ -1,5 +1,3 @@
-# Controlling Program Flow
-
 ### Why Control the Flow of Execution?
 
 Often, a program is required to do different things under different conditions. There are several types of conditions that can be tested. All conditional tests in HSL are Boolean, so the result of any test is either true or false. Boolean or numeric type values can be freely tested.

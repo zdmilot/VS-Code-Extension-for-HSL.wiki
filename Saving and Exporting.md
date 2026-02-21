@@ -1,5 +1,3 @@
-# Saving and Exporting
-
 This page describes best practices for saving and exporting methods. In general, version control and backups are the highest-priority controls.
 
 ## Saving

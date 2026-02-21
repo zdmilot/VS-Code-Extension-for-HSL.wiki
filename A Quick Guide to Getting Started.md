@@ -1,6 +1,4 @@
-# A Quick Guide to Getting Started
-
-This guide consolidates the full process from **3 The Process** and integrates practical HSL guidance from [[Controlling Program Flow|Essentials/Controlling Program Flow]], [[Writing Methods|Essentials/Writing Methods]], [[Understanding User-Defined Error Handling|Essentials/Understanding User-Defined Error Handling]], and [[Using Automation|Essentials/Using Automation]].
+This guide consolidates the full process from **3 The Process** and integrates practical HSL guidance from [[Controlling Program Flow|Controlling Program Flow]], [[Writing Methods|Writing Methods]], [[Understanding User-Defined Error Handling|Understanding User-Defined Error Handling]], and [[Using Automation|Using Automation]].
 
 ## 1) Before Programming
 
@@ -47,16 +45,16 @@ Ensure the method is easy to read and interpret by others. Use comments, groupin
 
 Use:
 
-- [[Method Organization Best Practices|Essentials/Writing Methods#method-organization-best-practices]]
-- [[Variable Usage Guidelines|Essentials/Data Types#variable-usage-guidelines]]
-- [[Sub-Methods and Libraries|Essentials/Writing Methods#sub-methods-and-libraries]]
+- [[Method Organization Best Practices|Writing Methods#method-organization-best-practices]]
+- [[Variable Usage Guidelines|Data Types#variable-usage-guidelines]]
+- [[Sub-Methods and Libraries|Writing Methods#method-organization-best-practices]]
 
 ### 2.3 Avoid Copy/Paste Programming
 
 Copy-pasting repeated steps can produce lengthy methods and incorrect settings. For repetition, use loops or sub-methods.
 
-- Loop patterns: [[Controlling Program Flow|Essentials/Controlling Program Flow#using-repetition-or-loops]]
-- Structure patterns: [[Sub-Methods and Libraries|Essentials/Writing Methods#sub-methods-and-libraries]]
+- Loop patterns: [[Controlling Program Flow|Controlling Program Flow#using-repetition-or-loops]]
+- Structure patterns: [[Sub-Methods and Libraries|Writing Methods#method-organization-best-practices]]
 
 ### 2.4 Keep it Organized
 
@@ -72,7 +70,7 @@ Three-layer structure:
 
 ### 2.5 Use Standard Libraries
 
-Follow [[Writing Libraries - Design Guidelines|Essentials/Writing Libraries#design-guidelines]].
+Follow [[Writing Libraries - Design Guidelines|Writing Libraries#design-guidelines]].
 
 ### 2.6 Be Mindful of Method Settings
 
@@ -84,8 +82,8 @@ Validate user inputs that can cause volume or sample-count exceptions. Add confi
 
 Implementation references:
 
-- Input and flow guards with `if` / `if...else`: [[Controlling Program Flow|Essentials/Controlling Program Flow#using-conditional-statements]]
-- Variable declaration and naming: [[Data Types|Essentials/Data Types#naming-conventions]]
+- Input and flow guards with `if` / `if...else`: [[Controlling Program Flow|Controlling Program Flow#using-conditional-statements]]
+- Variable declaration and naming: [[Data Types|Data Types#naming-conventions]]
 
 ### 2.8 Maintain Version Control
 
@@ -93,7 +91,7 @@ All methods should include a version suffix in the file name (for example `Metho
 
 - Saving and naming: [[Saving and Exporting|Saving and Exporting#saving]]
 - Method file naming format and examples: [[File Naming|Saving and Exporting#file-naming]]
-- Commented version history: [[Method Organization Best Practices|Essentials/Writing Methods#method-organization-best-practices]]
+- Commented version history: [[Method Organization Best Practices|Writing Methods#method-organization-best-practices]]
 
 ### 2.9 Create Test Methods
 
@@ -113,7 +111,7 @@ If the method cannot be run easily in simulation mode, avoid adding extra progra
 
 ![Page 9 Image](image/venus_best_practices_p009_img001.jpeg)
 
-For devices without supported simulation mode, use [[GetSimulationMode()|Reference/Built-In Library Functions#getsimulationmode]] and conditionally skip device commands in simulation.
+For devices without supported simulation mode, use [[GetSimulationMode()|Built-In Library Functions]] and conditionally skip device commands in simulation.
 
 Test extreme cases (for example minimum/maximum sample or plate counts) to mitigate high-risk scenarios before physical runs.
 
@@ -154,15 +152,15 @@ Use this checklist while implementing the process above.
 
 ### 4.1 Control Flow
 
-- Use `if` / `if...else` for explicit branching and guard conditions: [[Conditional Statements|Essentials/Controlling Program Flow#using-conditional-statements]]
-- Prefer loops over copy/paste repetition: [[Loops|Essentials/Controlling Program Flow#using-repetition-or-loops]]
-- Use `break` for clear early-exit behavior in loops: [[break|Essentials/Controlling Program Flow#using-break-statements]]
-- For parallelizable independent operations, use threaded function entry points carefully: [[Parallelism|Essentials/Controlling Program Flow#parallelism]]
+- Use `if` / `if...else` for explicit branching and guard conditions: [[Conditional Statements|Controlling Program Flow#using-conditional-statements]]
+- Prefer loops over copy/paste repetition: [[Loops|Controlling Program Flow#using-repetition-or-loops]]
+- Use `break` for clear early-exit behavior in loops: [[break|Controlling Program Flow#using-break-statements]]
+- For parallelizable independent operations, use threaded function entry points carefully: [[Parallelism|Controlling Program Flow#parallelism]]
 
 ### 4.2 Method Structure and Tracing
 
-- Keep one clear entry point (`method`) and modular helper functions: [[Writing Methods|Essentials/Writing Methods]]
-- Trace milestones, key computed values, and sub-method boundaries: [[Tracing|Essentials/Writing Methods#tracing]]
+- Keep one clear entry point (`method`) and modular helper functions: [[Writing Methods|Writing Methods]]
+- Trace milestones, key computed values, and sub-method boundaries: [[Tracing|Writing Methods#tracing]]
 
 ### 4.3 Error Handling
 
@@ -170,7 +168,7 @@ Use this checklist while implementing the process above.
 - Use `resume next` only where continuation is intentional and safe
 - Clear and inspect `err` state in handlers
 
-Reference: [[Understanding User-Defined Error Handling|Essentials/Understanding User-Defined Error Handling]].
+Reference: [[Understanding User-Defined Error Handling|Understanding User-Defined Error Handling]].
 
 ### 4.4 Automation (if applicable)
 
@@ -178,4 +176,4 @@ Reference: [[Understanding User-Defined Error Handling|Essentials/Understanding 
 - Use/validate properties and methods with explicit flow guards
 - Release object references in special cases where explicit cleanup is required
 
-Reference: [[Using Automation|Essentials/Using Automation]].
+Reference: [[Using Automation|Using Automation]].

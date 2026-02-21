@@ -1,5 +1,3 @@
-# Data Types
-
 HSL provides elementary data types for declaring variables and working with data. This page covers all built-in types, their usage, and how they differ from automation types used in COM interop.
 
 ---
@@ -288,8 +286,8 @@ The elementary data types are divided in two groups:
 | Type | Description |
 |------|-------------|
 | `variable` | A loosely-typed variable that can hold integers, floats, strings, or booleans. The type is determined by the value assigned. |
-| `sequence` | A collection of labware positions used for pipetting operations. Has special [[element functions|Reference/Built-In Element Functions]] for iteration. |
-| `string` | A sequence of characters enclosed in double quotes. Supports [[element functions|Reference/Built-In Element Functions]]. |
+| `sequence` | A collection of labware positions used for pipetting operations. Has special [[element functions|Data Element Functions]] for iteration. |
+| `string` | A sequence of characters enclosed in double quotes. Supports [[element functions|Data Element Functions]]. |
 | `device` | Represents an instrument (e.g., ML_STAR) and its deck layout. Provides access to sequences and instrument commands. |
 | `dialog` | Used for creating input/output dialog boxes to interact with users. |
 | `object` | An automation object (COM object) for interacting with external applications and libraries. |
@@ -302,7 +300,7 @@ The elementary data types are divided in two groups:
 
 ## Objects
 
-In HSL, objects are collections of [[data elements|Essentials/Data Element Functions#data-elements]] and [[element functions|Reference/Built-In Element Functions]]. An element function is a function that is a member of an object (e.g., `device.GetSequence("SomeSequence")`), and a data element is a value that is a member of an object (e.g., `device.SomeSequence`).
+In HSL, objects are collections of [[data elements|Data Element Functions#data-elements]] and [[element functions|Data Element Functions]]. An element function is a function that is a member of an object (e.g., `device.GetSequence("SomeSequence")`), and a data element is a value that is a member of an object (e.g., `device.SomeSequence`).
 
 ---
 
@@ -678,7 +676,7 @@ text = "Count from " + IStr(start) + " to " + IStr(end);
 
 ## String Data Type
 
-Strings are delineated by double quotation marks. A string is an object with special [[element functions|Reference/Built-In Element Functions]].
+Strings are delineated by double quotation marks. A string is an object with special [[element functions|Data Element Functions]].
 
 **Valid strings:**
 ```csharp

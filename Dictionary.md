@@ -1,5 +1,3 @@
-# Dictionary
-
 This dictionary provides definitions for acronyms, technical terms, and abbreviations used throughout the HSL/VENUS documentation.
 
 ---

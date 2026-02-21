@@ -1,7 +1,3 @@
-# Scheduler
-
-## Overview
-
 The HSL Scheduler is a powerful component for managing complex laboratory workflows involving multiple instruments and resources. It enables automated scheduling and execution of laboratory methods while handling resource allocation, timing constraints, and dynamic rescheduling.
 
 This documentation covers all aspects of the Scheduler including:
@@ -642,7 +638,7 @@ schedule;  // Schedules all tasks in state notScheduled or unscheduled
 
 ### Remark
 
-Any sched\_statements in an abort handler registered via [[RegisterAbortHandler( )|Reference/Built-In Library Functions]] are ignored (i.e., additional tasks cannot be activated when a workflow is being aborted.
+Any sched\_statements in an abort handler registered via [[RegisterAbortHandler( )|Built-In Library Functions]] are ignored (i.e., additional tasks cannot be activated when a workflow is being aborted.
 
 ### Scheduling Control Example 1
 
@@ -987,4 +983,4 @@ When developing methods that include timer-driven waits, use development-safe se
 - In development or simulation, use very short timer values (for example 1 second) to validate logic quickly.
 - Assign timer durations conditionally using variables so development/simulation and production timing can share the same method structure.
 - Validate both timer set and timer wait behavior under simulation before full runtime testing.
-- If simulation scaling is used, coordinate with [[GetTimeScaleFactor() / SetTimeScaleFactor()|Reference/Built-In Library Functions#gettimescalefactor]] and simulation mode checks.
+- If simulation scaling is used, coordinate with [[GetTimeScaleFactor() / SetTimeScaleFactor()|Built-In Library Functions]] and simulation mode checks.

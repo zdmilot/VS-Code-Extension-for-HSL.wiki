@@ -1,26 +1,16 @@
-# Using Automation
-
-When using Automation, components are integrated
-in an HSL method in a way that appears seamless. Working with objects
-through Automation is similar to working with objects in HSL itself in
-that users set and retrieve the objects properties and apply its functions.
+When using Automation, components are integrated in an HSL method in a way that appears seamless. Working with objects through Automation is similar to working with objects in HSL itself in that users set and retrieve the objects properties and apply its functions.
 
 To use Automation in HSL:
 
 1. refer to the components object library.
-2. Create an instance of a class that defines an object in the components
-   object library by using its [[CreateObject()|Reference/Built-In Element Functions#createobject]] function
-   and assign it to an object variable.
+2. Create an instance of a class that defines an object in the components object library by using its [[CreateObject()|Data Element Functions]] function and assign it to an object variable.
 
-   Example:
+Example:
 
 ```csharp
    // declare objects
    object outlook;
    object mail;
-   ```
-
-```csharp
    // create objects
    outlook.CreateObject("Outlook.Application");
    mail = outlook.CreateItem(outlook.olMailItem);
@@ -38,7 +28,7 @@ To use Automation in HSL:
    mail.Send();
    ```
 4. Release the memory that was allocated to the object variable by
-   using its [[ReleaseObject()|Reference/Built-In Element Functions#releaseobject]] function.  
+   using its [[ReleaseObject()|Data Element Functions]] function.  
    (only needed in special situations, see notes below)
 
    Example:
@@ -53,7 +43,7 @@ Notes:
 
 * HSL supports the automation types listed in [Automation Types](#automation-types) below.
 * To intercept the events launched by an Automation component in HSL (see [Working with Events](#working-with-events) below).
-* The created objects are automatically released in HSL when the last object reference runs out of scope. Explicit release is only needed in special situations (see [[ReleaseObject()|Reference/Built-In Element Functions#releaseobject]] function).
+* The created objects are automatically released in HSL when the last object reference runs out of scope. Explicit release is only needed in special situations (see [[ReleaseObject()|Data Element Functions]] function).
 
 ---
 
@@ -65,15 +55,12 @@ To intercept the events launched by an Automation component in HSL, perform thes
 
 1.) Consult the components object library.
 
-2.) Create an instance of a class that defines an object in the components object library by using its [[CreateObject()|Reference/Built-In Element Functions#createobject]] function and assign it to an object variable. Set the value of the parameter `withEvents` to `hslTrue`.
+2.) Create an instance of a class that defines an object in the components object library by using its [[CreateObject()|Data Element Functions]] function and assign it to an object variable. Set the value of the parameter `withEvents` to `hslTrue`.
 
 ```csharp
 // declare objects
 variable withEvents(hslTrue);
 object outlook;
-```
-
-```csharp
 // create objects
 outlook.CreateObject("Outlook.Application", withEvents);
 ```

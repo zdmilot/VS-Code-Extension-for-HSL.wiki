@@ -1,5 +1,3 @@
-# Errors
-
 ## Syntax Errors
 
 | Error Name | Description | Example |

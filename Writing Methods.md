@@ -1,5 +1,3 @@
-# Writing Methods
-
 The Hamilton Standard Language is written in text format, and is organized into [[statements|Essentials/Syntax#statements]], [[blocks|Essentials/Syntax#translation-units]] consisting of related sets of statements, [[functions|Essentials/Functions]], one [[method|#method]], and [[comments|Essentials/Syntax#comments]]. Within a statement, use [[variables|Essentials/Data Types#declaring-variables]], immediate data such as strings and numbers, and expressions.
 
 The following diagram shows the general structure of an HSL program:

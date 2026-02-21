@@ -1,5 +1,3 @@
-# Syntax
-
 This page covers practical HSL syntax: program structure, variable placement rules, comments, special characters, and statement types. For data types and their modifiers, see [[Data Types|Essentials/Data Types]]. For function definitions, see [[Functions|Essentials/Functions]].
 
 ---
