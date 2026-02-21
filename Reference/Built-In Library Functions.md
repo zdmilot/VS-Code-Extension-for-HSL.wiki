@@ -70,6 +70,172 @@ functions are:
 | Translate(  text) | This function handles translation of a text. If there exists a translation of the text given by the text parameter, the function returns the translated string, else the original text is returned.   Parameter text  The text to translate (string).   Return Returns the translated text if available, else returns the original text.   Example Assume that the method was written in English and the parameter `text` holds the English phrase "This is an English text".   ``` variable text; variable translatedText; text = "This is an English text";  translatedText = Translate(text); ```     If for example a German translation of the method's texts like "This is an English text" is available and the language is set to German, the function `Translate()` returns the translated phrase "Dies ist ein deutscher Text".  If no translation is found, `Translate()` returns the original phrase "This is an English text". |
 | GetDeviceRef(  systemDeckLayoutName, instrumentDeckName)    GetDeviceRef(  instrumentKeyName) | Returns a reference to the global device with the specified system deck layout file name and contained instrument deck name. Parameter systemDeckLayoutName  The name of a system deck layout file (.lay) containing one or more single deck layouts (string; can be empty). The name of the system deck layout file can be relative or absolute.  The system deck layout file is searched in the following directories in the following sequence:   1. In the same directory of the file that contains    the declaration of the device object, and then in the directories of whatever    files that include that file. 2. In the directory that is listed under the registry    key Methods. 3. In the directory that is listed under the registry    key Library. 4. In the directories that are listed in the PATH    environment variable.   If the name of the system deck layout file is empty, the first device with a matching instrument deck name contained in its system deck layout file is returned.    instrumentDeckName  The name of a particular deck layout of in the system deck (string).    instrumentKeyName  The key name of an instrument registered in the registry (string). Return The reference to the global device with the specified system deck layout file name and contained instrument deck name if the function succeeds, otherwise the element function device.IsNullDevice( ) returns hslTrue. Example  ``` device ML_STAR("SystemLayout.lay", "ML_STAR", hslTrue); //... function MyFunc() void {     device ML_STAR_Ref("", "", hslTrue);     ML_STAR_Ref = GetDeviceRef("SystemLayout.lay", "ML_STAR");     if (!ML_STAR_Ref.IsNullDevice())     {         //...     }     //... } ``` |
 
+---
+
+## MessageBox Examples
+
+The message box function displays a message to the user. By default, the message box displays an OK button and is modal. An optional third parameter enables the specification of any combination of predefined icons and buttons.
+
+### Example: Confirmation Dialog
+
+```csharp
+variable type, answer;
+string message, title;
+
+message = "Abort the method ?";
+title = "Method : CreateElisa.hsl";
+type = hslYesNo | hslExclamation;
+
+answer = MessageBox(message, title, type);
+if (hslYes == answer)
+    abort;
+```
+
+---
+
+## InputBox Examples
+
+The input box provides a text field to enter an answer in response to the prompt. The input box displays an OK button, and it is modal. Enter a value and select OK to close the box and continue.
+
+### Example: User Name Input
+
+```csharp
+string user;
+user = InputBox("Enter your name here:", "Input Box", "s");
+```
+
+---
+
+## Shell Function Examples
+
+The Shell function consists of these arguments:
+
+* The program to be started (including any command-line options)
+* The style of the window the program runs in (for graphical user interface programs)
+* The concurrency of the program to start (i.e., a program started with concurrency 'hslAsynchronous' might not finish executing before the statements following the Shell Function are executed)
+
+### Example 1: Synchronous Execution Loop
+
+```csharp
+method Main()
+{
+    variable pgmIndex;    // program index
+    variable retVal;      // return value
+    variable windowStyle; // window style
+    variable concurrency; // concurrency
+    string pgmName;       // the name of the program to execute
+    string cmdLine;       // command-line options
+    string pathname;      // the name of the program to execute and
+    // any command-line options
+
+    windowStyle = hslShow;
+    concurrency = hslSynchronous;
+    pgmName = "C:\\PROGRAM FILES\\HAMILTON\\BIN\\HXRUN.EXE ";
+    cmdLine = "/T C:\\PROGRAM FILES\\HAMILTON\\METHODS\\T092";
+    pathname = pgmName + cmdLine;
+
+    for (pgmIndex = 0; pgmIndex < 4; pgmIndex++)
+    {
+        Trace("Running program ", pathname + IStr(pgmIndex));
+        retVal = Shell(pathname + IStr(pgmIndex), windowStyle, concurrency);
+        if (retVal == 0)
+        {
+            string errorMessage;
+            errorMessage = "Failed to start program ";
+            errorMessage = errorMessage + pathname;
+            errorMessage = errorMessage + IStr(pgmIndex);
+            MessageBox(errorMessage, "ERROR", hslError);
+            break;
+        }
+    }
+}
+```
+
+### Example 2: Asynchronous Fork/Join Pattern
+
+```csharp
+function Fork(string programs[])
+{
+    variable i(0);                         // program index
+    variable windowStyle(hslShow);         // window style
+    variable concurrency(hslAsynchronous); // concurrency
+    event events[];                        // synchronization events
+    variable retVal(0);
+
+    Trace("+Fork");
+
+    events.SetSize(programs.GetSize());
+
+    for (i = 0; i < programs.GetSize(); i++)
+    {
+        Trace("Starting program ", programs[i]);
+        retVal = Shell(programs[i], windowStyle, concurrency, events[i]);
+        if (0 == retVal)
+        {
+            Trace("Shelling out program ", programs[i], " failed");
+            events[i].SetEvent();
+        }
+    }
+
+    Trace("-Fork");
+
+    return(events);
+}
+
+function Join(event events[])
+{
+    variable i(0);        // event index
+    variable timeout(60); // timeout in seconds
+
+    Trace("+Join");
+
+    for (i = 0; i < events.GetSize(); i++)
+    {
+        Trace("Waiting for event ", events[i]);
+        if (0 == events[i].WaitEvent(timeout))
+        {
+            Trace("Waiting for event ", events[i], " failed");
+        }
+        timeout = 10;
+    }
+
+    Trace("-Join");
+}
+
+method Main()
+{
+    variable i(0);          // program index
+    variable nubrOfPgms(4); // number of programs to execute asynchronously
+    string programs[](4);   // names of programs to execute asynchronously
+    event events[](4);      // synchronization events
+    string cmdLine;         // command-line options
+    string pathname;        // name of program to execute and any
+    // command-line options
+    string pgmName;         // the name of the program to execute
+
+    Trace("+Main");
+
+    pgmName = "C:\\PROGRAM FILES\\HAMILTON\\BIN\\HXRUN.EXE ";
+    cmdLine = "/t C:\\PROGRAM FILES\\HAMILTON\\METHODS\\T0387_";
+    pathname = pgmName + cmdLine;
+
+    for (i = 0; i < nubrOfPgms; i++)
+        programs[i] = pathname + IStr(i+1);
+
+    events = Fork(programs);
+
+    // ...
+
+    Join(events);
+
+    // ...
+
+    Trace("-Main");
+}
+```
+
+---
+
 Structure containing the configuration and time-out information, respectively:
 
 ```csharp

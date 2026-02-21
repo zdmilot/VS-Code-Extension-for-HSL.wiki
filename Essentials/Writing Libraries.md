@@ -11,7 +11,7 @@ An HSL Library consits of three groups of files:
 ### HSL Source File(s)
 
 The structure of an HSL source file, for example MyLibrary.hsl, should look like this:
-
+```csharp
 //--------------------------------------------------------------------------------------------------------------------------------------
 
 // Place a unique and predictable (internal) include guard around the contents of each HSL
@@ -20,10 +20,10 @@ The structure of an HSL source file, for example MyLibrary.hsl, should look like
 
 //--------------------------------------------------------------------------------------------------------------------------------------
 
-```csharp
+
 #ifndef __MyLibrary_hsl__
 #define __MyLibrary_hsl__ 1
-```
+
 
 //--------------------------------------------------------------------------------------------------------------------------------------
 
@@ -39,9 +39,7 @@ The structure of an HSL source file, for example MyLibrary.hsl, should look like
 
 //--------------------------------------------------------------------------------------------------------------------------------------
 
-```csharp
 //device ML_STAR;
-```
 
 //--------------------------------------------------------------------------------------------------------------------------------------
 
@@ -73,9 +71,7 @@ The structure of an HSL source file, for example MyLibrary.hsl, should look like
 
 //--------------------------------------------------------------------------------------------------------------------------------------
 
-```csharp
 //#define HSL_RUNTIME 1
-```
 
 //--------------------------------------------------------------------------------------------------------------------------------------
 
@@ -83,9 +79,8 @@ The structure of an HSL source file, for example MyLibrary.hsl, should look like
 
 //--------------------------------------------------------------------------------------------------------------------------------------
 
-```csharp
 #ifndef HSL_RUNTIME // Parser constant, always defined at run-time, but not at edit-time.
-```
+
 
 //--------------------------------------------------------------------------------------------------------------------------------------
 
@@ -101,7 +96,6 @@ The structure of an HSL source file, for example MyLibrary.hsl, should look like
 
 //--------------------------------------------------------------------------------------------------------------------------------------
 
-```csharp
 namespace MyNamespace            // This will prevent clashing of variable and function names across libraries.
 {
     function MyFunction( // Interface function definition with an empty implementation.
@@ -110,11 +104,8 @@ namespace MyNamespace            // This will prevent clashing of variable and f
         variable& aVariable)
     {}
 }
-```
-
-```csharp
 #endif // HSL_RUNTIME
-```
+
 
 //--------------------------------------------------------------------------------------------------------------------------------------
 
@@ -122,7 +113,7 @@ namespace MyNamespace            // This will prevent clashing of variable and f
 
 //--------------------------------------------------------------------------------------------------------------------------------------
 
-```csharp
+
 #ifdef HSL_RUNTIME               // Parser constant, always defined at run-time, but not at edit-time.
 namespace MyNamespace            // This will prevent clashing of variable and function names across libraries.
 {
@@ -137,9 +128,7 @@ namespace MyNamespace            // This will prevent clashing of variable and f
 
         //...
     }
-```
-
-```csharp
+    
     static function HelperFunc1( // Static helper Function, not exported to the Method Editor.
         device& ML_STAR,
         sequence& aSequence,
