@@ -2,19 +2,18 @@ HSL has a full range of operators, including arithmetic, logical, bit-wise, and 
 
 | Symbol | Operator | Associativity |
 |---|---|---|
-| `=` | assignment | right |
-| `||` | logical OR | left |
-| `&&` | logical AND | left |
-| `|` | bitwise OR | left |
-| `&` | bitwise AND | left |
-| `==`  `!=` | equal, not equal | left |
-| `<`  `<=`  `>`  `>=` | comparison | left |
-| `+`  `-` | add, subtract | left |
-| `*`  `/`  `%` | multiply, divide, remainder | left |
-| `^` | power | right |
-| `!` | logical not | right |
-| `-` | unary minus | right |
-| `++`  `--` | increment, decrement | left |
+| <code>&#124;&#124;</code><br><code>&amp;&amp;</code><br><code>&#124;</code><br><code>&amp;</code> | logical OR<br>logical AND<br>bitwise OR<br>bitwise AND | left<br>left<br>left<br>left |
+| <code>&lt;</code><br><code>&lt;=</code><br><code>==</code><br><code>!=</code><br><code>&gt;=</code><br><code>&gt;</code> | less than<br>less than or equal to<br>equal<br>not equal<br>greater than or equal to<br>greater than | left<br>left<br>left<br>left<br>left<br>left |
+| <code>%</code> | remainder | left |
+| <code>+</code><br><code>-</code> | add<br>subtract | left<br>left |
+| <code>*</code><br><code>/</code> | multiply<br>divide | left<br>left |
+| <code>!</code> | not | right |
+| <code>^</code> | power | right |
+| <code>-</code> | unary minus operator | right |
+| <code>++</code><br><code>--</code> | increment<br>decrement | left<br>left |
+| <code>=</code> | assignment | right |
+
+## Operator Precedence
 
 ## Operator Precedence
 
