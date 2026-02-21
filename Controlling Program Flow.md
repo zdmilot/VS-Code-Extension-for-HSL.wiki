@@ -6,7 +6,7 @@ HSL provides control structures for a range of possibilities. The simplest contr
 
 ### Using Conditional Statements
 
-HSL supports [[if|Essentials/Syntax#selection-ifelse]] and [[if...else|Essentials/Syntax#selection-ifelse]] conditional statements. if statements test a condition, and if the condition meets the test, some HSL code written by the programmer is executed. (In the if...else statement, different code is executed if the condition fails the test.) The simplest form of an if statement can be written entirely on one line, but multi-line if and if...else statements are much more common.
+HSL supports [if](Syntax#selection-ifelse) and [if...else](Syntax#selection-ifelse) conditional statements. if statements test a condition, and if the condition meets the test, some HSL code written by the programmer is executed. (In the if...else statement, different code is executed if the condition fails the test.) The simplest form of an if statement can be written entirely on one line, but multi-line if and if...else statements are much more common.
 
 The following examples demonstrate the syntax that can be used with if and if...else statements. The first example shows the simplest kind of Boolean test. If (and only if) the item between the parentheses evaluates to true, the statement or block of statements after the if is executed.
 
@@ -26,7 +26,7 @@ if ((first() == 0) || (second() == 0))
 
 ### Using Repetition, or Loops
 
-There are several ways to execute a statement or block of statements repeatedly. In general, repetitive execution is called looping. It is typically controlled by a test of some variable whose value is changed each time the loop is executed. HSL supports many types of loops: [[for|Essentials/Syntax#iteration]] loops, [[while|Essentials/Syntax#iteration]] loops, and the [[loop|Essentials/Syntax#iteration]] statement.
+There are several ways to execute a statement or block of statements repeatedly. In general, repetitive execution is called looping. It is typically controlled by a test of some variable whose value is changed each time the loop is executed. HSL supports many types of loops: [for](Syntax#iteration) loops, [while](Syntax#iteration) loops, and the [loop](Syntax#iteration) statement.
 
 #### Using for Loops
 
@@ -59,7 +59,7 @@ Ml_Star.StandardTips++;
 
 #### Using while Loops
 
-The while loop is very similar to a for loop. The difference is that a while loop does not have a built-in counter variable or an update expression. If there are already a changing condition that is reflected in the value assigned to a variable, and if this condition is used to control repetitive execution of a statement or block of statements, use a while loop.
+The while loop is very similar to a for loop. The difference is that a while loop does not have a built-in counter variable or an update expression. If a changing condition is already reflected in a variable value, and that condition controls repeated execution of statements, use a while loop.
 
 ```csharp
 device Ml_Star("SystemLayout.lay", "ML_STAR", hslTrue);
@@ -82,7 +82,7 @@ Ml_Star.StandardTips++;
 
 #### Using break Statements
 
-HSL provides a statement, [[break|Essentials/Syntax#jump-statements]], which can be used to stop the execution of a loop if some condition (presumably special) is met.
+HSL provides a statement, [break](Syntax#jump-statements), which can be used to stop the execution of a loop if some condition (presumably special) is met.
 
 ```csharp
 for (index = 0; index < length; index++)
@@ -103,7 +103,7 @@ HSL supports parallel execution through threading, allowing multiple operations 
 * The units of parallel execution are functions.
 * Any data has to be passed into a function that a new thread is to execute by global variables.
 * Threads are synchronized by events, or timers, or by calling the Join function.
-* Events are the only objects that allow one thread mutually exclusive access to a resource (data).
+* Events are the only objects that allow one thread to have mutually exclusive access to a resource (data).
 
 ### Example
 

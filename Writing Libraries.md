@@ -1,4 +1,6 @@
-An HSL Library consits of three groups of files:
+An HSL library consists of three groups of files:
+
+### HSL source files
 
  - [HSL source file(s)](#hsl-source-files) (mandatory; file extensions hsl, hs\_, sub)
 
@@ -150,7 +152,7 @@ To provide help for an HSL Library, create the following files:
  - a [project file](#project-file) using Microsoft Help Workshop (file extension hpj)
 
  - a [contents file](#contents-file) using Microsoft Help Workshop (file extension cnt)
-with a three-letter laguage string:
+with a three-letter language string:
 
  - Deu  German
 
@@ -176,7 +178,7 @@ MyLibrary
 ```
 MyLibrary, in the namespace MyNamespace, provides the following functions:
 
-`[[MyFunction|Writing Libraries]]`
+`[MyFunction](Writing Libraries#myfunction)`
 
 | Function | Description |
 | MyFunction(   device& ML\_STAR,   sequence& aSequence,   variable& aVariable) | MyFunction does ...      Parameter:  ML\_STAR  The pipetting device (a Microlab STAR).    aSequence  A sequence.    aSequence  A variable (integer, string, or float).    Return:  MyFunction returns ... |
@@ -243,9 +245,9 @@ To get the help file MyLibraryEnu.hlp, the project file must be compiled in the 
 
 ### Bitmap files
 
-Each library can have its own bitmap (width = 32 pixels, height = 32 pixels). The name of the librarys bitmap file ( MyLibrary.bmp in the example) must be the name of the library.
+Each library can have its own bitmap (width = 32 pixels, height = 32 pixels). The name of the library's bitmap file (MyLibrary.bmp in the example) must be the name of the library.
 
-Even each individual function inside a library can have its own bitmap (width = 32 pixels, height = 32 pixels). The name of the functions bitmap file must be the name of the library followed by a period (.) and the name of the function (MyLibrary.MyFunction.bmp in the example).
+Each individual function inside a library can also have its own bitmap (width = 32 pixels, height = 32 pixels). The name of the functions bitmap file must be the name of the library followed by a period (.) and the name of the function (MyLibrary.MyFunction.bmp in the example).
 
 Bitmap file template:
 

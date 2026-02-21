@@ -1,4 +1,16 @@
-HSL provides elementary data types for declaring variables and working with data. This page covers all built-in types, their usage, and how they differ from automation types used in COM interop.
+HSL provides elementary data types for declaring variables and working with data. This page explains the built-in types, how scope and naming affect correctness, and how HSL data types differ from COM automation types.
+
+## At a Glance
+
+If you are new to HSL, read in this order:
+
+1. **Elementary Data Types** - what you can declare
+2. **Declaring Variables** - how to declare and initialize correctly
+3. **Arrays** - fixed-size vs dynamic arrays and reference behavior
+4. **Type Conversion / Number / String / Booleans** - value rules and conversions
+5. **Predefined Constants / Reserved Keywords** - names and constants you must not redefine
+
+For quick lookup, jump directly to the section you need.
 
 ---
 
@@ -264,7 +276,7 @@ HSL has two distinct type systems that serve different purposes:
 | Concept | Purpose | Description |
 |---------|---------|-------------|
 | **Data Types** | HSL's native type system | Built-in types like `variable`, `sequence`, `device`, `timer`, etc. used for declaring variables and objects in HSL code |
-| **Automation Types** | COM/OLE interoperability | VT_* types (VT_BSTR, VT_DISPATCH, etc.) that define how HSL maps to external COM objects. See [[Automation Types|Essentials/Using Automation#automation-types]] for the full mapping table |
+| **Automation Types** | COM/OLE interoperability | VT_* types (VT_BSTR, VT_DISPATCH, etc.) that define how HSL maps to external COM objects. See [Automation Types](Data Element Functions#automation-types) for the full mapping table |
 
 ---
 
@@ -272,12 +284,12 @@ HSL has two distinct type systems that serve different purposes:
 
 The following elementary data types are available: `variable`, `sequence`, `string`, `device`, `dialog`, `object`, `timer`, `event`, `file`, `resource`, `error`, `char`, `short`, `long`, and `float`.
 
-The elementary data types are divided in two groups:
+The elementary data types are divided into two groups:
 
 | Group | Types | Usage |
 |-------|-------|-------|
-| **type** | `variable`, `sequence`, `string`, `device`, `dialog`, `object`, `timer`, `event`, `file`, `resource` | Can only be defined directly, not in vectors and structures |
-| **storage** | `char`, `short`, `long`, `float` | Can only be defined in user-defined vectors and structures, not directly |
+| **type** | `variable`, `sequence`, `string`, `device`, `dialog`, `object`, `timer`, `event`, `file`, `resource`, `error` | Declared directly as HSL objects and variables |
+| **storage** | `char`, `short`, `long`, `float` | Used for user-defined vectors and structures (fixed storage layout) |
 
 ---
 
@@ -286,22 +298,22 @@ The elementary data types are divided in two groups:
 | Type | Description |
 |------|-------------|
 | `variable` | A loosely-typed variable that can hold integers, floats, strings, or booleans. The type is determined by the value assigned. |
-| `sequence` | A collection of labware positions used for pipetting operations. Has special [[element functions|Data Element Functions]] for iteration. |
-| `string` | A sequence of characters enclosed in double quotes. Supports [[element functions|Data Element Functions]]. |
+| `sequence` | A collection of labware positions used for pipetting operations. Has special [element functions](Data Element Functions) for iteration. |
+| `string` | A sequence of characters enclosed in double quotes. Supports [element functions](Data Element Functions). |
 | `device` | Represents an instrument (e.g., ML_STAR) and its deck layout. Provides access to sequences and instrument commands. |
 | `dialog` | Used for creating input/output dialog boxes to interact with users. |
 | `object` | An automation object (COM object) for interacting with external applications and libraries. |
 | `timer` | Used to create time delays and schedule events. |
 | `event` | Used for thread synchronization between parallel tasks. |
 | `file` | Used for reading/writing files (text, CSV, Excel, databases) and serial communications. |
-| `resource` | Represents a schedulable resource (e.g., an instrument) in the Scheduler. Has [[element functions|Data Element Functions]] for enabling/disabling units and querying availability. See [[Scheduler]] for details. |
+| `resource` | Represents a schedulable resource (e.g., an instrument) in the Scheduler. Has [element functions](Data Element Functions) for enabling/disabling units and querying availability. See [[Scheduler]] for details. |
 | `error` | Represents runtime error information. |
 
 ---
 
 ## Objects
 
-In HSL, objects are collections of [[data elements|Data Element Functions#data-elements]] and [[element functions|Data Element Functions]]. An element function is a function that is a member of an object (e.g., `device.GetSequence("SomeSequence")`), and a data element is a value that is a member of an object (e.g., `device.SomeSequence`).
+In HSL, objects are collections of [data elements](Data Element Functions#data-elements) and [element functions](Data Element Functions). An element function is a function that is a member of an object (e.g., `device.GetSequence("SomeSequence")`), and a data element is a value that is a member of an object (e.g., `device.SomeSequence`).
 
 ---
 
@@ -677,7 +689,7 @@ text = "Count from " + IStr(start) + " to " + IStr(end);
 
 ## String Data Type
 
-Strings are delineated by double quotation marks. A string is an object with special [[element functions|Data Element Functions]].
+Strings are delineated by double quotation marks. A string is an object with special [element functions](Data Element Functions).
 
 **Valid strings:**
 ```csharp
@@ -716,7 +728,8 @@ Can contain a decimal point, an uppercase `E` for scientific notation, or both.
 172
 1.5
 1.523E-1          // = 0.1523
-0.0001, 1E-4      // equivalent
+0.0001
+1E-4              // equivalent to 0.0001
 0xff              // hexadecimal = 255
 0x37CF            // hexadecimal = 14287
 ```
@@ -755,7 +768,17 @@ isValid = hslFalse;          // Set to false
 if (!isValid) { /* ... */ }  // Evaluates as true (not false = true)
 ```
 
-For more information on comparisons, see [[Controlling Program Flow|Essentials/Controlling Program Flow]].
+For more information on comparisons, see [[Controlling Program Flow|Controlling Program Flow]].
+
+---
+
+## Common Pitfalls
+
+- Always initialize variables before reading them (uninitialized variables are undefined).
+- Use `0.5`, not `.5`, for floating-point literals.
+- Arrays are passed by reference, so function changes affect the caller.
+- Avoid returning arrays that contain references to local objects created with `AddAsLast()`.
+- Do not reuse reserved keywords or predefined constants as variable names.
 
 ---
 
@@ -769,7 +792,7 @@ An integer constant consists of a sequence of numbers (unsigned). It is interpre
 
 ### Floating Point Constants
 
-A floating point constant consists of an integral section, a decimal point, a decimal fraction, the character `E` and an integral exponent with optional sign. Either the digits before the decimal point or the digits after can be omitted, but not both. Either the decimal point or the exponent can be missing, but not both.
+A floating point constant can include a decimal point, an `E` exponent, or both. In HSL examples, an integer part is required before the decimal point (for example, use `0.5` instead of `.5`). The exponent, when present, must be an integer and cannot contain spaces.
 
 ### Character Constants
 
@@ -829,7 +852,7 @@ The following constants are built into HSL and do not need to be defined before 
 |------|-------|---------|
 | `hslTrue` | 1 | True |
 | `hslFalse` | 0 | False |
-| `hslInfinite` | | Infinite time-out value |
+| `hslInfinite` | (predefined) | Infinite time-out value |
 
 ### Dialog Button Constants
 
@@ -924,7 +947,7 @@ The following constants are built into HSL and do not need to be defined before 
 
 | Name | Value | Meaning |
 |------|-------|---------|
-| `HSL_RUNTIME` | | Defined at run-time only, not edit-time |
+| `HSL_RUNTIME` | (predefined) | Defined at run-time only, not edit-time |
 
 #### HSL_RUNTIME Usage
 
@@ -954,15 +977,14 @@ function MthMax(variable number1, variable number2) {}
 
 The `file` type is used for reading and writing data files (text, CSV, Excel, databases) and serial communications. This section provides practical examples of working with files in HSL.
 
-**Remark:**
+> **Note:** This section is intentionally example-heavy. If your goal is only to learn HSL data types, you can skim this section and revisit it when implementing file/database I/O.
 
-For a good design when creating the individual, programmer-defined database, follow these steps:
+**Design recommendations for custom tables:**
 
-One. Rows of cells with only data in them should be organized in a consistent manner so that results for each potential field in the database lines up under each other in the table.
-
-Two. The rows of data should have a heading row at the top. This saves a lot of time when compared to naming each column later used in the database table individually. Follow good naming conventions and avoid spaces or special characters in the field name.
-
-Three. A column with unique row identifiers (key field) should be built into the table.
+1. Keep data rows consistent so each field aligns in the same column.
+2. Add a heading row to avoid manual column naming later.
+3. Include a unique key column for row identification.
+4. Prefer field names without spaces or special characters.
 
 ### Example 1: Microsoft Excel File
 
@@ -1031,7 +1053,7 @@ method Main()
         Trace("pnumber = ", pnumber);
     }
 
-    // add a new record to the adress list
+    // add a new record to the address list
     fname = "Stephan";
     lname = "Gieriet";
     pnumber = 300;
@@ -1060,7 +1082,7 @@ method Main()
 
 Output: Excel file test.xls, table Table1
 
-| FName | Lname | PNumber |
+| FName | LName | PNumber |
 |---|---|---|
 | Beni | Andenmatten | 255 |
 | Rene | Keller | 256 |
@@ -1074,7 +1096,7 @@ Output: Excel file test.xls, table Table1
 Input: Text file test.txt:
 ```
 "FName","LName","PNumber"
-"Beni","Andematten",255
+"Beni","Andenmatten",255
 "Rene","Keller",256
 "Thomas","Benz",257
 "Joerg","Jenal",257
@@ -1084,7 +1106,7 @@ Input: Text file test.txt:
 method Main()
 {
     variable rc(0), row(0);
-    variable fname("FName");.   // column header, first name
+    variable fname("FName");    // column header, first name
     variable lname("LName");    // column header, last name
     variable pnumber("PNumber"); // column header, phone number
 
@@ -1136,7 +1158,7 @@ method Main()
         Trace("pnumber = ", pnumber);
     }
 
-    // add a new record to the adress list
+    // add a new record to the address list
     fname = "Stephan";
     lname = "Gieriet";
     pnumber = 300;
@@ -1166,8 +1188,8 @@ method Main()
 Output: Text file test.txt
 
 ```
-"FName","LName",PNumber"
-"Beni","Andematten",255
+"FName","LName","PNumber"
+"Beni","Andenmatten",255
 "Rene","Keller",256
 "Thomas","Benz",257
 "Joerg","Jenal",257
@@ -1248,16 +1270,16 @@ Output: Table: Employees
 
 ### Example 4: Fundamental Microsoft Jet SQL for HSL
 
-This method demonstrates the basic mechanims of using SQL (Structured Query Language) to work with data in HSL. It delves into using SQL to
+This method demonstrates the basic mechanisms of using SQL (Structured Query Language) to work with data in HSL. It covers:
 
-* Retrieving Records
-* Restricting the Result Set
-* Sorting the Result Set
-* Using Aggregate Functions to Work with Values
-* Updating Records in a Table
-* Grouping Records in a Result Set
-* Inserting Records into a Table
-* Deleting Records from a Table
+- Retrieving records
+- Restricting the result set
+- Sorting the result set
+- Using aggregate functions
+- Updating records in a table
+- Grouping records in a result set
+- Inserting records into a table
+- Deleting records from a table
 
 This method is a good place to start for inexperienced users for querying data with SQL in a database.
 
@@ -1467,7 +1489,7 @@ method Main()
             "SELECT Min(OD) AS [Minimum OD] FROM [FundamentalSQL#txt]");
     Trace(">>>>", "SELECT Min(OD) AS [Minimum OD] FROM [FundamentalSQL#txt]");
     f.ReadRecord();
-    Trace("minimumlOD = ", minimumOD);
+    Trace("minimumOD = ", minimumOD);
     f.RemoveFields();
 
     // To find the maximum value for a column or expression, use
@@ -1549,7 +1571,7 @@ method Main()
 
     // Deleting data in a linked table is not supported by the Text and
     // Excel ISAM driver. In order to delete the record, now insert
-    // in a table (in this exmple the identical table named
+    // in a table (in this example, the identical table named
     // PipettingData) in a Microsoft Jet database.
 
     // There are essentially two methods for adding records to a table.
@@ -1602,7 +1624,7 @@ method Main()
     // to be removed.
 
     // Note: Deleting a record from a table, commonly referred to as action
-    // qurey, does not really open the data source. So, the data source
+    // query, does not really open the data source. So, the data source
     // must not be closed.
 
     f.Open("FundamentalSQL.mdb PipettingData", hslAppend,
@@ -1729,7 +1751,7 @@ The following words are reserved in HSL and cannot be used as variable names. Th
 | `pragma` | `#pragma once` | Parser directive |
 | `once` | `#pragma once` | Include file only once |
 
-See [[Control Directives|Essentials/Syntax#control-directives]] for detailed usage.
+See [Control Directives](Syntax#control-directives) for detailed usage.
 
 ### Scheduler Keywords
 
@@ -1747,7 +1769,7 @@ See [[Control Directives|Essentials/Syntax#control-directives]] for detailed usa
 | `oncanceltask` | Handler for cancelled tasks |
 | `schedulerprompt` | Control scheduler warning dialogs |
 
-See [[Scheduler|Essentials/Scheduler]] documentation for details.
+See [[Scheduler|Scheduler]] documentation for details.
 
 ### Other Keywords
 

@@ -1,4 +1,4 @@
-This page covers practical HSL syntax: program structure, variable placement rules, comments, special characters, and statement types. For data types and their modifiers, see [[Data Types|Essentials/Data Types]]. For function definitions, see [[Functions|Essentials/Functions]].
+This page covers practical HSL syntax: program structure, variable placement rules, comments, special characters, and statement types. For data types and their modifiers, see [[Data Types|Data Types]]. For function definitions, see [[Functions|Functions]].
 
 ---
 
@@ -80,7 +80,7 @@ Control directives are used to control the parser. They generate debug informati
 
 | Directive | Description |
 | --- | --- |
-| `#include cstring` | Inserts the file with the name `cstring` into the input stream of the parser. The current input stream of the parser is stacked and the file with the name `cstring` becomes the new input stream of the parser. The character `eof` brings the paser to close the file with the name `cstring` and to continue the translation with the preceding input stream. Include directives can be nested. The file name specified in cstring can be relative or absolute. The file specified is searched in the following directories in the following sequence:   1. In the same directory of the file that contains the `#include` statement, and then in the directories of whichever files include that file. 2. In the directory that is listed under the registry key Methods. 3. In the directory that is listed under the registry key Library. 4. In the directories that are listed in the PATH environment variable. |
+| `#include cstring` | Inserts the file with the name `cstring` into the parser input stream. The current input stream is stacked, and the file with the name `cstring` becomes the new input stream. When the end of the included file is reached, the parser closes that file and continues translation with the preceding input stream. Include directives can be nested. The file name specified in cstring can be relative or absolute. The file specified is searched in the following directories in the following sequence:   1. In the same directory of the file that contains the `#include` statement, and then in the directories of whichever files include that file. 2. In the directory that is listed under the registry key Methods. 3. In the directory that is listed under the registry key Library. 4. In the directories that are listed in the PATH environment variable. |
 | `#include __filename__ cstring` | Inserts the file with the same name as the file that contains the `#include` statement, but with the extension `cstring` - into the input stream of the parser. Otherwise the directive has the same behavior as the `include` cstring directive. |
 | `#define id constant` | Brings the parser to define the indicated name with the appropriate value in the global scope. The name is considered as pre-defined and cannot be used as l-value. |
 | `#ifdef id` | The `#ifdef` directive, with `#endif` directive, controls compilation of portions of a translation unit. If the identifier after the `#ifdef` is defined, the line group immediately following the `#ifdef` directive is compiled. Otherwise, the line group immediately following the `#ifdef` directive, up to the matching `#endif` directive, won't be compiled. Each `#ifdef` directive in a translation unit must be matched by a closing `#endif` directive. `#ifdef` directives can be nested. |
@@ -272,15 +272,9 @@ multiline comment
 
 ## Special Characters (Escape Sequences)
 
-Use escape sequences for characters that can't be typed directly in strings:
+Use escape sequences for characters that can't be typed directly in strings.
 
-| Escape | Character |
-|--------|-----------|
-| `\n` | Line feed (newline) |
-| `\t` | Horizontal tab |
-| `\'` | Single quote |
-| `\"` | Double quote |
-| `\\` | Backslash |
+For the complete list (single source of truth), see [Escape Sequences](Data Types#escape-sequences) in [[Data Types]].
 
 ```csharp
 f.Open("c:\\temp\\test.hsl", mode);  // Use \\ for backslash
@@ -515,7 +509,7 @@ method Main()
 | L-value is not an array identifier (1) | # L-value is not an array identifier<br><br>The parser detected a data reference that isn't an array. | ```csharp<br>method main()<br>{<br>    variable i;<br>    i[3] = 5; // error 1320: 'i' : l-value is not an array identifier<br>}<br>``` |
 | L-value is structure identifier | The parser detected a data reference that is a structure. | ```csharp<br>method main()<br>{<br>    variable v;<br>    struct<br>    {<br>        long i;<br>    } s;<br>    s = 0;  // error 1322: 's' : l-value is a structure identifier<br>}<br>``` |
 | Layout file not found | The parser could not find the specified layout file. | ```csharp<br>device d("nonExistingLayoutFile.lay", "ML_STAR", hslTrue);<br>// error 1328: cannot open layout file: 'nonExistingLayoutFile.lay'<br>``` |
-| Lexer string buffer overflow | The constant string exceeds the Lexer's string buffer. Split the string into smaler pieces. |  |
+| Lexer string buffer overflow | The constant string exceeds the Lexer's string buffer. Split the string into smaller pieces. |  |
 | Missing assignment | The parser expected an assignment to appear before the specified symbol. | ```csharp<br>debug 1;  // error 1103: missing '=' before number 1<br>``` |
 | Missing closing brace | The parser expected a closing brace to appear before the specified symbol. |  |
 | Missing closing bracket | The parser expected a closing bracket to appear before the specified symbol. | ```csharp<br>long a [10;  // error 1109: missing ']' before symbol ';'<br>``` |
@@ -529,7 +523,7 @@ method Main()
 | Missing semicolon | The parser expected a semicolon to appear before the specified symbol. | ```csharp<br>string posId, labId;<br>posId = "A1"  /* error 1102: missing ';' before identifier 'labId' */<br>labId = "Plate2";<br>``` |
 | Missing statement | The parser expected a statement to appear before the specified symbol. | ```csharp<br>method main()<br>{<br>    variable v;<br>    ?   // error 1112: missing statement before symbol '?'<br>}<br>``` |
 | Must return a value | The specified function<br>must return a value. | ```csharp<br>function f(timer t) variable<br>{<br>    t.SetTimer(2);<br>    t.WaitTimer(hslFalse);<br>} // error 1339: function 'f' must return a value<br>``` |
-| Name too long | The specified name is too long. Enter a shorter name.<br><br>Names cannot be longer than 255 characters (including any [[namespace|Essentials/Data Types#namespaces]] qualifiers). |  |
+| Name too long | The specified name is too long. Enter a shorter name.<br><br>Names cannot be longer than 255 characters (including any [namespace](Data Types#namespaces) qualifiers). |  |
 | Nested comments | The parser detected nested comments. | ```csharp<br>/*<br>A<br>/* B */      // error 1306: can't have nested comments<br>C<br>*/<br>``` |
 | Nested function definition | Function definitions cannot be nested. | ```csharp<br>function f0()<br>{<br>    Trace("+f0");<br>    function f1() // error 1305: can't have nested function definitions<br>    {<br>        return;<br>    }<br>    return;<br>    Trace("-f0");<br>}<br>``` |
 | No method | The method keyword marks the beginning and end of program execution. A HSL program must have one method.<br><br>The method cannot have arguments. | ```csharp<br>function main()<br>{<br>    Trace("main");<br>}<br>// error 1309: no method<br>``` |
@@ -545,7 +539,7 @@ method Main()
 | Redefined identifier | The specified identifier has already been declared. A variable must be specified once in a declaration before it can be used.<br><br>The following examples illustrate this error:<br><br>```csharp<br>{<br>    variable s;<br>    sequence s;         // error 1303: identifier 's' has already been defined<br>}<br><br>function foo(variable v) // error 1303: identifier 'v' has already been defined<br>{<br>    variable v;<br>}<br>``` |  |
 | Redefined method | The method keyword marks the beginning and end of program execution. An HSL program must have exactly one method. | ```csharp<br>method A()<br>{<br>    Trace("A");<br>}<br><br>method B()<br>{<br>    Trace("B");<br>}   // error 1310: method has already been defined<br>``` |
 | Redefined workflow | The workflow keyword marks the beginning and end of program execution. An HSL program can have at most one workflow. | ```csharp<br>workflow A()<br>{<br>    Trace("A");<br>}<br>workflow B()<br>{<br>    Trace("B");<br>}    // error 1340: workflow has already been defined<br>``` |
-| Skipped block intitialization | The initialization of a block is skipped by an onerror goto statement. | ```csharp<br>method Main()<br>{<br>    onerror goto a;<br>    IStr("a");<br>    if (0)<br>    {<br>        a:<br>        {<br>            Trace("a");<br>        } // error 1334: initialization of block is skipped by onerror goto 'a'<br>    }<br>}<br>``` |
+| Skipped block initialization | The initialization of a block is skipped by an onerror goto statement. | ```csharp<br>method Main()<br>{<br>    onerror goto a;<br>    IStr("a");<br>    if (0)<br>    {<br>        a:<br>        {<br>            Trace("a");<br>        } // error 1334: initialization of block is skipped by onerror goto 'a'<br>    }<br>}<br>``` |
 | Syntax error (1) | # Syntax error<br><br>The parser could not determine the meaning of an expression or statement within the source program.<br><br>The parser detected the syntax error at the specified line. | ```csharp<br>var v;  // error 1001: syntax error<br>method Main()<br>{<br>    v = 1;<br>}<br>``` |
 | Syntax error before | The parser could not determine the meaning of an expression or statement within the source program.<br><br>The parser detected the syntax error at the specified line before the specified symbol. | ```csharp<br>method Main()<br>{<br>    variable v;<br>    v = 1 0; // error 1002: syntax error before number 0<br>}<br>``` |
 | Too few arguments | The parser detected a function or an initialization of an object with too few arguments. |  |

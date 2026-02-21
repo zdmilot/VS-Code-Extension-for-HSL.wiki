@@ -1,4 +1,4 @@
-The Hamilton Standard Language is written in text format, and is organized into [[statements|Essentials/Syntax#statements]], [[blocks|Essentials/Syntax#translation-units]] consisting of related sets of statements, [[functions|Essentials/Functions]], one [[method|#method]], and [[comments|Essentials/Syntax#comments]]. Within a statement, use [[variables|Essentials/Data Types#declaring-variables]], immediate data such as strings and numbers, and expressions.
+The Hamilton Standard Language is written in text format, and is organized into [statements](Syntax#statements), [blocks](Syntax#translation-units) consisting of related sets of statements, [functions](Functions), one [method](#method), and [comments](Syntax#comments). Within a statement, use [variables](Data Types#declaring-variables), immediate data such as strings and numbers, and expressions.
 
 The following diagram shows the general structure of an HSL program:
 
@@ -82,9 +82,9 @@ method myMethod                 // Method keyword followed by method name
 
 ### Functions
 
-A function is a collection of HSL statements. Functions can take any number of arguments and return a scalar value of type [[variable|Essentials/Data Types#type-descriptions]], [[string|Essentials/Data Types#type-descriptions]] or [[sequence|Essentials/Data Types#type-descriptions]] or an aggregate value of type [[variable|Essentials/Data Types#type-descriptions]], [[string|Essentials/Data Types#type-descriptions]], [[sequence|Essentials/Data Types#type-descriptions]], [[dialog|Essentials/Data Types#type-descriptions]], [[object|Essentials/Data Types#type-descriptions]], [[timer|Essentials/Data Types#type-descriptions]], [[event|Essentials/Data Types#type-descriptions]] or [[file|Essentials/Data Types#type-descriptions]] (go to [[Returning a value|Essentials/Functions#returning-a-value]] for more information).
+A function is a collection of HSL statements. Functions can take any number of arguments and return a scalar value of type [variable](Data Types#type-descriptions), [string](Data Types#type-descriptions) or [sequence](Data Types#type-descriptions) or an aggregate value of type [variable](Data Types#type-descriptions), [string](Data Types#type-descriptions), [sequence](Data Types#type-descriptions), [dialog](Data Types#type-descriptions), [object](Data Types#type-descriptions), [timer](Data Types#type-descriptions), [event](Data Types#type-descriptions) or [file](Data Types#type-descriptions) (go to [Returning a value](Functions#returning-a-value) for more information).
 
-The following example shows the [[definition of a function|Essentials/Functions#creating-own-functions]], which consists of a block of six statements.
+The following example shows the [definition of a function](Functions#creating-own-functions), which consists of a block of six statements.
 
 ```csharp
 function TrimLeadingZeros    // Function keyword followed by function name
@@ -144,7 +144,7 @@ Most comments should be traced to the log file, especially those that separate d
 
 ### Statements
 
-A [[statement|Essentials/Syntax#statements]] consists of one or more items and symbols on a line. A semicolon terminates a statement.
+A [statement](Syntax#statements) consists of one or more items and symbols on a line. A semicolon terminates a statement.
 
 ```csharp
 count = 5;
@@ -155,16 +155,16 @@ A group of statements that is surrounded by braces { } is called a block. Blocks
 
 ### Comments
 
-An HSL [[comment|Essentials/Syntax#comments]] is written in one of the following ways:
+An HSL [comment](Syntax#comments) is written in one of the following ways:
 
-The `//` (slash, asterisk) characters, followed by any sequence of characters (including new lines), followed by the characters.
+The `/*` (slash, asterisk) characters, followed by any sequence of characters (including new lines), and closed by `*/`, define a multi-line comment.
 
 The `//` (two slashes) characters, followed by any sequence of characters. A new line not immediately preceded by a backslash terminates this form of comment. Therefore, it is commonly called a single-line comment.
 
 ```csharp
 barcodeStr = "12345";
 
-//
+/*
 This is a multi-line comment that explains the preceding code statement.
 The statement assigns a value to the barcodeStr variable. The value, which is contained between the quotation marks, is called a literal. A literal explicitly and directly contains information; it does not refer to the information indirectly. (The quote marks are not part of the literal.)
 */
@@ -172,7 +172,7 @@ The statement assigns a value to the barcodeStr variable. The value, which is co
 
 ### Assignments and Equality
 
-The equals sign (=) is used to indicate the action of assigning a value. For example, a statement could read `count = 5;`, meaning that "Assign the value 5 to the variable `count`," or "`count` takes the value 5." If two values are compared to determine whether they are equal, use a pair of equals signs (==). This is discussed in detail in [[controlling program flow|Essentials/Controlling Program Flow]].
+The equals sign (=) is used to indicate the action of assigning a value. For example, a statement could read `count = 5;`, meaning that "Assign the value 5 to the variable `count`," or "`count` takes the value 5." If two values are compared to determine whether they are equal, use a pair of equals signs (==). This is discussed in detail in [controlling program flow](Controlling Program Flow).
 
 ### Expressions
 
@@ -208,7 +208,7 @@ Default deck names are often unclear. Rename assets so method steps and logs rem
 
 - Prefer descriptive labware names such as `SourcePlate96_01` over auto-generated names.
 - Remove unused sequences to reduce clutter.
-- For custom sequences and variables, follow [[Data Types - Naming Conventions|Essentials/Data Types#naming-conventions]].
+- For custom sequences and variables, follow [Data Types - Naming Conventions](Data Types#naming-conventions).
 - If a system deck belongs to one method, use the method name plus `_layout`.
 - If a system deck supports multiple methods, name it after the process plus `_layout`.
 
@@ -218,7 +218,7 @@ Break long workflows into sub-methods to improve readability and maintenance.
 
 - Keep top-level workflow readable by extracting repeated or complex blocks.
 - Use libraries for reusable capabilities across methods.
-- Follow detailed limits and conventions in [[Writing Libraries - Design Guidelines|Essentials/Writing Libraries#design-guidelines]].
+- Follow detailed limits and conventions in [Writing Libraries - Design Guidelines](Writing Libraries#design-guidelines).
 
 ### User Dialogs
 
@@ -239,4 +239,4 @@ Use defensive file handling to prevent runtime interruptions and data loss.
 - Write outputs first to a local reliable path (for example Hamilton LogFiles path), then copy to network/final destinations.
 - Ensure output directories have confirmed read/write permissions.
 - For file command failures, implement user-facing recovery paths with clear retry/cancel messaging.
-- Integrate explicit runtime handling patterns from [[Understanding User-Defined Error Handling|Essentials/Understanding User-Defined Error Handling]].
+- Integrate explicit runtime handling patterns from [Understanding User-Defined Error Handling](Runtime Errors#user-defined-runtime-error-handling).

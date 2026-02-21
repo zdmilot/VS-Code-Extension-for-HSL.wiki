@@ -39,7 +39,7 @@ Below is a **from-scratch, working VS Code extension plan** for **HSL (Hamilton 
   * deeper flow checks (your `Translate(...)` rule can become type-aware)
   * better parsing (Tree-sitter / Nearley / Chevrotain)
 
-I’ll implement **Phase A fully** below, and I’ll structure it so **Phase B can be dropped in** cleanly.
+**Phase A is implemented fully** below, and the structure allows **Phase B** to be added cleanly.
 
 ---
 

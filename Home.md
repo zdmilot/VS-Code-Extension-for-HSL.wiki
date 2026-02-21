@@ -15,7 +15,7 @@ HSL is the programming language used to author methods and libraries for Hamilto
 
 ## What's in This Wiki?
 
-This wiki is the comprehensive reference for HSL syntax, grammar, usage patterns, and expected file format. Use it both as a learning resource and as the authoritative specification that underpins the extension's language support.
+This wiki is the comprehensive reference for HSL syntax, grammar, usage patterns, and expected file formats. Use it both as a learning resource and as the authoritative specification that underpins the extension's language support.
 
 ---
 
@@ -24,4 +24,4 @@ This wiki is the comprehensive reference for HSL syntax, grammar, usage patterns
 - [[Creating a VS Code Extension (for HSL)]] — Technical notes on how this extension was built.
 - [[A Quick Guide to Getting Started]] — End-to-end process guide for method development.
 - [[Saving and Exporting]] — Standalone best practices for versioning, backups, and package export.
-- [[A Quick Guide to Getting Started]] — Mapping/index page to canonical guidance locations.
+- [[Writing Methods]] — Recommended structure, style, and maintainability practices for HSL methods.
