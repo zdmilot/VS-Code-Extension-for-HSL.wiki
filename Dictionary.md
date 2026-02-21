@@ -226,6 +226,7 @@ This dictionary provides definitions for acronyms, technical terms, and abbrevia
 | **hslOKOnly / hslOKCancel / hslAbortRetryIgnore / hslYesNo / hslYesNoCancel / hslRetryCancel** | Message box button-layout constants. |
 | **hslError / hslQuestion / hslExclamation / hslInformation** | Message box icon-style constants. |
 | **hslDefButton1 / hslDefButton2 / hslDefButton3** | Message box default-button selection constants. |
+| **hslCancelTryContinue** | Error handling constant for cancel-try-continue recovery behavior. |
 
 ---
 

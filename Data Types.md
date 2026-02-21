@@ -282,14 +282,14 @@ HSL has two distinct type systems that serve different purposes:
 
 ## Elementary Data Types
 
-The following elementary data types are available: `variable`, `sequence`, `string`, `device`, `dialog`, `object`, `timer`, `event`, `file`, `resource`, `error`, `char`, `short`, `long`, and `float`.
+The following elementary data types are available: `variable`, `sequence`, `string`, `device`, `dialog`, `object`, `timer`, `event`, `file`, `resource`, `error`, `char`, `short`, `long`, `float`, `uchar`, `ushort`, and `ulong`.
 
 The elementary data types are divided into two groups:
 
 | Group | Types | Usage |
 |-------|-------|-------|
 | **type** | `variable`, `sequence`, `string`, `device`, `dialog`, `object`, `timer`, `event`, `file`, `resource`, `error` | Declared directly as HSL objects and variables |
-| **storage** | `char`, `short`, `long`, `float` | Used for user-defined vectors and structures (fixed storage layout) |
+| **storage** | `char`, `short`, `long`, `float`, `uchar`, `ushort`, `ulong` | Used for user-defined vectors and structures (fixed storage layout) |
 
 ---
 
@@ -422,7 +422,7 @@ struct point
 };
 ```
 
-Structure members use storage types (`char`, `short`, `long`, `float`) and can include fixed-size arrays:
+Structure members use storage types (`char`, `short`, `long`, `float`, `uchar`, `ushort`, `ulong`) and can include fixed-size arrays:
 
 ```csharp
 struct sample
@@ -454,10 +454,13 @@ Fixed-size arrays have a predetermined number of elements and use storage types:
 
 | Storage Type | Description |
 |--------------|-------------|
-| `char` | Array of single characters |
-| `short` | Array of 16-bit integers |
-| `long` | Array of 32-bit integers |
+| `char` | Array of signed 8-bit characters |
+| `short` | Array of signed 16-bit integers |
+| `long` | Array of signed 32-bit integers |
 | `float` | Array of floating-point numbers |
+| `uchar` | Array of unsigned 8-bit characters |
+| `ushort` | Array of unsigned 16-bit integers |
+| `ulong` | Array of unsigned 32-bit integers |
 
 ```csharp
 long arr[10];        // Fixed array of 10 longs
@@ -948,6 +951,8 @@ The following constants are built into HSL and do not need to be defined before 
 | Name | Value | Meaning |
 |------|-------|---------|
 | `HSL_RUNTIME` | (predefined) | Defined at run-time only, not edit-time |
+| `HSL_SCHEDULE` | (predefined) | Defined in scheduling/workflow context |
+| `HSL_ACTION_METHOD` | (predefined) | Defined in action method context |
 
 #### HSL_RUNTIME Usage
 
@@ -970,6 +975,109 @@ function MthMax(variable number1, variable number2) {}
 
 #endif
 ```
+
+### Additional Dialog Button Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslCancelTryContinue` | 6 | Display Cancel, Try Again, and Continue buttons |
+
+### Data Type Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslDate` | "d" | Input value is a date |
+
+### Sequence Position Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslBegin` | (predefined) | Beginning of sequence |
+| `hslEnd` | (predefined) | End of sequence |
+| `hslByLabwareId` | (predefined) | Access by labware identifier |
+| `hslByPositionId` | (predefined) | Access by position identifier |
+
+### Scheduler Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslSchedulingStart` | (predefined) | Use scheduling start time for task activation |
+| `hslLatestTaskStart` | (predefined) | Use latest task start time |
+| `hslLatestTaskEnd` | (predefined) | Use latest task end time |
+| `hslUseDefault` | (predefined) | Use default value for scheduler settings |
+
+### Color Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslWhite` | (predefined) | White color |
+| `hslBlack` | (predefined) | Black color |
+| `hslGray` | (predefined) | Gray color |
+| `hslDarkGray` | (predefined) | Dark gray color |
+| `hslRed` | (predefined) | Red color |
+| `hslDarkRed` | (predefined) | Dark red color |
+| `hslYellow` | (predefined) | Yellow color |
+| `hslDarkYellow` | (predefined) | Dark yellow color |
+| `hslGreen` | (predefined) | Green color |
+| `hslDarkGreen` | (predefined) | Dark green color |
+| `hslCyan` | (predefined) | Cyan color |
+| `hslDarkCyan` | (predefined) | Dark cyan color |
+| `hslBlue` | (predefined) | Blue color |
+| `hslDarkBlue` | (predefined) | Dark blue color |
+| `hslMagenta` | (predefined) | Magenta color |
+| `hslDarkMagenta` | (predefined) | Dark magenta color |
+
+### Serial Communication Constants
+
+#### Parity Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslNoParity` | 0 | No parity |
+| `hslOddParity` | 1 | Odd parity |
+| `hslEvenParity` | 2 | Even parity |
+| `hslMarkParity` | 3 | Mark parity |
+| `hslSpaceParity` | 4 | Space parity |
+
+#### Stop Bit Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslOneStopBit` | 0 | One stop bit |
+| `hslOne5StopBits` | 1 | 1.5 stop bits |
+| `hslTwoStopBits` | 2 | Two stop bits |
+
+#### Handshaking Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslNoHandshaking` | (predefined) | No handshaking |
+| `hslXonXoff` | (predefined) | XON/XOFF software handshaking |
+| `hslRequestToSend` | (predefined) | RTS/CTS hardware handshaking |
+| `hslRequestToSendXonXoff` | (predefined) | Combined RTS/CTS and XON/XOFF |
+
+#### Data Mode Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslBinaryMode` | (predefined) | Binary data mode |
+| `hslASCIIMode` | (predefined) | ASCII data mode |
+
+### Timer Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslStoppable` | (predefined) | Timer can be stopped by user |
+| `hslNotStoppable` | (predefined) | Timer cannot be stopped by user |
+| `hslTimerExpired` | (predefined) | Timer expired normally |
+| `hslTimerStopped` | (predefined) | Timer was stopped by user |
+
+### Sound Constants
+
+| Name | Value | Meaning |
+|------|-------|---------|
+| `hslSoundAlias` | (predefined) | Sound is a system alias |
+| `hslSoundFileName` | (predefined) | Sound is a file name |
 
 ---
 
@@ -1715,10 +1823,13 @@ The following words are reserved in HSL and cannot be used as variable names. Th
 
 | Keyword | Description |
 |---------|-------------|
-| `char` | Single character |
-| `short` | 16-bit integer |
-| `long` | 32-bit integer |
+| `char` | Signed 8-bit character |
+| `short` | Signed 16-bit integer |
+| `long` | Signed 32-bit integer |
 | `float` | Floating-point number |
+| `uchar` | Unsigned 8-bit character |
+| `ushort` | Unsigned 16-bit integer |
+| `ulong` | Unsigned 32-bit integer |
 
 ### Storage Modifiers
 

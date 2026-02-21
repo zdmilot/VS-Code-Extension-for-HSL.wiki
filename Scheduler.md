@@ -918,6 +918,9 @@ The Scheduler allows the following values to be configured using the built-in li
 | SearchingIntervalFactor | 6 | float | Specifies the default factor for the incremental time interval where the scheduler searches a solution for a task as    SearchingInterval = SearchingIntervalFactor \* DurationOfShortestActivity |
 | LogActivityDurations | 0 |  | Indicates whether to log the activity durations at runtime (integer; 0 = don't log, 1 = log; defaults to 1 = log). Logging activity durations is useful to statistically improve the time estimate of the activity durations. |
 | EstimateActivityDurations | 0 |  | Indicates whether to statistically improve the time estimate of the activity durations at runtime (integer; 0 = don't improve time estimate, 1 = improve time estimate; defaults to 1 = improve time estimate). |
+| ProgressChangedInterval | 1000 | long | Specifies the time interval (in milliseconds) at which progress changed events are fired during scheduling. |
+| ShowTaskDialog | 1 | long | Indicates whether to show the task dialog during workflow execution (0 = don't show, 1 = show; defaults to 1 = show). |
+| TimeScaleFactor | 1.0 | float | The time scale factor for simulation mode. When simulation is on, this scales task dependencies and activity durations. Can be adjusted using GetTimeScaleFactor() and SetTimeScaleFactor(). |
 
 ---
 
