@@ -321,6 +321,50 @@ In HSL, objects are collections of [data elements](Data Element Functions#data-e
 
 Variables must be declared before using them. Use the type keywords (`variable`, `sequence`, `string`, `device`, `dialog`, `object`, `timer`, `event`, `file`, or `resource`) to declare.
 
+### Declaration Placement and Block Scope
+
+In HSL, declarations must appear at the start of the **current code block** (the current `{ ... }` scope), before statements in that same block.
+
+- File-level declarations are at the start of file/namespace scope.
+- Function locals are at the start of the function body block.
+- You can introduce a new nested `{ ... }` block inside a function and declare new locals at the top of that inner block.
+
+This means declarations can appear "later" in a function only when they are actually at the start of a **new inner block**.
+
+**Legal: outer block + nested inner block declarations**
+
+```csharp
+function ReadSomething()
+{
+    variable strLine;
+    file f;
+
+    strLine = f.ReadString();
+
+    {
+        variable intReadResult;
+        variable blnSkipRow;
+        variable strCheck;
+        // use inner-block temporaries here
+    }
+}
+```
+
+**Illegal: declaration after statements in the same block**
+
+```csharp
+function ReadSomething()
+{
+    variable strLine;
+    file f;
+
+    strLine = f.ReadString();
+    variable intReadResult;  // invalid in this block
+}
+```
+
+Nested blocks are often used to limit temporary variable scope, avoid name collisions, and keep the outer block namespace clean.
+
 ```csharp
 variable count, less, factor;
 string barcode;

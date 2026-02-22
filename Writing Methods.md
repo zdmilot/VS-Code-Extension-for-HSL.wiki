@@ -101,6 +101,43 @@ function TrimLeadingZeros    // Function keyword followed by function name
 }   // Function body
 ```
 
+### Block Scope for Declarations
+
+Local declarations must be at the top of their **current code block** (`{ ... }`).
+
+- At function level, declare locals before statements in the function body.
+- If you need temporary locals later, create a nested block and declare them at the top of that inner block.
+
+```csharp
+function ReadSomething()
+{
+    variable strLine;
+    file f;
+
+    strLine = f.ReadString();
+
+    {
+        variable intReadResult;
+        variable blnSkipRow;
+        variable strCheck;
+        // use temporary locals only in this block
+    }
+}
+```
+
+```csharp
+function ReadSomething()
+{
+    variable strLine;
+    file f;
+
+    strLine = f.ReadString();
+    variable intReadResult;  // invalid: declaration after statements in same block
+}
+```
+
+Use inner braces to limit scope, reduce name collisions, and keep the surrounding function namespace clean. See [Declaring Variables](Data Types#declaring-variables) for the full rule.
+
 ---
 
 ## Tracing
