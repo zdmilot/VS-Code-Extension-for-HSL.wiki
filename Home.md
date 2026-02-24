@@ -1,27 +1,49 @@
-Welcome to the wiki for the **VS Code Extension for HSL**. This extension brings full grammar and syntax support for [Hamilton Standard Language (HSL)](https://www.hamiltoncompany.com/) into Visual Studio Code, enabling modern editor features such as syntax highlighting, syntax error detection, and seamless integration with AI-powered code editors.
+# HSL (Hamilton) Language Support — Wiki
+
+Welcome to the wiki for the **HSL (Hamilton) Language Support** VS Code extension. This extension provides full language support for **HSL (Hamilton Standard Language)** — the programming language used to control Hamilton liquid handling robots (VANTAGE, STAR, STAR-V, Nimbus, and others). HSL is the scripting backbone of the Hamilton VENUS software environment, and this extension brings modern IDE capabilities to HSL development directly inside VS Code.
 
 ---
 
 ## Why This Extension?
 
-HSL is the programming language used to author methods and libraries for Hamilton liquid-handling robots. Historically, development has been confined to the Hamilton Method Editor. This VS Code extension bridges that gap by providing:
+HSL development has historically been confined to the Hamilton Method Editor. This VS Code extension bridges that gap by transforming VS Code into a powerful HSL editor with:
 
-- **Syntax & grammar definitions** so VS Code can parse `.hsl` files correctly.
-- **Error detection** — syntax errors and runtime error references are documented here to accelerate debugging.
-- **AI code-editor integration** — with a formal grammar available to language models, AI assistants can read, generate, and refactor HSL code more reliably.
-- **Library development support** — everything you need to understand, write, and debug custom HSL libraries in a modern editor.
+- **Syntax highlighting** — full TextMate grammar for HSL keywords, types, operators, comments, strings, preprocessor directives, and more
+- **Intelligent code completion** — auto-complete for 100+ built-in functions, element methods, keywords, and library-discovered functions
+- **Real-time diagnostics** — static analysis that catches common HSL mistakes as you type
+- **Signature help** — parameter hints shown as you type function arguments
+- **Hover documentation** — inline documentation when hovering over function names
+- **Code snippets** — pre-built templates for common HSL patterns
+- **Automatic checksum generation** — Hamilton file validation checksums are updated on every save
+- **Library indexing** — recursive discovery and parsing of all HSL libraries on the machine
+- **AI code-editor integration** — with a formal grammar available to language models, AI assistants can read, generate, and refactor HSL code more reliably
+
+---
+
+## Quick Start
+
+1. Install the extension from the VS Code Marketplace (search for "HSL Language Support" by Zachary Milot)
+2. Open or create a file with a `.hsl`, `.hs_`, or `.sub` extension
+3. Syntax highlighting activates automatically
+4. Press `Ctrl+Space` to explore auto-completions
+5. Type a snippet prefix (e.g. `hslfunc`) and press `Tab` to insert a template
+6. Save the file — the Hamilton checksum is updated automatically
 
 ---
 
 ## What's in This Wiki?
 
-This wiki is the comprehensive reference for HSL syntax, grammar, usage patterns, and expected file formats. Use it both as a learning resource and as the authoritative specification that underpins the extension's language support.
+This wiki serves two purposes:
+
+1. **HSL Reference Guide** — A comprehensive reference for HSL syntax, grammar, data types, operators, control flow, functions, methods, libraries, runtime errors, and file formats. Use it as both a learning resource and the authoritative specification for the language. See the [[HSL Reference Guide]] for the full guide.
+
+2. **VS Code Extension Documentation** — Detailed documentation for every feature, configuration option, and internal mechanism of the extension. See [[HSL VS Code Extension Docs]] for installation, feature guides, and troubleshooting.
 
 ---
 
 ## HSL Fundamentals
 
-Hamilton Standard Language (HSL) is a text-based language organized into statements, blocks, functions, one method entry point, and comments. Inside statements, you work with variables, literals (strings/numbers), and expressions. In many ways, it is C-like, with HSL-specific behavior and rules.
+Hamilton Standard Language (HSL) is a C-like, text-based language organized into statements, blocks, functions, one method entry point, and comments. Inside statements, you work with variables, literals (strings/numbers), and expressions.
 
 - HSL can be used to write either:
 	- **Methods** (single method entry point plus supporting code), or
@@ -36,22 +58,40 @@ For full structure and syntax rules, see [[2. Syntax]]. For method-specific stru
 
 ---
 
-## Conventions
+## How the Extension Was Built
 
-HSL supports several team conventions that are not always compiler-required, but are strongly recommended for readability, maintenance, and editor/tool integration.
+For a detailed, from-scratch walkthrough of how this VS Code extension was designed and implemented — including the TextMate grammar, diagnostics engine, code-completion provider, checksum generation, and more — see [[Creating a VS Code Extension (for HSL)]].
 
-- Naming conventions for variables and parameters are documented in [[3. Data Types]].
-- Method structure and style conventions are documented in [[8. Writing Methods]].
-- Library packaging/help/icon conventions are documented in [[9. Writing Libraries]].
-- Operator, scope, and syntax specifics are documented in [[2. Syntax]] and [[4. Operators]].
+---
 
-Use this page as a high-level index, and the linked pages above for implementation details.
+## Extension Metadata
+
+| Property | Value |
+|----------|-------|
+| **Name** | `hsl-language-support` |
+| **Display Name** | HSL (Hamilton) Language Support |
+| **Publisher** | ZacharyMilot |
+| **Version** | 1.8.3 |
+| **VS Code Engine** | ^1.85.0 |
+| **Categories** | Programming Languages, Linters, Other |
+| **Language ID** | `hsl` |
+| **Activation** | On opening any file with language ID `hsl` |
+| **Repository** | [GitHub](https://github.com/zdmilot/VS-Code-Extension-for-HSL) |
 
 ---
 
 ## Additional Resources
 
+- [[HSL Reference Guide]] — Complete HSL language reference (syntax, types, operators, control flow, functions, errors, and more).
+- [[HSL VS Code Extension Docs]] — Full extension documentation (installation, features, configuration, troubleshooting).
 - [[Creating a VS Code Extension (for HSL)]] — Technical notes on how this extension was built.
 - [[1. A Quick Guide to Getting Started]] — End-to-end process guide for method development.
-- [[12. Saving and Exporting]] — Standalone best practices for versioning, backups, and package export.
+- [[12. Saving and Exporting]] — Best practices for versioning, backups, and package export.
 - [[8. Writing Methods]] — Recommended structure, style, and maintainability practices for HSL methods.
+
+---
+
+## Contributors
+
+- **Zachary Milot** — Author and primary maintainer
+- **Huajiang Wei** — [GitHub](https://github.com/weihuajiang) · [Lab Automation Forum](https://labautomation.io/u/huajiang/summary)
