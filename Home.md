@@ -19,9 +19,39 @@ This wiki is the comprehensive reference for HSL syntax, grammar, usage patterns
 
 ---
 
+## HSL Fundamentals
+
+Hamilton Standard Language (HSL) is a text-based language organized into statements, blocks, functions, one method entry point, and comments. Inside statements, you work with variables, literals (strings/numbers), and expressions. In many ways, it is C-like, with HSL-specific behavior and rules.
+
+- HSL can be used to write either:
+	- **Methods** (single method entry point plus supporting code), or
+	- **Libraries** (reusable functions/constants/variables).
+- HSL provides reserved keywords and predefined constants that cannot be reassigned.
+- Operators are documented in detail in [[4. Operators]].
+- Scope is primarily:
+	- **Global** (accessible throughout the translation unit/program context), and
+	- **Local** (accessible only in the declaring block/function context).
+
+For full structure and syntax rules, see [[2. Syntax]]. For method-specific structure, see [[8. Writing Methods]]. For library structure, see [[9. Writing Libraries]].
+
+---
+
+## Conventions
+
+HSL supports several team conventions that are not always compiler-required, but are strongly recommended for readability, maintenance, and editor/tool integration.
+
+- Naming conventions for variables and parameters are documented in [[3. Data Types]].
+- Method structure and style conventions are documented in [[8. Writing Methods]].
+- Library packaging/help/icon conventions are documented in [[9. Writing Libraries]].
+- Operator, scope, and syntax specifics are documented in [[2. Syntax]] and [[4. Operators]].
+
+Use this page as a high-level index, and the linked pages above for implementation details.
+
+---
+
 ## Additional Resources
 
 - [[Creating a VS Code Extension (for HSL)]] — Technical notes on how this extension was built.
-- [[A Quick Guide to Getting Started]] — End-to-end process guide for method development.
-- [[Saving and Exporting]] — Standalone best practices for versioning, backups, and package export.
-- [[Writing Methods]] — Recommended structure, style, and maintainability practices for HSL methods.
+- [[1. A Quick Guide to Getting Started]] — End-to-end process guide for method development.
+- [[12. Saving and Exporting]] — Standalone best practices for versioning, backups, and package export.
+- [[8. Writing Methods]] — Recommended structure, style, and maintainability practices for HSL methods.

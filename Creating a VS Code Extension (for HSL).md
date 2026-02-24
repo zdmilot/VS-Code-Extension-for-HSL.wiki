@@ -715,7 +715,7 @@ Save the file.
 
 If you are debugging (F5), click the Green Arrow/Reload icon on the small floating debug toolbar (or press Ctrl+Shift+F5).
 
-The "Extension Development Host" window will refresh with your new code. Note: If you only changed the tmLanguage.json (syntax), you usually have to reload the window (Developer: Reload Window in the command palette) to see changes.
+The "Extension Development Host" window will refresh with your new code. Note: If you only changed the tmLanguage.json (2. Syntax), you usually have to reload the window (Developer: Reload Window in the command palette) to see changes.
   </details>
 ---
 
