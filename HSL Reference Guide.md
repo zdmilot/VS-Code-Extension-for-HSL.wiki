@@ -1,184 +1,8 @@
-﻿# 1. A Quick Guide to Getting Started
+# 1. HSL Programming Language Reference
 
-This guide consolidates the full process from **3 The Process** and integrates practical HSL guidance from [[5. Controlling Program Flow|Controlling Program Flow]], [[8. Writing Methods|Writing Methods]], [[10. Runtime Errors|User-Defined Runtime Error Handling]], and [[7. Data Element Functions|Automation Types]].
+This guide is a language-focused reference for HSL syntax, semantics, data types, operators, control flow, functions, and object/data-element APIs.
 
-## 1) Before Programming
-
-Prior to any programming, understand what the project needs as much as possible. Avoid assumptions that can lead to wasted effort and time.
-
-### 1.1 Review the System Configuration
-
-Review the system configuration and discuss with the pre-sales team or system owner. Identify key features, project commitments, and training gaps for the product configuration or included devices. Communicate and address these gaps with management and colleagues.
-
-### 1.2 Review the Requirements
-
-Consider each requirement for the workflow. How will the deck be set up? What is the step-by-step process for completing the method?
-
-Also consider:
-
-- Required throughput versus system capacity
-- Access restrictions from system configuration (for example, systems with more than 8 independent channels may not access all deck locations)
-- Volumes used and corresponding minimum tips, reagents, and consumables
-- Assay parameters such as timing and temperature
-
-Identify any training or knowledge gaps and consult subject matter experts as needed.
-
-### 1.3 Collect Required Labware
-
-Collect required input, output, and intermediate labware. Reuse existing labware definitions whenever possible and create new definitions only when needed. Minimize labware usage where possible.
-
-### 1.4 Identify Liquid Types
-
-List all liquid transfers in the method, including liquid type, volume, and pipetting conditions. Determine which transfers can use existing liquid classes and which require liquid class development.
-
-If liquid class development is required, allocate adequate time and tools. Refer to the **Liquid Handling Reference Guide** (external document) for detailed guidance.
-
-## 2) During Programming
-
-While programming, keep the method understandable for the target user. User-friendly methods are generally more robust and supportable.
-
-### 2.1 Keep it Simple
-
-Do not add functionality beyond workflow requirements. Every extra feature adds complexity, test effort, project scope, and risk.
-
-### 2.2 Make it Readable
-
-Ensure the method is easy to read and interpret by others. Use comments, grouping, variables, and sub-methods consistently, and keep language clear and concise.
-
-Use:
-
-- [Method Organization Best Practices](8. Writing Methods#method-organization-best-practices)
-- [Variable Usage Guidelines](3. Data Types#variable-usage-guidelines)
-- [Sub-Methods and Libraries](8. Writing Methods#sub-methods-and-libraries)
-
-### 2.3 Avoid Copy/Paste Programming
-
-Copy-pasting repeated steps can produce lengthy methods and incorrect settings. For repetition, use loops or sub-methods.
-
-- Loop patterns: [Controlling Program Flow](5. Controlling Program Flow#using-repetition-or-loops)
-- Structure patterns: [Sub-Methods and Libraries](8. Writing Methods#sub-methods-and-libraries)
-
-### 2.4 Keep it Organized
-
-For most small projects, a one-layer structure (method + sub-methods) is enough. For complex projects, consider additional layers.
-
-Two-layer structure:
-
-![Page 8 Image](image/venus_best_practices_p008_img001.png)
-
-Three-layer structure:
-
-![Page 8 Image](image/venus_best_practices_p008_img002.png)
-
-### 2.5 Use Standard Libraries
-
-Follow [Writing Libraries - Design Guidelines](9. Writing Libraries#design-guidelines).
-
-### 2.6 Be Mindful of Method Settings
-
-Use settings such as cLLD and fixed height carefully. Refer to the **Liquid Handling Reference Guide** (external document) for details and best practices.
-
-### 2.7 Avoid Out-of-Bound Inputs
-
-Validate user inputs that can cause volume or sample-count exceptions. Add confirmation checks and enforce variable ranges.
-
-Implementation references:
-
-- Input and flow guards with `if` / `if...else`: [[5. Controlling Program Flow|Controlling Program Flow#using-conditional-statements]]
-- Variable declaration and naming: [[3. Data Types|Data Types#naming-conventions]]
-
-### 2.8 Maintain Version Control
-
-All methods should include a version suffix in the file name (for example `MethodName_v1.1`).
-
-- Saving and naming: [[12. Saving and Exporting|Saving and Exporting#saving]]
-- Method file naming format and examples: [File Naming](12. Saving and Exporting#file-naming)
-- Commented version history: [Method Organization Best Practices](8. Writing Methods#method-organization-best-practices)
-
-### 2.9 Create Test Methods
-
-If the method uses on- or off-deck devices, create simple test methods per device to verify communication, basic control, and labware transport.
-
-These test methods are useful during setup and troubleshooting.
-
-## 3) After Programming
-
-Test in incremental steps to reduce costly repeat runs and thoroughly validate parameters.
-
-### 3.1 Simulate and Review
-
-Use simulation mode to catch programming errors and review generated logs to verify logic under varied conditions.
-
-If the method cannot be run easily in simulation mode, avoid adding extra programming complexity that detracts from the actual runtime operation code.
-
-![Page 9 Image](image/venus_best_practices_p009_img001.jpeg)
-
-For devices without supported simulation mode, use [GetSimulationMode()](6. Functions#built-in-library-functions) and conditionally skip device commands in simulation.
-
-Test extreme cases (for example minimum/maximum sample or plate counts) to mitigate high-risk scenarios before physical runs.
-
-Not all conditions can be tested quickly, so prioritizing higher-risk simulation scenarios is valuable.
-
-### 3.2 Conduct Water Runs
-
-Run and observe water runs to troubleshoot transfer steps. Correct issues and repeat until steps execute properly.
-
-Refer to the **Liquid Handling Reference Guide** (external document) for liquid-transfer methodology.
-
-Ensure the method can complete without errors. Where errors may still occur, implement appropriate automatic recovery.
-
-### 3.3 Test with Actual Liquids
-
-Observe live runs with actual liquids and correct issues such as droplets or imprecise volumes. Review outcomes with stakeholders and incorporate feedback.
-
-Refer to the **Liquid Handling Reference Guide** (external document) for liquid-transfer methodology.
-
-Be mindful of tip and other consumable usage during testing to conserve materials.
-
-### 3.4 Clean Up the Method
-
-Remove unnecessary labware, variables, and steps. If disabled steps remain, add comments explaining why. Clear warnings from the Output window.
-
-![Page 10 Image](image/venus_best_practices_p010_img001.jpeg)
-
-### 3.5 Save and Export
-
-Back up frequently and maintain version control when saving/exporting methods.
-
-- Saving: [[12. Saving and Exporting|Saving and Exporting#saving]]
-- Exporting: [[12. Saving and Exporting|Saving and Exporting#exporting]]
-
-## 4) HSL Flow and Robustness Checklist (Integrated Essentials)
-
-Use this checklist while implementing the process above.
-
-### 4.1 Control Flow
-
-- Use `if` / `if...else` for explicit branching and guard conditions: [Conditional Statements](5. Controlling Program Flow#using-conditional-statements)
-- Prefer loops over copy/paste repetition: [Loops](5. Controlling Program Flow#using-repetition-or-loops)
-- Use `break` for clear early-exit behavior in loops: [break](5. Controlling Program Flow#using-break-statements)
-- For parallelizable independent operations, use threaded function entry points carefully: [Parallelism](5. Controlling Program Flow#parallelism)
-
-### 4.2 Method Structure and Tracing
-
-- Keep one clear entry point (`method`) and modular helper functions: [[8. Writing Methods|Writing Methods]]
-- Trace milestones, key computed values, and sub-method boundaries: [Tracing](8. Writing Methods#tracing)
-
-### 4.3 Error Handling
-
-- Use `onerror goto` handlers for runtime fault paths
-- Use `resume next` only where continuation is intentional and safe
-- Clear and inspect `err` state in handlers
-
-Reference: [[10. Runtime Errors|User-Defined Runtime Error Handling]].
-
-### 4.4 Automation (if applicable)
-
-- Create COM objects via `CreateObject()`
-- Use/validate properties and methods with explicit flow guards
-- Release object references in special cases where explicit cleanup is required
-
-Reference: [[7. Data Element Functions|Automation Types]].
+> **Tip:** Use this guide as a reference while coding. Start with [Syntax](#2-syntax), then jump to [Data Types](#3-data-types), [Functions](#6-functions), or [Data Element Functions](#7-data-element-functions) as needed.
 
 # 2. Syntax
 
@@ -188,7 +12,11 @@ This page covers practical HSL syntax: program structure, variable placement rul
 
 ## HSL Language Overview
 
-HSL (Hamilton Standard Language) is a statically-typed, procedural language designed for laboratory automation. Key characteristics:
+HSL (Hamilton Standard Language) is a statically-typed, procedural C/C++-style language designed for laboratory automation. It is the underlying programming language that the **STARline**, **NIMBUS**, and **VANTAGE** platforms are operated from. While you can use HSL to completely program these instruments, it takes considerable effort to write a whole method in HSL directly. HSL is most commonly used to **create libraries**.
+
+**VENUS** is actually a code generator that creates HSL code for you. When you program in VENUS, the Method Editor produces an `.med` file, but at runtime the **Run Engine** (compiler) actually runs the generated HSL file, not the `.med` file directly. The HSL file is compiled (translated into machine-executable form) just before it is run, and this compilation happens every time.
+
+Key characteristics:
 
 | Feature | Description |
 |---------|-------------|
@@ -199,7 +27,34 @@ HSL (Hamilton Standard Language) is a statically-typed, procedural language desi
 | **Code blocks** | Curly braces `{ }` define blocks |
 | **Declaration order** | Variables must be declared at the top of their scope |
 
-Important: the `.hs_` extension is only a naming convention and does **not** make a file read-only by itself. Read-only behavior is controlled by the metadata footer described below.
+> **Important:** The `.hs_` extension is only a naming convention and does **not** make a file read-only by itself. Read-only behavior is controlled by the metadata footer described below.
+
+### HSL Editor and Compiler
+
+The **HSL Method Editor** is a separate standalone program located at:
+
+```
+C:\Program Files\Hamilton\Bin\HxHslMetEd.exe
+```
+
+The editor is essentially a text editor with HSL awareness. In fact, you can write an HSL file using any plain text editor.
+
+Unlike a traditional C/C++ program (where you compile once and then run the compiled binary), an HSL file is compiled just before it is run, and this happens every time you execute the method. The compilation is handled by the **Microlab STAR Run** program (the Run Engine).
+
+### HSL Source File Types
+
+There are two primary HSL file types:
+
+| Extension | Name | Purpose |
+|-----------|------|--------|
+| `.hsl` | Header / declaration file | Contains function declarations, variable declarations, and the public interface of a library |
+| `.hs_` | Source / implementation file | Contains the actual function implementations (the code that makes functions work) |
+
+There are three main reasons for separating declarations from implementations:
+
+1. **Usability**: Another programmer can look at just the header file to understand what functions are available and how to call them, without needing to understand the internal implementation.
+2. **Encapsulation**: Helper functions declared in the implementation file are not visible when the header file is included by other code, keeping the public interface clean.
+3. **Maintainability**: Splitting declaration from implementation makes the codebase easier to manage and read.
 
 ### Basic Structure
 
@@ -339,6 +194,8 @@ A **translation unit** is a single HSL source file accepted by the parser. It co
 
 The order matters: control directives → declarations → functions/methods.
 
+> **Tip:** Keep this order strict in every file to reduce parser errors and make code reviews easier.
+
 ```csharp
 #include "HSLExtensions.hsl"  // 1. Control directives
 
@@ -377,7 +234,7 @@ Control directives are used to control the parser. They generate debug informati
 
 ### Block Markers
 
-A block marker is a single-line control directive that generates edit-time data of blocks of HSL source code generated by compound steps. It begins with the characters `/*` followed by the characters `{{`, `}}`, `{{{`, or `}}}` and ends with the characters `*/`. The number and string constants accepted between these starting and ending character sequences specify the location (as one-based integral row and column number), the type of the block, the GUID of the pars package stored in the .med file and the CLSID of the compound step that has generated the source code within the block. Block markers should not occupy more than one line and cannot be nested within the same source file. They don't influence the meaning of the program. Control directives (e.g., block markers) are accepted at any scope outside and inside of function bodies. All `//` forms of block markers are equivalent to their corresponding `/*` form. The `/* {{` form of block markers prevents the Analyzer to analyze the specified block during a light parse. The `/* {{{` form of block markers enforces the Analyzer to analyze the specified block even during a light parse.
+A block marker is a single-line control directive that generates edit-time data of blocks of HSL source code generated by compound steps. It begins with the characters `/*` followed by the characters `{{`, `}}`, `{{{`, or `}}}` and ends with the characters `*/`. The number and string constants accepted between these starting and ending character sequences specify the location (as one-based integral row and column number), the type of the block, the GUID of the pars package stored in the .med file, and the CLSID of the compound step that generated the source code within the block. Block markers should not occupy more than one line and cannot be nested within the same source file. They do not influence the meaning of the program. Control directives (e.g., block markers) are accepted at any scope outside and inside function bodies. All `//` forms of block markers are equivalent to their corresponding `/*` form. The `/* {{` form of block markers prevents the Analyzer from analyzing the specified block during a light parse. The `/* {{{` form of block markers enforces analysis of the specified block even during a light parse.
 
 | Directive | Description |
 | --- | --- |
@@ -625,6 +482,8 @@ else
 
 The `else` binds to the nearest preceding `if`.
 
+**Community Note:** HSL does **not** have a `switch` / `case` statement. Use chained `if` / `else if` blocks instead. Venus 6 added `AND` / `OR` keywords for compound conditions in `if` / `else` statements, but these are Venus-level constructs — in raw HSL, continue to use `&&` and `||`. *(Source: [Venus Feature Requests](https://labautomation.io/t/venus-feature-requests/248), [Venus Questions](https://labautomation.io/t/venus-questions/314))*
+
 ### Iteration
 
 **while** - repeats while condition is non-zero:
@@ -744,6 +603,8 @@ method Main()
 > **Note:** Because the file is parsed at runtime, syntax errors in the referenced file will only be caught when execution reaches the `<<` statement, not during initial compilation.
 
 ## Syntax Errors
+
+> **Tip:** Resolve the first reported parser error first. Later errors are often cascading symptoms.
 
 The following table lists all syntax errors that the HSL parser can produce. Each entry includes the error name, a description of the cause, and a code example that triggers the error. The `%s` placeholder in descriptions is replaced with the relevant identifier, character, or string at parse time.
 
@@ -1311,6 +1172,8 @@ The deck layout file is searched in:
 | `const` | Object cannot be modified after initialization |
 | `global` | Object shared system-wide (across processes/tasks in workflows) |
 
+**Community Note — `static` Controls Visibility, Not Lifetime:** Unlike C/C++, the `static` keyword in HSL does **not** control the memory lifetime of a variable. It only controls whether the name is exported by the Analyzer (i.e., whether it is visible outside the file). A `static` variable in HSL is still destroyed when its scope ends — it does **not** persist between function calls. *(Source: [Venus Questions](https://labautomation.io/t/venus-questions/314))*
+
 ```csharp
 static variable internalCounter;
 const variable MAX_WELLS(96);
@@ -1390,7 +1253,7 @@ Dynamic arrays can grow or shrink at runtime and use the main data types:
 | `timer` | Yes |
 | `event` | Yes |
 | `file` | Yes |
-| `device` | **No** — cannot create device arrays |
+| `device` | **No** - cannot create device arrays |
 
 **Declaring a dynamic array:**
 ```csharp
@@ -1575,11 +1438,31 @@ method m()
 
 **Key point:** Array elements created by `SetSize()` are owned by the array and persist. Elements added via `AddAsLast()` with local variables reference objects that may be destroyed.
 
+**Community Note — Simulating 2D Arrays:** HSL does **not** support multi-dimensional arrays natively. To simulate a 2D array, use a flat 1D array and calculate indices manually with the formula `index = row * numCols + col`. For example:
+
+```csharp
+// Simulate a 3x4 2D array
+variable numCols(4);
+variable arr[];
+arr.SetSize(3 * numCols);
+// Set element at row 1, col 2
+arr.SetAt(1 * numCols + 2, value);
+// Get element at row 2, col 3
+variable result;
+result = arr.GetAt(2 * numCols + 3);
+```
+
+**Community Note — Dictionaries (Key/Value Pairs):** For dynamic key/value storage, use the Dictionary library from HSLExtensions. Dictionaries use the `Scripting.Dictionary` COM object (Microsoft Scripting Runtime). **Important caveats:**
+- Dictionaries are **globally scoped** — any code with the dictionary handle can access it, even across libraries.
+- Dictionary values can store `variable` types (integers, floats, strings) but **cannot store sequences**.
+- There is no built-in `Eval()` function in HSL — you cannot dynamically create variable names at runtime. Use dictionaries instead.
+- *(Source: [2D Arrays](https://labautomation.io/t/2d-arrays/852), [Returning a Dictionary](https://labautomation.io/t/returning-a-dictionary/939), [Venus Questions](https://labautomation.io/t/venus-questions/314))*
+
 ---
 
 ## Type Conversion
 
-Since HSL is loosely-typed, `variable` objects have no fixed type—their type matches their current value. Use these functions to convert between types:
+Since HSL is loosely-typed, `variable` objects have no fixed type; their type matches their current value. Use these functions to convert between types:
 
 | Function | Description |
 |----------|-------------|
@@ -1596,6 +1479,21 @@ end = 10;
 text = "Count from " + IStr(start) + " to " + IStr(end);
 // Result: "Count from 1 to 10"
 ```
+
+**Community Note — Additional Type Conversion Functions:** The `HSLStrLib` library provides additional conversion functions beyond the built-in `IStr`/`FStr`/`IVal`/`FVal`:
+
+| Function | Description |
+|----------|-------------|
+| `StrIVal(string)` | Convert string to integer |
+| `StrFVal(string)` | Convert string to float |
+| `StrIStr(integer)` | Convert integer to string |
+| `StrFStr(float)` | Convert float to string |
+| `StrFStrEx(float, precision)` | Convert float to string with specified decimal places |
+| `StrHexIStr(integer)` | Convert integer to hexadecimal string |
+| `StrAsciiToStr(asciiCode)` | Convert ASCII code to character |
+| `StrStrToAscii(string)` | Convert character to ASCII code |
+
+The `HSLExtensions` library (Core namespace) also provides conversion functions. The HSLExtensions library is generally preferred over older libraries because it does **not** require DLL registration — it can be included as pure HSL source. *(Source: [Convert String to Int](https://labautomation.io/t/convert-string-to-int/547), [Convert Boolean to String](https://labautomation.io/t/convert-boolean-to-string/510))*
 
 ---
 
@@ -1691,6 +1589,8 @@ For more information on comparisons, see [[5. Controlling Program Flow|Controlli
 - Arrays are passed by reference, so function changes affect the caller.
 - Avoid returning arrays that contain references to local objects created with `AddAsLast()`.
 - Do not reuse reserved keywords or predefined constants as variable names.
+
+**Community Note — Variable Initialization Determines Type:** When passing a variable to a library function as an output parameter, you **must** initialize it to the correct type beforehand. For example, if a library function outputs a string into a variable, that variable must be initialized as `""` (empty string) before the call — otherwise you may get a `"left hand side of expression is not a number"` runtime error. The HSL runtime does not automatically cast output parameters to the expected type. *(Source: [Venus Questions](https://labautomation.io/t/venus-questions/314))*
 
 ---
 
@@ -2689,9 +2589,32 @@ Output: Excel file FundamentalSQL.xls, table PipettingData
 
 ---
 
+### Community Notes — File Handling Pitfalls
+
+**`schema.ini` Caching Bug:** When reading CSV files with the Microsoft Jet driver, Windows creates a `schema.ini` file in the CSV's directory that caches the inferred column types. If you read a CSV, then write new data to a different CSV in the **same directory**, the cached `schema.ini` may cause the new file's columns to be misinterpreted. **Workaround:** Use unique directories for each file, or delete `schema.ini` before opening a new file. Alternatively, opening in `hslAppend` mode bypasses `TypeGuessRows` inference. *(Source: [Vector Database](https://labautomation.io/t/vector-database/221))*
+
+**`TypeGuessRows` Registry Fix:** By default, the Jet/ACE driver reads the first 8 rows to guess column types. If those rows contain only numeric data but later rows have strings, data will be silently dropped. Fix this by setting the registry value `TypeGuessRows` to `0` (scan all rows):
+- Key: `HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Jet\4.0\Engines\Excel` (or `Text`)
+- Value: `TypeGuessRows` = `0`
+
+**CSV Table Naming:** When using SQL queries on CSV files via the Jet driver, reference the CSV as `[filename#csv]` in the `FROM` clause. For Excel files, reference sheets as `[Sheet1$]`.
+
+**`SELECT COUNT(*)` with CSV:** The `SELECT COUNT(*)` query may not work reliably with CSV files. Instead, loop through records and count manually, or use a database file.
+
+**SQL INNER JOIN in HSL:** SQL `INNER JOIN` works between sheets in the same Excel workbook. For CSV files, a workaround is to read both CSVs, write each as separate sheets of a new XLS file, then perform the JOIN on that workbook. Example syntax:
+`"SELECT [Sheet1$].[ID], [Value1], [Value2] FROM [Sheet1$] INNER JOIN [Sheet2$] ON [Sheet1$].[ID] = [Sheet2$].[ID]"`
+
+**CSV Merging via ASCII Mode:** CSV files can be processed as raw ASCII files (using `hslAppend` mode) instead of database tables. Read each line as a comma-delimited string, split strings into arrays using the HSLExtensions String library's `Split` function, merge arrays with the Array library's concatenate function, and rejoin with the `Join` delimiter function. Append `"\n"` for new lines when writing back. *(Source: [Venus Questions](https://labautomation.io/t/venus-questions/314))*
+
+**Unique Filenames Per Run:** Use `HSLTimLib` to generate timestamps for unique output filenames per run, preventing overwrites. *(Source: [Venus Questions](https://labautomation.io/t/venus-questions/314))*
+
+---
+
 ## Reserved Keywords
 
 The following words are reserved in HSL and cannot be used as variable names. They can only be used with their pre-defined meaning.
+
+![HSL Keywords](image/hsl_keywords_table.png)
 
 ### Core Language Keyword Reference
 
@@ -2785,6 +2708,8 @@ See [[11. Scheduler|Scheduler]] documentation for details.
 
 HSL has a full range of operators, including arithmetic, logical, bit-wise, assignment, and access operators.
 
+![HSL Operators](image/hsl_operators_table.png)
+
 Associativity describes how operators with the same precedence are grouped when evaluated in sequence. `left` means evaluation proceeds from left to right (for example, `a - b - c` is interpreted as `(a - b) - c`), while `right` means evaluation proceeds from right to left (for example, `a = b = c` is interpreted as `a = (b = c)`).
 
 The following table lists all HSL operators in order from lowest to highest precedence. Operators in the same row share the same precedence level.
@@ -2802,7 +2727,7 @@ The following table lists all HSL operators in order from lowest to highest prec
 | <code>-</code> | unary minus operator | right |
 | <code>++</code><br><code>--</code> | increment<br>decrement | left<br>left |
 | <code>=</code> | assignment | right |
-| <code>&lt;&lt;</code> | runtime parsing (see [[Syntax#control-statements-runtime-parsing|Control Statements]]) | — |
+| <code>&lt;&lt;</code> | runtime parsing (see [[Syntax#control-statements-runtime-parsing|Control Statements]]) | n/a |
 
 ## Operator Precedence
 
@@ -3201,6 +3126,10 @@ method Main()
 }
 ```
 
+**Community Note — Fork/Join Limitations:** The `Fork()` function does **not** support passing parameters to the forked function. All data must be communicated via `global` variables. For the `Join()` timeout, use the predefined constant `hslInfinite` to wait indefinitely. Note that when using the VENUS Scheduler (workflows), the Scheduler manages parallelism automatically — `Fork`/`Join` is for standalone method-level parallelism only. *(Source: [Venus Questions](https://labautomation.io/t/venus-questions/314))*
+
+**Community Note — Event-Based Parallelism:** For more complex parallel coordination, use `event` objects. Events allow one thread to signal another and provide mutually exclusive access to shared resources, which `Fork`/`Join` alone cannot do. *(Source: [Venus Questions](https://labautomation.io/t/venus-questions/314))*
+
 # 6. Functions
 
 Functions are reusable blocks of HSL code. They let you:
@@ -3312,6 +3241,8 @@ function Example(
 ```
 
 Use `&` after the type to pass by reference.
+
+**Community Note — No Variadic Functions:** HSL does **not** support variadic (arbitrary/variable number of) parameters. Every function must have a fixed parameter list. If you need to pass a variable number of values, use an array parameter instead — arrays can hold any number of elements and are always passed by reference. *(Source: [Venus Feature Requests](https://labautomation.io/t/venus-feature-requests/248))*
 
 ## Returning Values
 
@@ -4363,7 +4294,7 @@ Element functions are:
 | ElementAt(index) | Returns a temporary reference to the element pointer within the array.   Parameter index  An integer index that is greater than or equal to 0 and less than the value returned by GetSize().   Return A reference to the array element currently at this index (`type&`). |
 | AddAsLast(newElement) | Adds a new element to the end of an array, growing the array by 1.   Parameter newElement  The element to add to this array (`type`).   Return The index of the added element (integer). |
 | OperatorAssignArr(arr) | Copies another array to the array; grows the array if necessary.   Parameter arr  The other array.   Example  ``` variable arr1[], arr2[]; //... arr1 = arr2; ``` |
-| Operator[ ](#)(index) | Sets or gets the element at the specified index.   Parameter index  An integer index that is greater than or equal to 0 and less than the value returned by GetSize().   Return The array element currently at this index (`type`). |
+| Operator[](index) | Sets or gets the element at the specified index.   Parameter index  An integer index that is greater than or equal to 0 and less than the value returned by GetSize().   Return The array element currently at this index (`type`). |
 
 ### error
 
@@ -4664,6 +4595,41 @@ User dialogs strongly influence runtime usability.
 - Consider ASW standard dialogs when required functionality is unavailable in custom dialogs, or when high standardization is required.
 - For long methods, use status-style dialogs to expose progress to operators.
 
+### Embedded HSL in VENUS Methods
+
+It is possible to add HSL code blocks directly into a VENUS method. This is helpful for more complicated calculations or logic that would require multiple steps to express using standard VENUS drag-and-drop commands.
+
+For example, a multi-step calculation that previously required several VENUS assignment steps can be condensed into a single HSL block:
+
+> **INSET DIAGRAM OF VENUS STEP-BY-STEP LOGIC VS SINGLE EMBEDDED HSL BLOCK FLOW HERE**
+
+> **INSET DIAGRAM OF EMBEDDED HSL EXECUTION RESULT FLOW HERE**
+
+To insert an HSL code block, right-click in the VENUS Method Editor:
+
+> **INSET UI FLOW DIAGRAM FOR INSERTING AN HSL CODE BLOCK FROM METHOD EDITOR HERE**
+
+The HSL Code window opens where you can write HSL statements directly:
+
+> **INSET DIAGRAM OF EMBEDDED HSL EDITOR FLOW (OPEN → EDIT → VALIDATE → SAVE) HERE**
+
+Key rules for embedded HSL blocks:
+
+- All **new variables** created inside the HSL code block are **local to that block only** - they are not accessible outside of it.
+- You can perform calculations, conditional decisions, loop constructs, and function calls within the block.
+- Existing method-level variables declared in VENUS are accessible inside the HSL block.
+- This is a convenient way to leverage HSL power without writing an entire standalone HSL library.
+
+> **INSET VARIABLE SCOPE DIAGRAM FOR EMBEDDED HSL BLOCKS (LOCAL VS METHOD-LEVEL) HERE**
+
+**Community Note — Firmware Commands in Embedded HSL:** You can send firmware commands directly using the `SendFirmwareCommand` step. Useful firmware tricks include:
+- **Slowing iSWAP movement:** Send `R0AA` with parameter `wv10000` to reduce wrist velocity, `wr500` to reduce wrist ramp. Reset to defaults after transport.
+- **Piercing foil-sealed plates:** Use a zero-volume aspiration at high speed to pierce the foil. Slow the Z-axis descent with firmware command `PXAA` parameter `zv06000`, then reset with `zv12000`. Add the reset command to the `OnAbort` tab to ensure cleanup on errors.
+- **Firmware parameter persistence:** Most firmware parameters (iSWAP speeds, channel speeds, 96-head speeds) reset to defaults on a full power cycle. However, some parameters (like MAD/TADM settings) persist. **Best practice:** Always reset firmware parameters back to defaults in your method after use, and add a startup check to verify default values.
+- **Firmware trace overhead:** Firmware commands always generate trace output that cannot be disabled. If sending many firmware commands in quick succession (e.g. 160+ data queries), performance will be affected by tracing. Minimizing or closing the trace view, or disabling Method View in Run Control, can help. *(Source: [Venus Questions](https://labautomation.io/t/venus-questions/314))*
+
+**Community Note — Method Compilation and Caching:** Hamilton Run Control compiles the method and **all** its dependencies (libraries, sub-methods) at launch. Changes to `.hsl` files are **not** recognized without relaunching Run Control. Use `#ifdef HSL_RUNTIME` preprocessor directives to include code that only runs at runtime. The "List Used Files" function in the System Configuration Editor traces all compiled files. *(Source: [Method Caching at Runtime](https://labautomation.io/t/method-caching-at-runtime/3198))*
+
 ### File Handling
 
 Use defensive file handling to prevent runtime interruptions and data loss.
@@ -4855,6 +4821,10 @@ Help file naming and discovery conventions:
 - A suffix-less fallback with the same library base name may also be resolved if present.
 - This page documents the legacy `hlp/cnt` flow; if your Venus environment is configured for compiled HTML Help, `chm` can also be used.
 
+**Alternative: CHM Help Files**
+
+Instead of the legacy `hlp/cnt` flow, you can create a compiled HTML Help file (`.chm`). To create a CHM file you need a CHM editor (many free editors are available on the web). You can author content directly in the CHM editor or write it in Word and then use the CHM editor to convert it. Save the CHM file with the same name as the library in the library folder, and VENUS will automatically discover and load it. It is highly recommended that you create help files for your libraries so that other users can understand and use them without your direct support.
+
 ### Topic File
 
 The topic file (MyLibraryEnu.rtf in the example), written in a word processor or text editor that can handle rich text format, should resemble the template below. Each function exported from the HSL source file should have a topic ID (# footnote) and an index (K footnote) in the topic file. The topic ID and the index must be the (unqualified) name of the function exported from the HSL source file.
@@ -4936,9 +4906,11 @@ To get the help file MyLibraryEnu.hlp, the project file must be compiled in the 
 
 ### Bitmap files
 
-Each library can have its own bitmap (width = 32 pixels, height = 32 pixels). The name of the library's bitmap file (MyLibrary.bmp in the example) must be the name of the library.
+Each library can have its own bitmap. The bitmap dimensions must be either **16 × 16** or **32 × 32** pixels. The name of the library's bitmap file (MyLibrary.bmp in the example) must be the name of the library.
 
-Each individual function inside a library can also have its own bitmap (width = 32 pixels, height = 32 pixels). The name of the functions bitmap file must be the name of the library followed by a period (.) and the name of the function (MyLibrary.MyFunction.bmp in the example).
+Each individual function inside a library can also have its own bitmap (16 × 16 or 32 × 32 pixels). The name of the function's bitmap file must be the name of the library followed by a period (.) and the name of the function (MyLibrary.MyFunction.bmp in the example).
+
+Simply save the bitmap with the correct name in the library directory and VENUS will automatically load the icon when the library is included.
 
 Placement rule: library and function bitmap files should be in the same folder as the corresponding library `.hsl` file.
 
@@ -5023,6 +4995,46 @@ Trace("========================================");
 - Avoid personal or custom libraries; consult colleagues to add missing features to official libraries
 - Avoid libraries that require separate installers when possible (complicates method sharing)
 - Avoid libraries that deviate from Vector development environment (batch files, Python scripts, Excel VBA) unless absolutely necessary; document thoroughly if used
+
+**Community Note — Library Installer Requirements:** Many Hamilton libraries (e.g., HSLJson, HSLLabwrAccess) rely on COM components that must be registered via an installer. Simply copying the `.hsl` files is not enough \u2014 you will get `"Invalid class string"` errors if the COM DLLs are not registered. The HSLExtensions library is preferred for new development because it does **not** require DLL registration and can be distributed as pure HSL source files. Library installers are typically built using [Inno Setup Compiler](https://jrsoftware.org/isinfo.php). *(Source: [Venus Questions](https://labautomation.io/t/venus-questions/314), [Accessing C Standard Library in HSL](https://labautomation.io/t/accessing-c-standard-library-in-hsl/5300))*
+
+**Community Note — Hamilton Help Maker:** Hamilton provides a tool called **Hamilton Help Maker** that automatically generates `.chm` help files from any given HSL or Sub-method library. Features include creating help from `.hsl` or `.smt` files, an editable navigation tree, a content/HTML editor, and copy/paste support for images and formatted data. No installation is needed — just extract the ZIP and run `Hamilton_Help_Maker.exe`. *(Source: [Accessing C Standard Library in HSL](https://labautomation.io/t/accessing-c-standard-library-in-hsl/5300))*
+
+**Community Note — Common Built-In COM Objects:** Windows includes many COM objects usable from HSL without any additional installation:
+- `Scripting.FileSystemObject` — file system access (read/write files, folder management)
+- `WScript.Shell` — Windows Shell interaction (registry, environment variables, running commands)
+- `Shell.Application` — launching applications, opening files/folders
+- `Excel.Application` — automate Microsoft Excel (if installed)
+- `SAPI.SpVoice` — text-to-speech
+- `MSScriptControl.ScriptControl` — execute VBScript or JScript at runtime (useful for date math and other calculations HSL lacks)
+
+**Example — Reading Environment Variables from HSL:**
+```csharp
+object objShell;
+variable strValue;
+objShell.CreateObject("WScript.Shell");
+strValue = objShell.ExpandEnvironmentStrings("%PATH%");
+objShell.ReleaseObject();
+```
+
+**Example — VBScript Date Math via MSScriptControl:**
+```csharp
+object scriptControl;
+variable strDate;
+strDate = FStr(dateValue);
+scriptControl.CreateObject("MSScriptControl.ScriptControl");
+scriptControl.Language = "VBScript";
+variable seconds;
+seconds = scriptControl.Eval("Second(" + strDate + ")") +
+          60 * scriptControl.Eval("Minute(" + strDate + ")") +
+          3600 * scriptControl.Eval("Hour(" + strDate + ")");
+```
+
+**Community Note — Reading Registry Values:** The HSLExtensions Windows library can read Windows registry values. Use the `GetRegistryValue` function with the appropriate root key parameter (e.g., `3` for `HKEY_LOCAL_MACHINE`). This is useful for reading the computer name, environment variables, or other system settings. **Do not write to the registry from VENUS** — improper code can corrupt Windows. *(Source: [Venus Questions](https://labautomation.io/t/venus-questions/314))*
+
+**Community Note — Modifying Liquid Classes at Runtime:** The Liquid Class library allows programmatic modification of aspiration and dispense parameters at runtime. This enables dynamic liquid handling where parameters are adjusted based on runtime conditions (e.g., varying viscosities). *(Source: [Venus Questions](https://labautomation.io/t/venus-questions/314))*
+
+**Community Note — Retrieving Labware Images:** A helper SMT function exists that retrieves the image file path from rack and template (carrier) labware definitions. Supply the labware ID, and the function outputs the full path of the image file. This can be used to dynamically populate custom dialog images for deck loading prompts. *(Source: [Venus Questions](https://labautomation.io/t/venus-questions/314))*
 
 
 ## Guide to Setting Up COM Libraries in Visual Studio
@@ -5309,6 +5321,14 @@ The following table lists all predefined runtime errors in HSL. Each entry inclu
 | Unrecognized token | The executor detected an unrecognized token. |  |
 | Unrecognized type | The executor detected at the specified line an unrecognized storage type. |  |
 
+**Community Note — Error Handling Patterns:**
+
+**Returning Error Status with `StepReturn`:** When writing library functions that wrap instrument commands, use `err.GetId()` to capture the error code in an error handler, then use `StepReturn()` to control the return value based on whether an error occurred. This lets the caller check the return value instead of handling the error directly.
+
+**Overriding "Not Executed Error":** Some VENUS steps generate a "Not Executed Error" when they don't execute (e.g., aspirate steps where some channels fail). You can use `onerror resume next` before such steps and check `err.GetId()` after to handle or suppress these errors programmatically.
+
+**Checksum Verification Errors:** If a checksum verification error appears on a `.hsl` file, you can fix it by opening the file in the HSL Method Editor and re-saving it (with checksum verification disabled in System Configuration Editor). The `AddCheckSum` function in the Utility library can also regenerate checksums. There is no standalone command-line tool for checksum generation. *(Source: [Venus Questions](https://labautomation.io/t/venus-questions/314), [Hamilton Checksum Generation](https://labautomation.io/t/hamilton-checksum-generation/1290))*
+
 # 11. Scheduler
 
 The HSL Scheduler is a powerful component for managing complex laboratory workflows involving multiple instruments and resources. It enables automated scheduling and execution of laboratory methods while handling resource allocation, timing constraints, and dynamic rescheduling.
@@ -5405,17 +5425,17 @@ The method programmer is responsible to define the resources, the workflow, and 
 
 ### Best Practices
 
-Tips for effective scheduling:
-
-- Keep the resource model as simple as possible
-- Proceed from a simple resource model to a more refined resource model
-- Avoid scheduling high capacity resources that never reach their maximum occupation (e.g., a Cytomat Incubator)
-- Always compare the schedule results after a modification
-- Define as few activities as possible — remove succeeding activities requiring identical resources
-- Whenever possible, insert start-start-dependencies between the tasks
-- Try to get a stair of tasks as regular as possible by increasing the delay between succeeding tasks and/or by increasing the duration of some specific activities
-- For a cyclic reschedule at runtime, keep the number of tasks that are scheduled but not yet started as minimal as possible
-- Write tasks (methods) that perform a complete process for one single entity like one probe, one plate, one batch, etc.
+> Tips for effective scheduling:
+>
+> - Keep the resource model as simple as possible
+> - Proceed from a simple resource model to a more refined resource model
+> - Avoid scheduling high capacity resources that never reach their maximum occupation (e.g., a Cytomat Incubator)
+> - Always compare the schedule results after a modification
+> - Define as few activities as possible - remove succeeding activities requiring identical resources
+> - Whenever possible, insert start-start-dependencies between the tasks
+> - Try to get a stair of tasks as regular as possible by increasing the delay between succeeding tasks and/or by increasing the duration of some specific activities
+> - For a cyclic reschedule at runtime, keep the number of tasks that are scheduled but not yet started as minimal as possible
+> - Write tasks (methods) that perform a complete process for one single entity like one probe, one plate, one batch, etc.
 
 ---
 
@@ -6360,6 +6380,18 @@ When an HSL-type file is saved through Hamilton tools, the metadata footer (auth
 - `valid=1` is associated with Hamilton-validated protected content.
 - Manual edits in external text editors can desynchronize footer metadata and checksum.
 
+The VS Code extension automatically regenerates the checksum on every save using the Hamilton `HxSecurityCom` COM object, keeping the footer in sync with the file content.
+
+### Block Markers and Method Files
+
+Method files (`.hsl` files created by the Hamilton Method Editor) contain **block markers** — structured comments that map GUI compound steps to generated HSL code. These markers are critical for the Method Editor to open and display a method correctly.
+
+When saving a method file in VS Code, the extension automatically:
+1. **Renumbers block marker rows** sequentially (1, 2, 3, ...)
+2. **Rebuilds the companion `.med` file** from the corrected `.hsl` content
+
+This correction only applies to method files that already contain block markers — library files are never modified. For the complete block marker specification including CLSID registry, GUID format, `.med` file format, and the CRC-32 algorithm, see the [[Hamilton HSL Block Marker Specification & SDK]] wiki page.
+
 ### Installation Folder
 
 Maintain all files required to recreate the system setup in the default Hamilton installation directory under a subfolder named `Hamilton Software and Manuals`.
@@ -6376,4 +6408,28 @@ Export methods as `*.pkg` and include original Hamilton files during export. Inc
 ![Page 26 Image](image/venus_best_practices_p026_img001.png)
 
 Export to local drives first, then copy to shared/network drives. Direct export to network shares can corrupt files. Keep backups of files that may not export reliably (for example some liquid classes) in their native editors.
+
+---
+
+### Community Notes — Version Control and Git
+
+**Using Git with Hamilton Methods:** Git can be used for version control of Hamilton methods and libraries. Key practices:
+- **Always close** all Hamilton editors (Method Editor, Deck Layout Editor, System Configuration Editor) before committing. Open editors can lock files or write partial changes.
+- **Never merge binary files** (`.lay`, `.med`, `.stp`, `.res`, `.dck`) — these are binary and cannot be meaningfully diffed or merged. Treat them as "replace only" in version control. Note: the VS Code extension automatically rebuilds `.med` files from `.hsl` content on save, so the `.hsl` source file is the authoritative source for method logic.
+- **HSL source files** (`.hsl`, `.hs_`, `.hsi`, `.sub`) are plain text and can be diffed and merged normally.
+- **`HxCfgFilConverter.exe`** (included with Venus) can convert binary `.med` files and deck layout files to ASCII representation for inspection/diffing, though the ASCII output is not meant to be hand-edited. The converter is located at `C:\Program Files (x86)\Hamilton\Bin\HxCfgFilConverter.exe` — use `/t` for binary-to-text and `/b` for text-to-binary conversion (in-place). See [[Hamilton HSL Block Marker Specification & SDK]] for the full `.med` text format specification.
+- Git works well for maintaining a linear main branch. Branching and merging are possible for HSL source files but problematic for binary files.
+- *(Source: [Venus Questions](https://labautomation.io/t/venus-questions/314))*
+
+### Community Notes — HxRun Command-Line Execution
+
+**`HxRun.exe`** is the Venus command-line method executor. Key flags:
+- `-t` — terminate after method run completes
+- `-r` — run the method immediately without manual start
+- Custom method parameters **cannot** be passed via command-line arguments. Workaround: write parameters to a file and read them at runtime.
+- The **Vector Unit Test Framework** can be used to test individual sub-methods in isolation. *(Source: [Passing Parameters to HxRun.exe](https://labautomation.io/t/passing-parameters-to-hxrun-exe/349))*
+
+### Community Notes — Custom Library Icons
+
+**To assign a custom icon to a library or sub-method in VENUS:** Name an `.ico` or `.bmp` file with the same base name as the method/library file and place it in the same directory. Use a 25x25 pixel BMP for best results. VENUS will automatically pick it up as the icon in the editor. *(Source: [Venus Questions](https://labautomation.io/t/venus-questions/314))*
 

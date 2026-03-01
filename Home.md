@@ -33,11 +33,11 @@ HSL development has historically been confined to the Hamilton Method Editor. Th
 
 ## What's in This Wiki?
 
-This wiki serves two purposes:
+This wiki serves three purposes:
 
 1. **HSL Reference Guide** — A comprehensive reference for HSL syntax, grammar, data types, operators, control flow, functions, methods, libraries, runtime errors, and file formats. Use it as both a learning resource and the authoritative specification for the language. See the [[HSL Reference Guide]] for the full guide.
 
-2. **VS Code Extension Documentation** — Detailed documentation for every feature, configuration option, and internal mechanism of the extension. See [[HSL VS Code Extension Docs]] for installation, feature guides, and troubleshooting.
+2. **VS Code Extension Documentation** — Detailed documentation for every feature, configuration option, and internal mechanism of the extension. See [[HSL Extension Docs]] for installation, feature guides, and troubleshooting.
 
 ---
 
@@ -49,12 +49,12 @@ Hamilton Standard Language (HSL) is a C-like, text-based language organized into
 	- **Methods** (single method entry point plus supporting code), or
 	- **Libraries** (reusable functions/constants/variables).
 - HSL provides reserved keywords and predefined constants that cannot be reassigned.
-- Operators are documented in detail in [[4. Operators]].
+- Operators are documented in detail in [4. Operators](HSL Reference Guide.md#4-operators).
 - Scope is primarily:
 	- **Global** (accessible throughout the translation unit/program context), and
 	- **Local** (accessible only in the declaring block/function context).
 
-For full structure and syntax rules, see [[2. Syntax]]. For method-specific structure, see [[8. Writing Methods]]. For library structure, see [[9. Writing Libraries]].
+For full structure and syntax rules, see [2. Syntax](HSL Reference Guide.md#2-syntax). For method-specific structure, see [8. Writing Methods](HSL Reference Guide.md#8-writing-methods). For library structure, see [9. Writing Libraries](HSL Reference Guide.md#9-writing-libraries).
 
 ---
 
@@ -83,11 +83,11 @@ For a detailed, from-scratch walkthrough of how this VS Code extension was desig
 ## Additional Resources
 
 - [[HSL Reference Guide]] — Complete HSL language reference (syntax, types, operators, control flow, functions, errors, and more).
-- [[HSL VS Code Extension Docs]] — Full extension documentation (installation, features, configuration, troubleshooting).
+- [[HSL Extension Docs]] — Full extension documentation (installation, features, configuration, troubleshooting).
 - [[Creating a VS Code Extension (for HSL)]] — Technical notes on how this extension was built.
-- [[1. A Quick Guide to Getting Started]] — End-to-end process guide for method development.
-- [[12. Saving and Exporting]] — Best practices for versioning, backups, and package export.
-- [[8. Writing Methods]] — Recommended structure, style, and maintainability practices for HSL methods.
+- [2. Syntax](HSL Reference Guide.md#2-syntax) — Core language structure and syntax fundamentals.
+- [12. Saving and Exporting](HSL Reference Guide.md#12-saving-and-exporting) — Best practices for versioning, backups, and package export.
+- [8. Writing Methods](HSL Reference Guide.md#8-writing-methods) — Recommended structure, style, and maintainability practices for HSL methods.
 
 ---
 
