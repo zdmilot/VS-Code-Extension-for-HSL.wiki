@@ -39,6 +39,8 @@ This wiki serves three purposes:
 
 2. **VS Code Extension Documentation** — Detailed documentation for every feature, configuration option, and internal mechanism of the extension. See [[HSL Extension Docs]] for installation, feature guides, and troubleshooting.
 
+3. **Block Marker Specification & SDK** — A complete reverse-engineered specification of Hamilton's block marker format, the `.med` binary file format, the CRC-32 checksum algorithm, GUID/CLSID conventions, and the on-save auto-correction system. This is the authoritative reference for understanding how Hamilton's Method Editor maps GUI steps to generated HSL code. See [[Hamilton HSL Block Marker Specification & SDK]] for the full specification.
+
 ---
 
 ## HSL Fundamentals
@@ -84,6 +86,7 @@ For a detailed, from-scratch walkthrough of how this VS Code extension was desig
 
 - [[HSL Reference Guide]] — Complete HSL language reference (syntax, types, operators, control flow, functions, errors, and more).
 - [[HSL Extension Docs]] — Full extension documentation (installation, features, configuration, troubleshooting).
+- [[Hamilton HSL Block Marker Specification & SDK]] — Reverse-engineered specification of block markers, `.med` file format, CRC-32 checksums, CLSID registry, and method file structure.
 - [[Creating a VS Code Extension (for HSL)]] — Technical notes on how this extension was built.
 - [2. Syntax](HSL Reference Guide.md#2-syntax) — Core language structure and syntax fundamentals.
 - [12. Saving and Exporting](HSL Reference Guide.md#12-saving-and-exporting) — Best practices for versioning, backups, and package export.

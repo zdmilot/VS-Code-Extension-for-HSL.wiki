@@ -316,15 +316,15 @@ Key fields relevant to configuration:
 
 ### language-configuration.json
 
-See the [Language Configuration](Language-Configuration.md) page for full details.
+See section **05 - Language Configuration** below for full details.
 
 ### syntaxes/hsl.tmLanguage.json
 
-See the [Syntax Highlighting](Syntax-Highlighting.md) page for full details.
+See section **04 - Syntax Highlighting** above for full details.
 
 ### snippets/hsl.code-snippets
 
-See the [Code Snippets](Code-Snippets.md) page for full details.
+See section **08 - Code Snippets** below for full details.
 
 ---
 
@@ -697,7 +697,7 @@ Namespace declarations and qualified names are recognized:
 
 ### Built-in Functions Recognized by the Grammar
 
-The grammar has explicit patterns for all system-defined built-in functions, ensuring they receive the `support.function.builtin.hsl` scope (which most themes color distinctly from user-defined functions). This includes all functions listed in the [Built-in Functions Reference](Builtin-Functions-Reference.md).
+The grammar has explicit patterns for all system-defined built-in functions, ensuring they receive the `support.function.builtin.hsl` scope (which most themes color distinctly from user-defined functions). This includes all functions listed in the [HSL built-in functions reference](HSL Reference Guide.md#built-in-library-functions).
 
 Additionally, commonly used element methods like `GetSize`, `SetSize`, `AddAsLast`, `GetAt`, `SetAt`, `ElementAt`, `InsertElementAt`, `RemoveElementAt`, `CreateObject`, and `ReleaseObject` are also highlighted as built-in functions.
 
@@ -760,7 +760,7 @@ This lets you differentiate HSL-specific elements (like scheduler keywords) from
 
 # 05 — Language Configuration
 
-The file [language-configuration.json](../language-configuration.json) defines editor behaviors that VS Code uses when editing HSL files. These settings control comment toggling, bracket matching, auto-closing, folding, and more.
+The file `language-configuration.json` defines editor behaviors that VS Code uses when editing HSL files. These settings control comment toggling, bracket matching, auto-closing, folding, and more.
 
 ---
 
@@ -2136,16 +2136,52 @@ For arity checking, a more nuanced masking is used:
 
 ---
 
+## Block Marker Auto-Correction on Save
+
+For `.hsl` **method files** (not libraries), the save event handler also triggers automatic block marker correction before the checksum is generated. This is implemented in `medGenerator.ts` via the `correctBlockMarkersOnSave()` function.
+
+### What It Does
+
+1. **Renumbers block marker rows** — ensures all step opening markers have sequential row numbers (1, 2, 3, ...), fixing any gaps caused by manual step insertion or deletion
+2. **Syncs the `.med` file** — rebuilds the companion binary `.med` file from the corrected `.hsl` content, keeping the Method Editor's visual flowchart in sync
+
+### Three-Layer Safety Guard
+
+Block marker correction is **only** applied when all three conditions are met:
+
+| Guard | Check | Purpose |
+|-------|-------|---------|
+| **1. Extension check** | File ends in `.hsl` | Skips `.sub`, `.hs_`, and other file types |
+| **2. Content check** | File already contains step block markers | Skips library files (which never have markers) |
+| **3. Companion check** | A `.med` or `.smt` file exists alongside | Skips orphaned/standalone files |
+
+This ensures library files like `ArrayTable.hsl` and `HSLStrLib.hsl` are never modified. See [[Hamilton HSL Block Marker Specification & SDK]] for full details on block markers, CLSID registry, and the `.med` format.
+
+### On-Save Sequencing
+
+```
+Save Event
+  ├─ correctBlockMarkersOnSave()     ← renumber rows + rebuild .med
+  │    ├─ Guard 1: Is .hsl file?
+  │    ├─ Guard 2: Has step markers?
+  │    ├─ Guard 3: Has .med/.smt?
+  │    ├─ renumberBlockMarkers()     ← fix row numbers
+  │    └─ syncMedFromHsl()           ← update .med binary
+  └─ SetFileValidation()            ← CRC-32 checksum update (COM)
+```
+
+---
+
 ## Checksum Generation on Save
 
-In addition to diagnostics, the save event handler triggers Hamilton checksum generation:
+In addition to diagnostics and block marker correction, the save event handler triggers Hamilton checksum generation:
 
 1. When an HSL file is saved, the extension invokes the 32-bit PowerShell (`SysWOW64\WindowsPowerShell`)
 2. A PowerShell command creates the Hamilton `HxSecurityCom` COM object
 3. The `SetFileValidation` method is called on the saved file with comment delimiter `//`
 4. This appends or updates the checksum at the end of the file
 
-See [Automatic Checksum Generation](Automatic-Checksum-Generation.md) for full details.
+See section **11 - Automatic Checksum Generation** for full details.
 
 
 # 10 — Library Indexing and Discovery
@@ -2163,7 +2199,7 @@ The Hamilton ecosystem stores reusable HSL code in a central Library folder. Eac
 3. **Caches** the results to disk for fast startup
 4. **Resolves** `#include` chains to determine which symbols are visible in any given file
 
-All of this is implemented in [src/hslIntellisense.ts](../src/hslIntellisense.ts) via the `HslIndexService` class.
+All of this is implemented in `src/hslIntellisense.ts` via the `HslIndexService` class.
 
 ---
 
@@ -2487,7 +2523,7 @@ The checksum is generated **automatically on every file save** for files with la
 
 ### Mechanism
 
-The checksum generation is implemented in the `refreshDiagnostics()` function in [src/diagnostics.ts](../src/diagnostics.ts). When a file save event is detected:
+The checksum generation is implemented in the `refreshDiagnostics()` function in `src/diagnostics.ts`. When a file save event is detected:
 
 1. The file path is extracted from the saved document
 2. A PowerShell command is constructed to invoke the Hamilton security COM object
@@ -2531,7 +2567,7 @@ The PowerShell command runs via VS Code's `vscode.commands.executeCommand('workb
 
 ## The .NET Utility (Alternative)
 
-The repository also includes a .NET utility in [dotnet/AddCheckSum/](../dotnet/AddCheckSum/) that performs the same operation as a standalone executable.
+The repository also includes a .NET utility in `dotnet/AddCheckSum/` that performs the same operation as a standalone executable.
 
 ### Source: Program.cs
 
@@ -2627,6 +2663,14 @@ If the COM object is not available:
      yes │
          ▼
 ┌─────────────────────────────────┐
+│ correctBlockMarkersOnSave()     │
+│ (method .hsl files only)        │
+│ → Renumber step rows            │
+│ → Rebuild .med binary           │
+└────────┬────────────────────────┘
+         │
+         ▼
+┌─────────────────────────────────┐
 │ Execute 32-bit PowerShell       │
 │ → New-Object Hamilton.HxSecCom  │
 │ → SetFileValidation(path)       │
@@ -2638,6 +2682,35 @@ If the COM object is not available:
 │ File is now valid for Hamilton  │
 └─────────────────────────────────┘
 ```
+
+---
+
+## CRC-32 Algorithm Details
+
+The checksum used by Hamilton is a standard **CRC-32** with the following parameters:
+
+| Parameter | Value |
+|-----------|-------|
+| Polynomial | `0xEDB88320` (reflected/LSB-first) |
+| Initial value | `0xFFFFFFFF` |
+| Final XOR | `0xFFFFFFFF` |
+| Encoding | **latin1** (ISO 8859-1) — not UTF-8 |
+
+### Why latin1?
+
+Using UTF-8 encoding produces incorrect checksums for files containing non-ASCII bytes (e.g., `0xa8` which appears in some Hamilton files). The Hamilton COM object reads files as raw byte streams in the latin1/Windows-1252 encoding family.
+
+### Checksum Footer Format
+
+```
+// $$author=NAME$$valid=N$$time=YYYY-MM-DD HH:MM$$checksum=XXXXXXXX$$length=NNN$$
+```
+
+The CRC-32 input data is: all file content before the checksum line, concatenated with the checksum line prefix up to and including `checksum=`.
+
+### Validation
+
+The extension's native CRC-32 implementation (in `blockMarkers.ts`) has been validated against **244+ Hamilton-shipped files**. For a complete specification, see [[Hamilton HSL Block Marker Specification & SDK#CRC-32 Checksum]].
 
 ---
 
@@ -2830,7 +2903,7 @@ ErrorLabel: {
 
 ## How These Are Provided by the Extension
 
-Keywords are defined in the `KEYWORDS` array in [src/builtins.ts](../src/builtins.ts). Each entry has:
+Keywords are defined in the `KEYWORDS` array in `src/builtins.ts`. Each entry has:
 
 | Property | Type | Description |
 |----------|------|-------------|
@@ -3432,12 +3505,20 @@ VS-Code-Extension-for-HSL/
 ├── src/
 │   ├── extension.ts                # Entry point: activate/deactivate
 │   ├── builtins.ts                 # Built-in functions, element methods, keywords
-│   ├── diagnostics.ts              # Real-time error checking and checksum
-│   └── hslIntellisense.ts          # Library indexing, completion, hover, signature help
+│   ├── diagnostics.ts              # Real-time error checking, checksum, on-save handler
+│   ├── hslIntellisense.ts          # Library indexing, completion, hover, signature help
+│   ├── blockMarkers.ts             # Block marker parsing, generation, CLSID registry, CRC-32
+│   ├── medGenerator.ts             # .med file generation, HxCfgFilConverter, on-save correction
+│   ├── methodCommands.ts           # Method Editor commands (create method, add step, etc.)
+│   └── activityDataTemplate.b64    # Pre-extracted ActivityData blob for .med generation
 ├── syntaxes/
 │   └── hsl.tmLanguage.json         # TextMate grammar for syntax highlighting
 ├── snippets/
 │   └── hsl.code-snippets           # Code snippet definitions
+├── solutionToBlockMarkers/
+│   ├── README.md                   # Block marker specification & SDK documentation
+│   ├── block_marker_generator.py   # Python reference implementation of block marker generation
+│   └── verify_block_markers.py     # Python verification suite against Hamilton method files
 └── dotnet/
     └── AddCheckSum/                # .NET utility for checksum generation
         ├── AddCheckSum.csproj
@@ -3509,8 +3590,8 @@ interface KeywordEntry {
 
 ### diagnostics.ts — Error Checking Engine
 
-**Size:** ~1,464 lines  
-**Purpose:** Real-time diagnostic analysis and on-save checksum generation.
+**Size:** ~1,518 lines  
+**Purpose:** Real-time diagnostic analysis, on-save block marker correction, and checksum generation.
 
 #### Key Function: `createHslDiagnostics(context)`
 
@@ -3520,7 +3601,7 @@ Creates a `DiagnosticCollection` and registers three event handlers:
 |-------|---------|---------|
 | `onDidOpenTextDocument` | `refreshDiagnostics()` | Analyze file when opened |
 | `onDidChangeTextDocument` | `refreshDiagnostics()` | Re-analyze on every edit |
-| `onDidSaveTextDocument` | `refreshDiagnostics()` | Re-analyze + generate checksum |
+| `onDidSaveTextDocument` | `refreshDiagnostics()` | Re-analyze + correct block markers + generate checksum |
 
 #### The `refreshDiagnostics()` Pipeline
 
@@ -3549,7 +3630,8 @@ checkFunctionDeclarationDefinitionPairing()  ─── Match declarations to def
 Set diagnostics on document
      │
      ▼ (if save event)
-Execute checksum PowerShell command
+await correctBlockMarkersOnSave()     ← renumber rows, rebuild .med (method files only)
+Execute checksum PowerShell command   ← CRC-32 via Hamilton COM object
 ```
 
 #### Ignored Ranges System
@@ -3623,6 +3705,138 @@ CompletionItemProvider.provideCompletionItems()
               - additionalTextEdits: auto-include if needed
 ```
 
+### blockMarkers.ts — Block Marker Engine
+
+**Size:** ~1,714 lines  
+**Purpose:** Core block marker parsing, generation, CLSID registry, GUID utilities, CRC-32 checksum, and step builders.
+
+This module is the result of a complete reverse-engineering of Hamilton's block marker format. It provides the data structures and algorithms needed to read, generate, and modify block markers in `.hsl` method files.
+
+#### Key Exports
+
+| Export | Type | Description |
+|--------|------|-------------|
+| `STEP_CLSID` | `const object` | Registry of 46 known compound step CLSIDs |
+| `ML_STAR_CLSID` | `const object` | Registry of 7 ML_STAR device-specific CLSIDs |
+| `TRIPLE_BRACE_CLSIDS` | `Set<string>` | CLSIDs that use `{{{` (SingleLibFunction, SubmethodCall, Return) |
+| `generateInstanceGuid()` | `Function` | Creates a UUID v4 in Hamilton underscore format |
+| `hamiltonGuidToStandard()` | `Function` | Converts Hamilton GUID → standard UUID format |
+| `standardGuidToHamilton()` | `Function` | Converts standard UUID → Hamilton GUID format |
+| `parseBlockMarkers()` | `Function` | Parses all block markers from `.hsl` content |
+| `hasStepBlockMarkers()` | `Function` | Checks if content contains step markers (safety guard) |
+| `renumberBlockMarkers()` | `Function` | Renumbers step rows sequentially (1, 2, 3, ...) |
+| `makeStepOpenMarker()` | `Function` | Generates a step opening marker line |
+| `makeCloseMarker()` | `Function` | Generates a closing marker line `// }} ""` |
+| `makeStructuralOpenMarker()` | `Function` | Generates a structural opening marker |
+| `makeInlineStructuralMarker()` | `Function` | Generates an inline structural marker (single line) |
+| `isTripleBraceClsid()` | `Function` | Checks if a CLSID requires triple-brace |
+| `generateHslMethod()` | `Function` | Generates a complete `.hsl` method scaffold |
+| `finalizeHslFile()` | `Function` | Adds checksum line to finalize an HSL file |
+| `computeHslChecksum()` | `Function` | Native CRC-32 implementation (latin1 encoding) |
+| `generateChecksumLine()` | `Function` | Creates the `// $$author=...$$checksum=...$$` line |
+
+#### Step Builder Functions
+
+Helper functions that generate both the block marker and the HSL code for common step types:
+
+| Builder | Step Type | Generates |
+|---------|-----------|-----------|
+| `commentStep()` | Comment | `MECC::TraceComment(Translate("..."))` |
+| `assignmentStep()` | Assignment | `variable = expression` |
+| `forLoopStep()` | Loop (For) | `for(...)` with open/close blocks |
+| `whileLoopStep()` | Loop (While) | `while(...)` with open/close blocks |
+| `ifElseStep()` | If/Then/Else | `if/else` with 2-3 blocks sharing one GUID |
+| `submethodCallStep()` | Submethod Call | `_Method::SubName()` |
+| `libraryFunctionStep()` | Library Function | Smart Step wrapper |
+| `shellStep()` | Shell | `Shell(...)` command execution |
+| `abortStep()` | Abort | `MECC::AbortMethod()` |
+| `breakStep()` | Break | `break` within loops |
+| `returnStep()` | Return | `return()` from submethods |
+
+#### Interfaces
+
+```typescript
+interface StepBlockMarker {
+    kind: "step";
+    row: number;              // 1-based visual position
+    column: number;           // Always 1 for single-process
+    sublevel: number;         // 0 for top-level steps
+    instanceGuid: string;     // Hamilton underscore format
+    stepClsid: string;        // COM Class ID
+    tripleBrace: boolean;     // Scope-creating?
+    codeLines: string[];      // HSL code between markers
+}
+
+interface StructuralBlockMarker {
+    kind: "structural";
+    blockType: number;        // 2 = framework, 5 = function boundary
+    sectionName: string;      // e.g. "main", "LibraryInsertLine"
+    qualifier: string;        // e.g. "Begin", "End", ""
+    tripleBrace: boolean;
+    codeLines: string[];
+}
+```
+
+For the full specification, see [[Hamilton HSL Block Marker Specification & SDK]].
+
+### medGenerator.ts — Method Editor Data Generator
+
+**Size:** ~972 lines  
+**Purpose:** `.med` file generation, `HxCfgFilConverter.exe` integration, `.hsl`→`.med` synchronization, and on-save block marker correction.
+
+This module handles the binary companion file that the Hamilton Method Editor needs to display a method as a visual flowchart.
+
+#### Key Exports
+
+| Export | Type | Description |
+|--------|------|-------------|
+| `syncMedFromHsl()` | `Function` | Rebuilds `.med` from parsed `.hsl` block markers |
+| `convertMedToText()` | `Function` | Converts binary `.med` to text via `HxCfgFilConverter.exe /t` |
+| `convertMedToBinary()` | `Function` | Converts text `.med` to binary via `HxCfgFilConverter.exe /b` |
+| `extractActivityDataFromMed()` | `Function` | Extracts the base64 ActivityData blob from a `.med` file |
+| `correctBlockMarkersOnSave()` | `Function` | Three-guard on-save correction (renumber + sync) |
+
+#### How `.med` Syncing Works
+
+```
+.hsl file content
+     │
+     ├── parseBlockMarkers()        → StepBlockMarker[], StructuralBlockMarker[]
+     ├── extract device declarations → device names and layout references
+     ├── extract submethod info      → parameter types, names, directions
+     │
+     ▼
+Build .med text format (HxCfgFile v3 sections):
+     ├── ActivityData section       ← fixed template blob (activityDataTemplate.b64)
+     ├── Step DataDef sections      ← one per instance GUID, sorted alphabetically
+     ├── HxMetEdData section        ← editor version, component flags, devices
+     ├── HxMetEd_MainDefinition     ← main function parameters
+     ├── HxMetEd_Outlining          ← (empty)
+     └── HxMetEd_Submethods         ← submethod definitions and parameters
+     │
+     ▼
+Write text .med to disk
+     │
+     ▼
+HxCfgFilConverter.exe /b            → convert to binary (in-place)
+```
+
+#### Step DataDef Field IDs
+
+| Field ID | Purpose |
+|----------|---------|
+| `-533921779` | HSL source code for the step block |
+| `-533921780` | Display text shown in Method Editor GUI |
+| `-533921781` | Step type name (e.g., "Comment", "Assignment") |
+| `-533921782` | Icon bitmap filename |
+
+### methodCommands.ts — Method Editor Commands
+
+**Size:** ~350 lines  
+**Purpose:** VS Code commands for creating methods, adding steps, and managing `.hsl`/`.sub`/`.med` file groups.
+
+Registers commands accessible from the command palette for method file operations.
+
 ---
 
 ## Data Flow Overview
@@ -3648,13 +3862,15 @@ CompletionItemProvider.provideCompletionItems()
    │ • Functions  │  │ • On open    │  │ • Walk library   │
    │ • Methods    │  │ • On edit    │  │ • Parse files    │
    │ • Keywords   │  │ • On save    │  │ • Cache results  │
-   │              │  │              │  │ • Resolve deps   │
-   │ Returns:     │  │ Produces:    │  │                  │
-   │ CompItems[]  │  │ Diagnostics[]│  │ Registers:       │
-   └──────────────┘  └──────────────┘  │ • Completion     │
-                                       │ • Hover          │
-                                       │ • Signature      │
-                                       └──────────────────┘
+   │              │  │   ↓          │  │ • Resolve deps   │
+   │ Returns:     │  │ medGenerator │  │                  │
+   │ CompItems[]  │  │   ↓          │  │ Registers:       │
+   └──────────────┘  │ blockMarkers │  │ • Completion     │
+                     │              │  │ • Hover          │
+                     │ Produces:    │  │ • Signature      │
+                     │ Diagnostics[]│  └──────────────────┘
+                     │ .med sync    │
+                     └──────────────┘
 ```
 
 ---
@@ -3703,14 +3919,34 @@ Sanitization replaces strings and comments with spaces (preserving character pos
 - No false matches inside comments
 - Character offsets remain valid for error position reporting
 
-### 4. COM-Based Checksum via PowerShell
+### 4. Dual Checksum Strategy
 
-Rather than reimplementing the checksum algorithm, the extension delegates to Hamilton's own COM object. This ensures:
-- Checksum format always matches what Hamilton expects
-- No reverse-engineering of proprietary algorithms required
-- Automatic compatibility with Hamilton software updates
+The extension uses two complementary approaches for file checksum generation:
 
-### 5. File-System Caching for Global Index
+**Primary — COM-Based via PowerShell:**
+The Hamilton `HxSecurityCom` COM object is invoked via 32-bit PowerShell on every save. This ensures the checksum format always matches what Hamilton expects and provides automatic compatibility with Hamilton software updates.
+
+**Secondary — Native CRC-32 Implementation:**
+The `computeHslChecksum()` function in `blockMarkers.ts` implements the CRC-32 algorithm natively in TypeScript. This is used for:
+- `.med` file checksum generation (where the COM object is not needed)
+- Scenarios where the COM object is unavailable
+- Validation and testing
+
+The native implementation was validated against 244+ Hamilton-shipped files using latin1 (ISO 8859-1) encoding — a critical detail discovered during reverse-engineering, as UTF-8 produces incorrect results for files containing non-ASCII bytes.
+
+### 5. Block Marker Reverse-Engineering
+
+The block marker system was fully reverse-engineered to enable VS Code–based method editing without losing compatibility with the Hamilton Method Editor. Key design decisions:
+
+- **Safety-first approach** — three independent guards prevent accidental modification of library files
+- **Idempotent renumbering** — row renumbering produces the same output when run multiple times
+- **GUID preservation** — step instance GUIDs are never regenerated during correction, only row numbers change
+- **Fixed ActivityData template** — the visual flowchart blob is identical between empty and complex methods, so a pre-extracted template is used instead of generating it
+- **Alphabetical GUID sorting** — `.med` step sections are sorted alphabetically by instance GUID, matching Hamilton's own ordering
+
+The full specification is documented in [[Hamilton HSL Block Marker Specification & SDK]].
+
+### 6. File-System Caching for Global Index
 
 The global index is cached as JSON in VS Code's global storage directory. This provides:
 - Persistent cache across VS Code sessions
@@ -3742,7 +3978,9 @@ The global index is cached as JSON in VS Code's global storage directory. This p
    ├── Hover → hover provider fires
    ├── Type ( → signature help fires
    ├── Edit → diagnostics refresh
-   └── Save → diagnostics refresh + checksum
+   └── Save → block marker correction (method .hsl only)
+            → diagnostics refresh
+            → CRC-32 checksum generation (all .hsl/.hs_/.sub)
        │
 6. VS Code closes → deactivate() (no-op)
 ```
@@ -3785,14 +4023,31 @@ extension.ts
    │
    ├── imports from diagnostics.ts
    │     └── createHslDiagnostics
-   │         └── uses BUILTIN_FUNCTIONS, ELEMENT_FUNCTIONS from builtins.ts
+   │         ├── uses BUILTIN_FUNCTIONS, ELEMENT_FUNCTIONS from builtins.ts
+   │         └── imports correctBlockMarkersOnSave from medGenerator.ts
    │
    └── imports from hslIntellisense.ts
          └── registerHslIntelliSense
              └── uses BUILTIN_FUNCTIONS, ELEMENT_FUNCTIONS from builtins.ts
+
+medGenerator.ts
+   │
+   └── imports from blockMarkers.ts
+         └── parseBlockMarkers, STEP_CLSID, TRIPLE_BRACE_CLSIDS,
+             generateInstanceGuid, computeHslChecksum, hasStepBlockMarkers,
+             renumberBlockMarkers, StepBlockMarker, StructuralBlockMarker
+
+blockMarkers.ts
+   │
+   └── imports from crypto (Node.js built-in)
+         └── randomUUID for GUID generation
 ```
 
-Both `diagnostics.ts` and `hslIntellisense.ts` import from `builtins.ts` for the system symbol definitions. They do not import from each other — they are independent subsystems coordinated by `extension.ts`.
+The module graph has two independent subtrees:
+- **IntelliSense path:** `extension.ts` → `hslIntellisense.ts` → `builtins.ts`
+- **Block marker path:** `diagnostics.ts` → `medGenerator.ts` → `blockMarkers.ts`
+
+Both subtrees use `builtins.ts` for symbol data, but block marker modules (`blockMarkers.ts`, `medGenerator.ts`) are completely independent of IntelliSense modules.
 
 ---
 
@@ -3803,6 +4058,8 @@ The extension follows a fail-safe philosophy:
 - **Missing library root:** Logs warning, provides no library completions, all other features work
 - **Parse errors:** Silently skips unparseable constructs, provides results from successfully parsed parts
 - **COM object unavailable:** Checksum generation fails silently, editor continues normally
+- **Block marker correction failure:** Caught in try/catch, does not prevent checksum generation
+- **HxCfgFilConverter.exe missing:** `.med` sync fails silently, `.hsl` editing still works
 - **Cache corruption:** Rebuilds index from scratch
 - **File access errors:** Caught and logged, does not crash the extension
 
@@ -4036,11 +4293,23 @@ x += 5;   // Adds 5 to x
 
 ### Q: What happens when I save a file?
 
-**A:** On save, two things happen:
-1. **Diagnostics refresh** — all diagnostic checks run on the saved content
-2. **Checksum generation** — the Hamilton COM object is invoked to embed a security checksum in the file
+**A:** On save, up to three things happen in sequence:
+1. **Block marker correction** (method `.hsl` files only) — step rows are renumbered sequentially and the companion `.med` file is rebuilt. This only applies to method files that already contain block markers and have a companion `.med`/`.smt` file. Library files are never modified.
+2. **Diagnostics refresh** — all diagnostic checks run on the saved content
+3. **Checksum generation** — the Hamilton COM object is invoked to embed a security checksum in the file
 
-Both happen automatically and do not require user interaction.
+All three happen automatically and do not require user interaction. See [[Hamilton HSL Block Marker Specification & SDK]] for details on block marker correction.
+
+---
+
+### Q: Will the extension modify my library files?
+
+**A:** No. The block marker correction system has a three-layer safety guard that prevents any modification to library files:
+1. Only `.hsl` files are processed (not `.sub`, `.hs_`, etc.)
+2. The file must already contain step block markers (libraries never have them)
+3. A companion `.med` or `.smt` file must exist alongside the `.hsl` file
+
+This was validated against 244+ Hamilton-shipped files, including 195+ library files — none were affected.
 
 ---
 
@@ -4060,6 +4329,8 @@ These are documented limitations of the current version:
 | **Checksum Windows-only** | Automatic checksum generation requires Windows with Hamilton software |
 | **Single library root** | Only one library root directory is supported at a time |
 | **No multi-root workspace** | Extension does not support VS Code multi-root workspaces for library resolution |
+| **Block marker correction requires HxCfgFilConverter** | `.med` file rebuilding depends on `HxCfgFilConverter.exe` from the Hamilton installation |
+| **Unknown device CLSIDs** | Some device-specific CLSIDs (e.g., newer ML_STAR commands) may not be in the built-in registry |
 
 ---
 
