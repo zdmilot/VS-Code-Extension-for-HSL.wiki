@@ -41,7 +41,7 @@ This wiki serves three purposes:
 
 3. **Block Marker Specification & SDK** — A complete reverse-engineered specification of Hamilton's block marker format, the `.med` binary file format, the CRC-32 checksum algorithm, GUID/CLSID conventions, and the on-save auto-correction system. This is the authoritative reference for understanding how Hamilton's Method Editor maps GUI steps to generated HSL code. See [[Hamilton HSL Block Marker Specification & SDK]] for the full specification.
 
-4. **Instrument Step Markers** — A complete reverse-engineered specification of how Hamilton encodes device step parameters (volumes, liquid classes, LLD settings, mix cycles, etc.) in binary `.stp` files, how HSL code links to these parameters via CLSIDs and instance GUIDs, and the decoded numeric field ID mapping. See [[Instrument Step Markers]] for the full specification, or the [Instrument Step Markers](https://github.com/zdmilot/VS-Code-Extension-for-HSL/tree/main/Instrument%20Step%20Markers) directory in the repository for detailed documentation.
+4. **Instrument Step Markers** — A complete reverse-engineered specification of how Hamilton encodes device step parameters (volumes, liquid classes, LLD settings, mix cycles, etc.) in binary `.stp` files, how HSL code links to these parameters via CLSIDs and instance GUIDs, and the decoded numeric field ID mapping. See [[Instrument Step Markers]] for the full specification.
 
 ---
 

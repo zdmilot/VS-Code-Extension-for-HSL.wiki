@@ -3166,7 +3166,7 @@ The extracted parameters are formatted as a Markdown tooltip with human-readable
 
 ## Source
 
-The implementation is in `src/stpHoverProvider.ts`. For full technical details, see the [Instrument Step Markers](https://github.com/zdmilot/VS-Code-Extension-for-HSL/tree/main/Instrument%20Step%20Markers) documentation directory, particularly the [TypeScript Implementation](https://github.com/zdmilot/VS-Code-Extension-for-HSL/blob/main/Instrument%20Step%20Markers/05-TypeScript-Implementation.md) guide.
+The implementation is in `src/stpHoverProvider.ts`. For full technical details, see the [[Instrument Step Markers]] wiki page, particularly the [TypeScript Implementation](#typescript-implementation) section.
 
 ---
 
