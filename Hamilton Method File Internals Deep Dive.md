@@ -154,11 +154,69 @@ For liquid-handling commands (aspirate/dispense/tip-eject etc.), there are many 
 
 These encode per-channel and per-command execution settings that the GUI exposes as device step parameters.
 
+### Decoded Numeric Field IDs (Instrument Step Parameters)
+
+The negative-integer field IDs inside `.stp` step blocks have been fully decoded via cross-referencing known parameter values against binary data (see [[Instrument Step Markers]] for the complete methodology). Below is the complete mapping:
+
+**Token key format:** The first character is a type prefix (`1` = string, `3` = integer, `5` = float), followed by the field ID (a negative integer). Example: `5-534183924` → float value for field ID `-534183924` (Aspirate Volume).
+
+#### Aspirate / Dispense Volume Fields
+
+| Field ID | Type | Parameter | Unit |
+|---|---|---|---|
+| `-534183924` | float | **Aspirate Volume** | µL |
+| `-534183908` | float | **Dispense Volume** | µL |
+
+#### Mix Settings
+
+| Field ID | Type | Parameter | Unit |
+|---|---|---|---|
+| `-534183915` | float | **Mix Volume** | µL |
+| `-534183914` | int | **Mix Cycles** | count |
+| `-534183925` | float | **Mix Position from Liquid Surface** | mm |
+
+#### Liquid Level Detection (LLD)
+
+| Field ID | Type | Parameter | Values |
+|---|---|---|---|
+| `-534183919` | int | **LLD Mode** | 0 = Off, 1 = pLLD (Pressure), 5 = Capacitive |
+| `-534183928` | float | **LLD Sensitivity** | 1–5 scale |
+| `-534183918` | float | **Pressure LLD Sensing** | threshold |
+| `-534183933` | int | **cLLD Sensitivity** | level |
+| `-534183700` | float | **Pressure LLD Sensitivity** | — |
+
+#### Position and Movement
+
+| Field ID | Type | Parameter | Unit |
+|---|---|---|---|
+| `-534183913` | float | **Submerge Depth** | mm (below liquid surface) |
+| `-534183622` | float | **Retract Distance from Surface** | mm |
+| `-534183629` | float | **Side Touch** | 0 = off |
+| `-534183926` | float | **Retract Speed** | — |
+| `-534183920` | int | **Swap Speed** | — |
+| `-534183813` | int | **Touch Off Distance** | mm |
+| `-534183909` | int | **Dispense Position Above Z-Start** | mm |
+
+#### Channel Control
+
+| Field ID | Type | Parameter | Values |
+|---|---|---|---|
+| `-534183876` | int | **Channel Enable** | 1 = enabled, 0 = disabled |
+
+#### Parameter Group Markers
+
+| Field ID | Purpose |
+|---|---|
+| `-534183935` | Opens the **CO-RE 96 Head** parameter group (flat key-value pairs) |
+| `-534183936` | Opens the **Single-Channel** parameter group (per-channel sub-groups) |
+
 ### Why `.stp` matters
 
 - `.stp` holds **device command parameter state** not represented in plain HSL alone
 - It is critical for reproducing Method Editor device-step configuration exactly
 - Error/recovery behavior for commands is heavily represented here
+- The numeric field IDs above are the key to programmatic access to pipetting parameters
+- The VS Code extension's STP hover tooltip feature uses these mappings to display step parameters inline
 
 ---
 

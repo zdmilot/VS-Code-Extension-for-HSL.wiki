@@ -3084,6 +3084,90 @@ This is a complete reference of all HSL built-in functions provided by the exten
 | `AddCheckSum` | `(fileName, commentDelimiter)` | Computes and appends checksum to a file. Returns non-zero on success |
 | `VerifyCheckSum` | `(fileName)` | Verifies the checksum of a file. Returns non-zero if valid |
 
+
+# 14 — Instrument Step Parameter Hover Tooltips
+
+## Overview
+
+When you hover over a device step call in HSL code, the extension reads the companion `.stp` binary file and displays the step's full pipetting parameters as a rich Markdown tooltip. This surfaces information that is otherwise hidden in the binary `.stp` file and only visible through the Hamilton Method Editor's GUI.
+
+## What It Does
+
+Given an HSL line like:
+
+```hsl
+arrRetValues = ML_STAR._827392A0_B7E8_4472_9ED3_B45B71B5D27A("89a59053_b35c_4f52_8b2411eb1cf98914"); // Head96Aspirate
+```
+
+Hovering over the device step call shows a tooltip with:
+
+- **Step Type** (e.g., Head96Aspirate)
+- **Sequence** and counting mode
+- **Liquid Class** name
+- **Volume** (aspirate or dispense)
+- **Mix** settings (volume × cycles)
+- **Submerge Depth** (mm)
+- **LLD** mode and sensitivity
+- **Liquid Following** on/off
+- **Retract Distance** (mm)
+- **Dispense Mode** (Jet / Surface Empty / Drain Tip)
+- **Eject Position** (for TipEject steps)
+- **Channel Count** (for TipPickUp steps)
+
+## How It Works
+
+### Step 1: Line Pattern Matching
+
+The extension matches device step calls using this regex:
+
+```
+(\w+)\._([0-9A-Fa-f]{8}_[0-9A-Fa-f]{4}_[0-9A-Fa-f]{4}_[0-9A-Fa-f]{4}_[0-9A-Fa-f]{12})\s*\(\s*"([0-9a-f_]+)"\s*\)
+```
+
+This captures: (1) the device variable, (2) the CLSID, and (3) the step instance GUID.
+
+### Step 2: CLSID → Step Type
+
+The CLSID is looked up in a static map of 15 known Hamilton step types (Initialize, Aspirate, Dispense, TipPickUp, TipEject, LoadCarrier, UnloadCarrier, MoveAutoLoad, GetLastLiquidLevel, Head96TipPickUp, Head96Aspirate, Head96Dispense, Head96TipEject, EasyHead96Aspirate, EasyHead96Dispense).
+
+### Step 3: .stp File Discovery
+
+The extension finds the `.stp` file by replacing the `.hsl` extension with `.stp`. If no direct match exists, it scans the same directory for any `.stp` file.
+
+### Step 4: Binary Parsing
+
+The `.stp` file is parsed using a TypeScript port of the `hxcfgfile_codec.py` binary decoder. The parser reads the HxCfgFile v3 container format and extracts all HxPars sections as arrays of token strings.
+
+### Step 5: Parameter Extraction
+
+The token stream for the matching step instance GUID is walked to extract:
+- Named string fields (e.g., `1StepName`, `1LiquidName`, `1SequenceObject`)
+- Numeric field IDs (e.g., `5-534183924` → Aspirate Volume = 150 µL)
+- Nested parameter groups (96-head flat or single-channel per-channel)
+
+### Step 6: Tooltip Rendering
+
+The extracted parameters are formatted as a Markdown tooltip with human-readable labels, unit annotations, and enum value translations (e.g., LLD Mode `5` → "Capacitive").
+
+## Supported Step Types
+
+| Step Type | Parameters Shown |
+|---|---|
+| Aspirate / Head96Aspirate / EasyHead96Aspirate | Volume, liquid class, mix, submerge depth, LLD, liquid following, retract |
+| Dispense / Head96Dispense / EasyHead96Dispense | Volume, liquid class, dispense mode, mix, submerge depth, LLD, liquid following, retract |
+| TipPickUp / Head96TipPickUp | Active channel count, sequence counting |
+| TipEject / Head96TipEject | Eject position (default / pick-up / waste) |
+| Initialize | Basic initialization message |
+
+## Performance
+
+- **STP file cache**: Parsed binary data is cached in memory, keyed by file path and modification time. If the `.stp` file hasn't changed, subsequent hovers are instant.
+- **Lazy activation**: The hover provider only parses the `.stp` file when a hover is triggered — no upfront file scanning at extension startup.
+
+## Source
+
+The implementation is in `src/stpHoverProvider.ts`. For full technical details, see the [Instrument Step Markers](https://github.com/zdmilot/VS-Code-Extension-for-HSL/tree/main/Instrument%20Step%20Markers) documentation directory, particularly the [TypeScript Implementation](https://github.com/zdmilot/VS-Code-Extension-for-HSL/blob/main/Instrument%20Step%20Markers/05-TypeScript-Implementation.md) guide.
+
 ---
 
 ## Abort Handler Functions
