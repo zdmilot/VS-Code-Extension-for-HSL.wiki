@@ -21,7 +21,7 @@ Key characteristics:
 | Feature | Description |
 |---------|-------------|
 | **File extension** | `.hsl` (methods/libraries), `.hs_` and `.hsi` (includes/internal implementation), `.smt` (step module templates), `.stp` (step template parameter bindings), and `.sub` (sub-method files) |
-| **Entry point** | `method Main()` - where execution begins |
+| **Entry point** | `method main()` - where execution begins |
 | **Case sensitivity** | Identifiers are case-sensitive (`myVar` ≠ `MyVar`) |
 | **Statement terminator** | Semicolon `;` required after every statement |
 | **Code blocks** | Curly braces `{ }` define blocks |
