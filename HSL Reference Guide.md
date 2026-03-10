@@ -34,7 +34,7 @@ Key characteristics:
 The **HSL Method Editor** is a separate standalone program located at:
 
 ```
-C:\Program Files\Hamilton\Bin\HxHslMetEd.exe
+C:\Program Files (x86)\Hamilton\Bin\HxHslMetEd.exe
 ```
 
 The editor is essentially a text editor with HSL awareness. In fact, you can write an HSL file using any plain text editor.
