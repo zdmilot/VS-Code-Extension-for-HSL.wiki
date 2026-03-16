@@ -237,21 +237,113 @@ From sampled `Global_AnswerKey_Layout.lay` text:
 
 ### DECKLAY payload anatomy
 
-Observed field families:
+The DECKLAY section is the primary payload. All coordinates are in millimeters.
 
-- Global deck axes and identity:
-  - `ActiveLayer`, `Deck`, `Instrument`, `DefaultWash`, `Axis.*`
-- Per-labware objects:
-  - `Labware.N.File`, `Labware.N.Id`, `Labware.N.SiteId`, `Labware.N.Template`
-  - `Labware.N.Clsid`, `Labware.N.IsCovered`, `Labware.N.DefSeqValid`
-- Placement transforms:
-  - `Labware.N.TForm.1/2/3.(X|Y|Z)`
-- Z-transport/safety heights:
-  - `Labware.N.ZTrans`, `Labware.N.ZTransValue`
-- Labware property bags:
-  - `Labware.N.LwProperties.*.Property`, `.Value`, `.NumOfProps`
-- Sequence model:
-  - `Seq.<id>.Name`, `Seq.<id>.Item.<k>.ObjId`, `Seq.<id>.Item.<k>.PosId`, `Seq.Cnt`
+#### Deck coordinate system
+
+| Axis | Direction | Physical meaning |
+|------|-----------|------------------|
+| **X** | Left to right (increasing toward track 54) | Width along the carrier rail |
+| **Y** | Front to back (increasing toward the back of the instrument) | Depth of the deck |
+| **Z** | Bottom to top (increasing upward) | Height above deck surface |
+
+**Origin:** Front-left corner of the deck surface.
+
+#### Track system
+
+Carriers snap to discrete **track positions** along the X-axis:
+
+- Track spacing: **22.5 mm** center-to-center
+- First track center: **X = 100.25 mm**
+- Formula: `Track_Center_X(n) = 100.25 + (n - 1) * 22.5`
+- ML_STAR: 54 tracks, ML_STARlet: 30 tracks
+
+Carrier width is measured in **T-units** (1T = 22.5 mm = one track spacing). The `.tml` field `MlStarCarWidthAsT` gives the carrier width in T-units (e.g., 6T = 135 mm for a standard plate carrier).
+
+#### Global deck fields
+
+- `ActiveLayer` -- active layout layer name
+- `Deck` -- deck template name (e.g., "ML_STAR")
+- `Instrument` -- instrument type
+- `DefaultWash` -- default wash sequence
+- `Axis.Count`, `Axis.N.Name`, `Axis.N.Min`, `Axis.N.Max` -- axis definitions
+
+#### Per-labware fields (indexed by N)
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `Labware.N.File` | string | Path to `.tml` or `.rck` file, relative to Hamilton `Labware/` |
+| `Labware.N.Id` | string | Unique identifier for this labware instance |
+| `Labware.N.SiteId` | string | Site identifier on the parent carrier (e.g., "Site.1") |
+| `Labware.N.Template` | string | Template name |
+| `Labware.N.Clsid` | GUID | COM class ID. CLSIDs containing `77DF9B91` identify **carriers** |
+| `Labware.N.IsCovered` | int | Whether labware has a cover/lid |
+| `Labware.N.DefSeqValid` | int | Whether the default sequence is valid |
+| `Labware.N.TForm.1.X` | float | Transform row 1, X component |
+| `Labware.N.TForm.1.Y` | float | Transform row 1, Y component |
+| `Labware.N.TForm.1.Z` | float | Transform row 1, Z component |
+| `Labware.N.TForm.2.X` | float | Transform row 2, X component |
+| `Labware.N.TForm.2.Y` | float | Transform row 2, Y component |
+| `Labware.N.TForm.2.Z` | float | Transform row 2, Z component |
+| `Labware.N.TForm.3.X` | float | Transform row 3, X component |
+| `Labware.N.TForm.3.Y` | float | Transform row 3, Y component |
+| `Labware.N.TForm.3.Z` | float | Transform row 3, Z component |
+| `Labware.N.ZTrans` | int | Z-transport flag (0 = default, 1 = custom) |
+| `Labware.N.ZTransValue` | float | Custom Z-transport height (mm) |
+
+#### Transformation matrix semantics (TForm)
+
+The `TForm.1/2/3` fields encode a 3x3 matrix. For carriers placed directly on the deck (no rotation), this is a **diagonal translation matrix**:
+
+```
+TForm.1.X = posX    TForm.1.Y = 0      TForm.1.Z = 0
+TForm.2.X = 0       TForm.2.Y = posY   TForm.2.Z = 0
+TForm.3.X = 0       TForm.3.Y = 0      TForm.3.Z = posZ
+```
+
+- `TForm.1.X` (posX) = X-coordinate of the carrier's left edge, aligned to a track center
+- `TForm.2.Y` (posY) = Y-coordinate (typically 0 for carriers at the front rail)
+- `TForm.3.Z` (posZ) = Z-coordinate (deck surface height)
+
+For labware placed on carrier sites, the transform is relative to the carrier origin plus the site offset defined in the `.tml` file:
+
+```
+Absolute_X = Carrier_TForm.1.X + Site.N.X
+Absolute_Y = Carrier_TForm.2.Y + Site.N.Y
+Absolute_Z = Carrier_TForm.3.Z + Site.N.Z
+```
+
+When rotation is present (uncommon), off-diagonal elements encode the rotation matrix components.
+
+#### Labware property bags
+
+- `Labware.N.LwProperties.NumOfProps` -- property count
+- `Labware.N.LwProperties.K.Property` -- property key
+- `Labware.N.LwProperties.K.Value` -- property value
+
+#### Sequence model
+
+| Field | Type | Description |
+|-------|------|-------------|
+| `Seq.Cnt` | int | Total number of sequences |
+| `Seq.N.Name` | string | Sequence name |
+| `Seq.N.Item.K.ObjId` | string | Labware ID for item K |
+| `Seq.N.Item.K.PosId` | string | Position ID (well address, e.g., "A1") for item K |
+
+#### Deck cutout panels
+
+The deck has 4 removable panels for waste chutes or entry/exit drawers:
+
+| Panel | Cutout Index | Track Start | Track Span |
+|-------|-------------|-------------|------------|
+| 1 | 0 | Track 20 | 9 tracks |
+| 2 | 1 | Track 36 | 9 tracks |
+| 3 | 2 | Track 46 | 9 tracks |
+| 4 | 3 | Track 56 | 9 tracks |
+
+- Waste block: identified by filename containing `VStarWasteBlock`, typically at cutout 2
+- Entry/exit drawer: identified by filename containing `EntryExitDrawer`, typically at cutout 3
+- The `SiteId` field (e.g., `Slot_4`) maps to the cutout index (Slot_N -> cutout N-1)
 
 ### DEVICE/RESOURCES/SYSTEM payloads
 
@@ -259,10 +351,25 @@ Observed field families:
 - `RESOURCES` contains resource bindings (`RID`, `RNAME`, color, capacity, image file)
 - `SYSTEM` carries system-level flags/counts
 
+### File path resolution
+
+All `Labware.N.File` paths are relative to `C:\Program Files (x86)\Hamilton\Labware\`. Common prefixes:
+
+| Prefix | Description |
+|--------|-------------|
+| `ML_STAR\` | Main STAR labware (carriers, racks, containers) |
+| `ML_STAR\CORE\` | Core modules (waste block, entry/exit drawer) |
+| `ML_STAR\TipRack\` | Tip rack definitions |
+| `ML_STAR\Plate\` | Plate/well definitions |
+| `ML_STAR\Tube\` | Tube carrier definitions |
+
 ### Why `.lay` matters
 
 - It is the single source of truth for spatial deck state, sequence addressability, and device context
 - Many runtime sequence references in HSL are meaningful only through `.lay` object/position definitions
+- The track system (22.5 mm spacing, 54 tracks on ML_STAR) defines the physical constraint space for all carrier placement
+- TForm matrices encode absolute position in deck coordinates for every labware item
+- Cutout panels for waste and drawer modules are tracked via SiteId slot mapping
 
 ---
 
